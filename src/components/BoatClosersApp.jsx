@@ -1362,8 +1362,11 @@ function StepParties({ data, setData, userRole, partyBJoined, vessel, offers, on
     setOfferLinkLoading(false);
   };
   const offerAdLine = `Ready to make an offer? I only accept written offers, through BoatClosers.com, the closing service I'm using. It's free for buyers, there's nothing to pay to make an offer, and the deposit is held in escrow: ${offerLink}`;
+  // "Make an offer through BoatClosers" badge: a picture of the offer link with a QR code.
+  const offerBadge = offerLink ? offerLink + "/badge" : "";
+  const offerBadgeHtml = `<a href="${offerLink}" target="_blank" rel="noopener"><img src="${offerBadge}?style=banner" alt="Make an offer through BoatClosers" width="450" style="max-width:100%;height:auto"></a>`;
   const copyOffer = (what) => {
-    navigator.clipboard?.writeText(what === "line" ? offerAdLine : offerLink);
+    navigator.clipboard?.writeText(what === "line" ? offerAdLine : what === "html" ? offerBadgeHtml : offerLink);
     setOfferLinkCopied(what);
     setTimeout(() => setOfferLinkCopied(""), 2000);
   };
@@ -1607,6 +1610,31 @@ function StepParties({ data, setData, userRole, partyBJoined, vessel, offers, on
                     <button onClick={()=>copyOffer("link")} style={{ background:"transparent", color:"#fff", border:"1px solid rgba(255,255,255,0.3)", borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, cursor:"pointer" }}>
                       {offerLinkCopied === "link" ? "Copied!" : "Copy link only"}
                     </button>
+                  </div>
+                  <div style={{ marginTop:14, paddingTop:12, borderTop:"1px solid rgba(255,255,255,0.12)" }}>
+                    <div style={{ fontSize:12, fontFamily:FONT.sans, color:"#fff", fontWeight:600, marginBottom:4 }}>
+                      Your &ldquo;Make an offer through BoatClosers&rdquo; badge
+                    </div>
+                    <div style={{ fontSize:11.5, fontFamily:FONT.sans, color:"rgba(255,255,255,0.75)", lineHeight:1.55, marginBottom:8 }}>
+                      Add it as the last photo in your ad, or print it and tape it in the boat&rsquo;s window. Buyers scan the code or type the link to make their offer.
+                    </div>
+                    <a href={offerBadge} target="_blank" rel="noopener noreferrer">
+                      <img src={offerBadge} alt="Make an offer through BoatClosers badge" style={{ width:150, height:150, borderRadius:6, display:"block" }} />
+                    </a>
+                    <div style={{ display:"flex", gap:8, marginTop:8, flexWrap:"wrap" }}>
+                      <a href={offerBadge} download="make-an-offer-badge.png" style={{ background:C.brass, color:C.navy, borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:700, textDecoration:"none" }}>
+                        Download badge photo
+                      </a>
+                      <a href={offerBadge + "?style=banner"} download="make-an-offer-banner.png" style={{ background:"transparent", color:"#fff", border:"1px solid rgba(255,255,255,0.3)", borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, textDecoration:"none" }}>
+                        Download wide banner
+                      </a>
+                      <button onClick={()=>copyOffer("html")} style={{ background:"transparent", color:"#fff", border:"1px solid rgba(255,255,255,0.3)", borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, cursor:"pointer" }}>
+                        {offerLinkCopied === "html" ? "Copied!" : "Copy code for a website"}
+                      </button>
+                    </div>
+                    <div style={{ fontSize:11, fontFamily:FONT.sans, color:"rgba(255,255,255,0.6)", marginTop:6, lineHeight:1.5 }}>
+                      The website code is for your own site or a forum that allows HTML. Marketplace and Craigslist don&rsquo;t, so use the photo there.
+                    </div>
                   </div>
                 </div>
               )}
