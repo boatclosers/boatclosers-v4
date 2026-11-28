@@ -19,7 +19,17 @@ const securityHeaders = [
   { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
 ]
 
+// The free Hurricane Plan is its own app (boatclosers/hurricane-plan on Vercel),
+// shown at www.boatclosers.com/hurricane-plan so it sits inside the BoatClosers site.
+const HURRICANE_PLAN = 'https://hurricane-plan.vercel.app'
+
 const nextConfig = {
+  async rewrites() {
+    return [
+      { source: '/hurricane-plan', destination: `${HURRICANE_PLAN}/hurricane-plan` },
+      { source: '/hurricane-plan/:path*', destination: `${HURRICANE_PLAN}/hurricane-plan/:path*` },
+    ]
+  },
   async headers() {
     return [
       {

@@ -125,7 +125,7 @@ export const LISTING: SuiteApp = {
 
 export const HURRICANE: SuiteApp = {
   name: 'BoatClosers Hurricane Plan',
-  url: 'https://hurricane-plan.vercel.app',
+  url: 'https://www.boatclosers.com/hurricane-plan',
   price: 'Free',
   priceNote: 'free account to save your plan',
   hook: 'Have a plan for the boat before the storm has a name.',

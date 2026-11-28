@@ -190,7 +190,7 @@ export default function TopicGuidePage({ g }: { g: TopicGuide }) {
           <strong>Keeping a boat in hurricane country?</strong> Build a free hurricane plan for it in about 10 minutes:
           timed storm checklists, a report for your insurer, lender or marina, and a damage record if the worst
           happens.{' '}
-          <a href="https://hurricane-plan.vercel.app/?utm_source=boatclosers&utm_medium=guide" style={link}>
+          <a href="https://www.boatclosers.com/hurricane-plan?utm_source=boatclosers&utm_medium=guide" style={link}>
             Make a free plan
           </a>
         </div>
