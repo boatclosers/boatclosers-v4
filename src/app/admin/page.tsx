@@ -1127,7 +1127,7 @@ function HurricanePanel({ pw, Stat }: any) {
       <div style={{ fontSize: 12, color: SLATE, marginBottom: 12, lineHeight: 1.6 }}>The Hurricane Plan is free: it&apos;s the front door. &ldquo;Also in a paid app&rdquo; counts plan owners whose email also shows up in My Boat Logs or a live Stripe payment. {t.fromLogs ? `${t.fromLogs} plan${t.fromLogs === 1 ? ' was' : 's were'} imported from My Boat Logs.` : ''}</div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12, alignItems: 'center' }}>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search boat, email, HIN, report ID" style={{ padding: '8px 12px', fontSize: 12.5, borderRadius: 7, border: `1px solid ${MIST}`, minWidth: 220 }} />
-        <a href="https://hurricane-plan.vercel.app" target="_blank" rel="noopener" style={{ fontSize: 12.5, color: NAVY }}>Open the app</a>
+        <a href="https://www.boatclosers.com/hurricane-plan" target="_blank" rel="noopener" style={{ fontSize: 12.5, color: NAVY }}>Open the app</a>
         <button onClick={load} style={{ ...ctlBtn, marginLeft: 'auto' }} disabled={busy}>{busy ? 'Loading…' : 'Reload'}</button>
       </div>
       {d && rows.length === 0 && <div style={{ background: '#fff', border: `1px solid ${MIST}`, borderRadius: 10, padding: '2rem', textAlign: 'center', color: SLATE, fontSize: 13.5 }}>No plans yet.</div>}

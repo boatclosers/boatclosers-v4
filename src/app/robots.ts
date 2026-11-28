@@ -16,6 +16,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         disallow: ['/api/', '/admin/', '/join/', '/invite/', '/forgot-password'],
       },
     ],
-    sitemap: mbc ? 'https://myboatclosing.com/sitemap.xml' : 'https://www.boatclosers.com/sitemap.xml',
+    sitemap: mbc
+      ? 'https://myboatclosing.com/sitemap.xml'
+      : ['https://www.boatclosers.com/sitemap.xml', 'https://www.boatclosers.com/hurricane-plan/sitemap.xml'],
   }
 }
