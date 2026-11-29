@@ -1,5 +1,12 @@
 import BoatClosersApp from '@/components/BoatClosersApp'
+import type { Metadata } from 'next'
 import { organization, boatClosersApp, jsonLd } from '@/lib/structured-data'
+
+// The homepage's own canonical address (kept here, not in the shared layout,
+// so other pages never inherit it).
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.boatclosers.com' },
+}
 
 // Rendered on the server too, so the homepage text (headline, sections,
 // buttons) is in the HTML that Google and link previews read. Signed-in

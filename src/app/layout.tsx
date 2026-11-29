@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     apple: '/icons/bc-180.png',
   },
   appleWebApp: { capable: true, title: 'BoatClosers', statusBarStyle: 'black-translucent' },
-  alternates: {
-    canonical: 'https://www.boatclosers.com',
-  },
+  // No sitewide canonical here on purpose: a canonical set in this layout is
+  // inherited by every page that doesn't set its own, which tells Google that
+  // page is just a copy of the homepage. The homepage sets its own in page.tsx.
   openGraph: {
     type: 'website',
     url: 'https://www.boatclosers.com',
