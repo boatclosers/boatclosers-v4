@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import InstallApp from '@/components/InstallApp'
-import { organization, myBoatClosingApp, faqPage, jsonLd } from '@/lib/structured-data'
+import { organization, myBoatClosingOrg, myBoatClosingApp, faqPage, jsonLd } from '@/lib/structured-data'
 import WatchVideo from '@/components/WatchVideo'
 
 // My Boat Closing landing page (myboatclosing.com, also /express).
@@ -373,7 +373,7 @@ export default function Page() {
       {/* Invisible structured data for search engines and AI answer engines. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(organization, myBoatClosingApp, faqPage(FAQ)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(organization, myBoatClosingOrg, myBoatClosingApp, faqPage(FAQ)) }}
       />
       <style dangerouslySetInnerHTML={{ __html: css }} />
 

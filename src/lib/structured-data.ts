@@ -25,7 +25,42 @@ export const organization = {
     'BoatClosers makes online tools for private boat sales in the United States: a flat-fee closing platform (BoatClosers), a simple paperwork tool for small deals (My Boat Closing), a guided boat inspection app (My Boat Inspector), a boat maintenance log (My Boat Logs), a for-sale-by-owner listing builder (My Boat Listing) and a free boat hurricane plan (BoatClosers Hurricane Plan).',
   areaServed: 'US',
   email: 'support@boatclosers.com',
+  // Other names people (and search tools) use for the same company, so a
+  // search for "Boat Closers" or "the BoatClosers apps" lands on one brand.
+  alternateName: ['Boat Closers', 'The BoatClosers apps', 'BoatClosers family of apps'],
+  knowsAbout: [
+    'Private boat sales',
+    'For-sale-by-owner boat transactions',
+    'Boat bill of sale',
+    'Boat title transfer',
+    'Coast Guard documented vessel transfer',
+    'Boat escrow and deposits',
+    'Used boat inspection',
+    'Boat maintenance records',
+    'Boat hurricane preparation',
+  ],
+  // Every app in the family. Each app's own site points back here with
+  // parentOrganization, so search and AI tools see one connected company
+  // instead of six unrelated websites.
+  subOrganization: [
+    { '@type': 'Organization', '@id': 'https://myboatclosing.com/#organization', name: 'My Boat Closing', url: 'https://myboatclosing.com' },
+    { '@type': 'Organization', '@id': 'https://myboatinspector.com/#organization', name: 'My Boat Inspector', url: 'https://myboatinspector.com' },
+    { '@type': 'Organization', '@id': 'https://myboatlogs.com/#organization', name: 'My Boat Logs', url: 'https://myboatlogs.com' },
+    { '@type': 'Organization', '@id': 'https://www.myboatlisting.com/#organization', name: 'My Boat Listing', url: 'https://www.myboatlisting.com' },
+    { '@type': 'Organization', '@id': 'https://www.boatclosers.com/hurricane-plan/#organization', name: 'BoatClosers Hurricane Plan', url: 'https://www.boatclosers.com/hurricane-plan' },
+  ],
   sameAs: [] as string[],
+}
+
+// The website itself. Google uses the WebSite name for the site name shown
+// above a search result; alternateName covers how people actually type it.
+export const website = {
+  '@type': 'WebSite',
+  '@id': `${BC_URL}/#website`,
+  name: 'BoatClosers',
+  alternateName: ['Boat Closers', 'boatclosers.com'],
+  url: BC_URL,
+  publisher: { '@id': `${BC_URL}/#organization` },
 }
 
 export const boatClosersApp = {
@@ -75,6 +110,15 @@ export const myBoatClosingApp = {
     },
   ],
   publisher: { '@id': `${BC_URL}/#organization` },
+}
+
+// My Boat Closing's own brand node, pointing back to the BoatClosers company.
+export const myBoatClosingOrg = {
+  '@type': 'Organization',
+  '@id': `${MBC_URL}/#organization`,
+  name: 'My Boat Closing',
+  url: MBC_URL,
+  parentOrganization: { '@id': `${BC_URL}/#organization` },
 }
 
 // Turns a list of { q, a } into FAQPage structured data.

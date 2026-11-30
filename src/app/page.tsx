@@ -1,6 +1,6 @@
 import BoatClosersApp from '@/components/BoatClosersApp'
 import type { Metadata } from 'next'
-import { organization, boatClosersApp, jsonLd } from '@/lib/structured-data'
+import { organization, website, boatClosersApp, jsonLd } from '@/lib/structured-data'
 
 // The homepage's own canonical address (kept here, not in the shared layout,
 // so other pages never inherit it).
@@ -18,7 +18,7 @@ export default function Page() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(organization, boatClosersApp) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(organization, website, boatClosersApp) }}
       />
       <BoatClosersApp />
     </>
