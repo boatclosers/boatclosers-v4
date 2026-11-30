@@ -85,7 +85,7 @@ export default function TopicGuidePage({ g }: { g: TopicGuide }) {
 
       <article style={{ maxWidth: 760, margin: '0 auto', padding: '64px 24px 80px', fontSize: 18, lineHeight: 1.75 }}>
         <p style={{ fontSize: 13, letterSpacing: 2, opacity: 0.6, marginBottom: 12 }}>
-          GUIDE · UPDATED NOVEMBER 14, 2026
+          GUIDE · UPDATED {new Date(`${g.dateModified}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toUpperCase()}
         </p>
         <h1 style={{ fontFamily: 'Georgia, serif', fontSize: 44, lineHeight: 1.15, marginBottom: 20 }}>
           {g.h1} <span style={{ color: gold }}>{g.h1Accent}</span>

@@ -1,0 +1,1124 @@
+// Guides written for the moment someone is ready to buy or sell: the exact
+// questions people type into Google or ask ChatGPT, Gemini and Claude when a
+// deal is in front of them. Same layout and fields as the guides in
+// topic-guides.ts (they are merged into TOPIC_GUIDES there).
+//
+// Keep facts plain and checkable. Florida-specific facts link to FLHSMV or the
+// Florida Department of Revenue in `sources`.
+
+import type { TopicGuide } from './topic-guides'
+
+const DATE = '2026-11-30'
+
+const NOT_LEGAL =
+  'This guide is general information from people who close boat deals for a living, not legal advice. For a large or complicated deal, have a maritime attorney review the agreement.'
+
+export const TRANSACTION_GUIDES: TopicGuide[] = [
+  // ─────────────────────────────────────────────────────────────── purchase agreement
+  {
+    slug: 'boat-purchase-agreement',
+    title: 'Boat Purchase Agreement: What It Must Include (Private Sale)',
+    h1: 'Boat Purchase Agreement:',
+    h1Accent: 'What It Must Include',
+    description:
+      'What a boat purchase and sale agreement covers in a private sale: price, deposit, escrow, survey and sea trial conditions, acceptance, title, closing date and what happens if either side backs out.',
+    dateModified: DATE,
+    intro:
+      'A bill of sale records that the boat changed hands. A purchase agreement is what you sign before that, when you agree on a price but still need a survey, a sea trial, a loan payoff or a few days to move money. It is the document that decides who gets the deposit if something goes wrong, so it is worth getting right.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'If you are paying and taking the boat the same day, a good bill of sale may be all you need. If there is a deposit, a survey, a sea trial, a lender on the title, or any gap between the handshake and the closing, use a written purchase agreement.',
+        ],
+      },
+      {
+        h: 'What a boat purchase agreement should include',
+        list: [
+          'Buyer and seller: full legal names and addresses, and every owner on the title.',
+          'The boat: year, make, model, length, HIN, state registration or Coast Guard documentation number, engines with serial numbers, and the trailer if it is included.',
+          'What goes with the boat: electronics, canvas, dinghy, spares and gear. Write it down; arguments about the chartplotter happen at closing.',
+          'Purchase price, and how and when it is paid.',
+          'Deposit: the amount, who holds it (escrow, not the seller’s personal account), and when it becomes non-refundable.',
+          'Conditions: survey, sea trial, financing and clear title, each with a deadline.',
+          'Acceptance: how the buyer accepts or rejects the boat after the survey and sea trial, in writing, by a set date.',
+          'Who pays for the haul-out, survey and sea trial.',
+          'Liens: the seller delivers the boat free of liens, and any loan payoff comes out of the price at closing.',
+          'Closing date, place and delivery, and who carries the risk if the boat is damaged before then.',
+          'As-is language, if the boat is sold as-is after the buyer’s inspection.',
+          'What happens to the deposit if either side backs out.',
+          'Signatures and dates from every owner and every buyer.',
+        ],
+      },
+      {
+        h: 'How a private deal flows with an agreement',
+        ordered: true,
+        list: [
+          'Agree on a price and sign the purchase agreement.',
+          'The buyer’s deposit goes into escrow.',
+          'Survey and sea trial happen within the dates in the agreement.',
+          'The buyer accepts the boat, rejects it, or proposes a new price in writing.',
+          'If accepted: payoff to any lender, balance to the seller, bill of sale and title signed.',
+          'The buyer files for title and registration; the seller files any notice of sale.',
+        ],
+      },
+      {
+        h: 'Template vs a guided agreement',
+        paras: [
+          'A free template is better than a handshake, but a template does not chase deadlines, hold the deposit or tell you what happens when the survey finds a soft deck. BoatClosers builds the purchase agreement from your actual offer, keeps the survey and acceptance dates in front of both sides, routes the deposit to escrow, and generates the addendum if the price changes after the survey. Both parties sign online. It is a flat $249 per deal, not a commission.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Do I need a purchase agreement to buy a used boat from a private seller?',
+        a: 'Not always. If you pay and take the boat the same day, a complete bill of sale and a properly signed title are often enough. Once there is a deposit, a survey, a sea trial or a lender involved, a written purchase agreement is what protects the deposit and sets the deadlines.',
+      },
+      {
+        q: 'Is a boat purchase agreement legally binding?',
+        a: 'Generally yes, once both sides sign. That is why the conditions matter: a well-written agreement lets the buyer walk away with the deposit if the survey or sea trial fails within the agreed dates.',
+      },
+      {
+        q: 'Is a purchase agreement the same as a bill of sale?',
+        a: 'No. The purchase agreement is signed first and covers the terms of the deal. The bill of sale is signed at closing and records the transfer of ownership.',
+      },
+      {
+        q: 'Who writes the purchase agreement in a private boat sale?',
+        a: 'Either side can, but both must agree to it. BoatClosers builds it from the buyer’s offer so neither party has to draft it from scratch.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-bill-of-sale-vs-purchase-agreement', title: 'Bill of sale vs purchase agreement' },
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────── bill of sale vs agreement
+  {
+    slug: 'boat-bill-of-sale-vs-purchase-agreement',
+    title: 'Boat Bill of Sale vs Purchase Agreement: Which Do You Need?',
+    h1: 'Bill of Sale vs Purchase Agreement:',
+    h1Accent: 'Which Do You Need?',
+    description:
+      'The difference between a boat bill of sale and a boat purchase agreement, when a private sale needs one, the other, or both, and the order they get signed.',
+    dateModified: DATE,
+    intro:
+      'People search for both and often use the words as if they were the same document. They are not. One sets the terms of the deal; the other records the transfer. Which you need depends on how much time and money sit between the handshake and the hand-off.',
+    sections: [
+      {
+        h: 'The short answer',
+        list: [
+          'Purchase agreement: signed first. Sets the price, deposit, survey and sea trial conditions, deadlines and what happens if someone backs out.',
+          'Bill of sale: signed at closing. Records that the seller sold the boat to the buyer for a stated price on a stated date. Most states want it to title the boat.',
+        ],
+      },
+      {
+        h: 'You only need a bill of sale when',
+        list: [
+          'You are paying in full and taking the boat the same day.',
+          'There is no deposit to protect and no survey or sea trial to wait for.',
+          'There is no loan on the boat and the title is in the seller’s name.',
+          'The price is small enough that a dispute would not be worth a lawyer.',
+        ],
+      },
+      {
+        h: 'You need both when',
+        list: [
+          'A deposit changes hands before closing.',
+          'The deal depends on a survey, a sea trial or financing.',
+          'There is a lender on the title that has to be paid off.',
+          'The buyer is out of state or closing remotely.',
+          'It is a Coast Guard documented vessel.',
+          'The boat is worth enough that losing the deposit or the boat would hurt.',
+        ],
+      },
+      {
+        h: 'Which tool does which',
+        paras: [
+          'My Boat Closing ($29.99) is for the simple case: price agreed, small deal, same-day hand-off. It gives you your state’s own bill of sale, title signing help and a payment receipt. BoatClosers ($249) is for deals that need both: the purchase agreement, deposit and escrow, due diligence deadlines, then the bill of sale and closing documents, all signed online.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Can a bill of sale replace a purchase agreement?',
+        a: 'Only when nothing has to happen between agreeing and closing. A bill of sale says the sale is done; it says nothing about deposits, surveys or deadlines.',
+      },
+      {
+        q: 'Which one does the state need to title the boat?',
+        a: 'Usually the bill of sale and the signed title. Title offices rarely ask for the purchase agreement.',
+      },
+      {
+        q: 'Is a "boat purchase agreement" sometimes just a bill of sale?',
+        a: 'Some form sites use the names loosely. Read what the document actually covers: if it has no deposit, conditions or deadlines, it is a bill of sale whatever it is called.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
+      { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
+      { slug: 'agreed-on-a-price-for-a-boat-now-what', title: 'We agreed on a price. Now what?' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────── closing service
+  {
+    slug: 'boat-closing-service',
+    title: 'Boat Closing Service for Private Sales: Your Options and Costs',
+    h1: 'Who Closes a Private Boat Sale?',
+    h1Accent: 'Your Options, Compared',
+    description:
+      'Who handles the paperwork in a private boat sale: doing it yourself, a documentation agent, a maritime attorney, a broker, escrow-only services, or a flat-fee online closing platform like BoatClosers.',
+    dateModified: DATE,
+    intro:
+      'A broker does two jobs: finding the buyer and closing the deal. In a private sale you already found each other, so the question is who runs the closing: the agreement, the deposit, the deadlines and the paperwork. Here are the real options.',
+    sections: [
+      {
+        h: 'Doing it yourselves',
+        paras: [
+          'Fine for a small, same-day cash deal with a clean title. Use your state’s official bill of sale, sign the title correctly, and file on time. The risk grows quickly once a deposit, a survey or a loan is involved, because nobody is holding the money or tracking the dates.',
+        ],
+      },
+      {
+        h: 'A documentation agent',
+        paras: [
+          'Documentation agents prepare and file title and Coast Guard paperwork, often for a few hundred dollars plus government fees. They are excellent at filings. Most do not negotiate, hold deposits or manage survey deadlines.',
+        ],
+      },
+      {
+        h: 'A maritime attorney',
+        paras: [
+          'The right call for complex deals: disputes, estates, foreign buyers, large yachts. Typically billed hourly, so the cost scales with the work.',
+        ],
+      },
+      {
+        h: 'A broker, just for the closing',
+        paras: [
+          'Some brokers will close a deal they did not list, for a fee. Others offer escrow-only services. Ask exactly what the fee covers and who the broker represents.',
+        ],
+      },
+      {
+        h: 'Escrow-only services',
+        paras: [
+          'Escrow.com and marine escrow companies hold the money and release it when both sides confirm. They protect the funds; they do not write your agreement or run due diligence.',
+        ],
+      },
+      {
+        h: 'A flat-fee online closing platform',
+        paras: [
+          'BoatClosers runs the closing a broker would, for both parties, for a flat $249 per deal. One shared deal room holds offers and counteroffers, the purchase agreement, the deposit through Escrow.com or another escrow holder, survey and sea trial steps with deadlines, and the closing documents for your state, signed online. It is not a brokerage, does not list boats and never holds money.',
+          'For small, simple deals, My Boat Closing ($29.99) covers the bill of sale, title signing and receipt.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How much does it cost to close a private boat sale?',
+        a: 'It ranges from government filing fees alone (do it yourself) to a few hundred dollars (documentation agent or BoatClosers’ flat $249) to hourly attorney fees. Escrow fees, if you use escrow, are separate.',
+      },
+      {
+        q: 'Do I need a broker to close a boat sale?',
+        a: 'No. A broker is not required for a private sale. What you need is a clear agreement, safe handling of the money and correct paperwork.',
+      },
+      {
+        q: 'Is BoatClosers a broker?',
+        a: 'No. BoatClosers is an online closing tool. It does not represent either side, list boats or hold money.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'broker-vs-boatclosers-vs-diy', title: 'Broker vs BoatClosers vs doing it yourself' },
+      { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+      { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────── buy/sell safely
+  {
+    slug: 'how-to-buy-or-sell-a-boat-safely',
+    title: 'How to Buy or Sell a Boat Safely in a Private Sale',
+    h1: 'How to Buy or Sell a Boat',
+    h1Accent: 'Safely, Without a Broker',
+    description:
+      'A step-by-step plan for a safe private boat sale: verify the boat and the seller, put terms in writing, use escrow for the deposit, pay the safe way, and sign the paperwork correctly.',
+    dateModified: DATE,
+    intro:
+      'Most private boat deals that go wrong fail in the same few places: money sent before anyone checked the title, a deposit handed over on a handshake, or paperwork signed wrong. Each one has a simple fix.',
+    sections: [
+      {
+        h: 'If you are buying',
+        ordered: true,
+        list: [
+          'Check the HIN before you drive anywhere. Make sure the hull number on the boat matches the title and registration.',
+          'Check for liens. A loan on the boat stays with the boat, not the seller.',
+          'See the boat in person, or send someone you trust. Never pay for a boat nobody has seen.',
+          'Make sure the person selling is the person on the title. Ask to see ID next to the title.',
+          'Put the deal in writing before any deposit: price, conditions, deadlines.',
+          'Put the deposit in escrow, not in the seller’s account.',
+          'Do a survey and sea trial on anything you would hate to lose money on.',
+          'Pay the balance in a traceable way at closing, never by gift card, crypto or a wire to a changed account.',
+          'Sign the title and bill of sale correctly and file for title on time.',
+        ],
+      },
+      {
+        h: 'If you are selling',
+        ordered: true,
+        list: [
+          'Get your own paperwork in order first: title in hand, any loan payoff letter, registration.',
+          'Never accept a check for more than the price, and never refund an “overpayment.”',
+          'Don’t hand over the title or the boat until the money has actually cleared.',
+          'Put the deal in writing, including what happens to the deposit if the buyer walks.',
+          'Keep a copy of the signed title and bill of sale, and file a notice of sale if your state has one.',
+        ],
+      },
+      {
+        h: 'The tools for each step',
+        list: [
+          'Free HIN check and lien check: boatclosers.com/hin-check and boatclosers.com/lien-check.',
+          'A guided inspection before you pay for a survey: My Boat Inspector.',
+          'Small, simple deal with the price agreed: My Boat Closing ($29.99) for your state’s bill of sale, title signing and a payment receipt.',
+          'Anything with a deposit, survey, loan or distance: BoatClosers ($249 flat) for the agreement, escrow, deadlines and online signing.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What is the safest way to buy a boat from a private seller?',
+        a: 'Verify the HIN and title, check for liens, see the boat, sign a written agreement, put the deposit in escrow, and pay the balance in a traceable way only when the signed title is handed over.',
+      },
+      {
+        q: 'What is the safest way to sell a boat privately?',
+        a: 'Accept only payments that have actually cleared, never refund an overpayment, keep the title until you are paid, and use a written agreement so the deposit terms are clear.',
+      },
+      {
+        q: 'Should I use escrow for a private boat sale?',
+        a: 'For any meaningful deposit or a buyer you have never met, yes. Escrow holds the money until both sides have done what they agreed to.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+      { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
+      { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────────── escrow
+  {
+    slug: 'boat-escrow-for-private-sales',
+    title: 'Boat Escrow for Private Sales: How It Works and When to Use It',
+    h1: 'Boat Escrow for Private Sales:',
+    h1Accent: 'How It Works',
+    description:
+      'How escrow works in a private boat sale, who can hold the money (Escrow.com, an attorney, a title company, a broker trust account), what it costs, and how it fits with the survey and closing.',
+    dateModified: DATE,
+    intro:
+      'Escrow means a neutral third party holds the buyer’s money until both sides have done what they agreed to. In a private boat sale it solves the oldest problem in the deal: neither side wants to go first.',
+    sections: [
+      {
+        h: 'How it works, step by step',
+        ordered: true,
+        list: [
+          'Buyer and seller agree on the terms in writing: price, deposit, inspection period, closing date.',
+          'The buyer sends the deposit (or the full price) to the escrow holder, not to the seller.',
+          'The escrow holder confirms to both sides that the money is in.',
+          'Survey and sea trial happen during the inspection period.',
+          'The buyer accepts the boat. Title and paperwork are signed.',
+          'The escrow holder releases the money to the seller (and to any lender being paid off).',
+        ],
+      },
+      {
+        h: 'Who can hold the money',
+        list: [
+          'Escrow.com: an online escrow service with a process built for boats; fees are based on the price and paid by whoever the agreement says.',
+          'A maritime attorney’s trust account.',
+          'A title or documentation company that offers escrow.',
+          'A licensed yacht broker’s escrow or trust account, for a fee.',
+          'Never the seller’s personal account, and never a “friend’s” account.',
+        ],
+      },
+      {
+        h: 'When escrow is worth it',
+        list: [
+          'Any deposit you would hate to lose.',
+          'A buyer and seller who have never met, or are in different states.',
+          'A survey or sea trial between the deposit and closing.',
+          'A loan payoff that has to happen at closing.',
+        ],
+      },
+      {
+        h: 'How BoatClosers uses escrow',
+        paras: [
+          'BoatClosers never holds money. The deal room records the deposit terms in the purchase agreement, then routes the money to the escrow holder you choose, including Escrow.com. The deadlines for the survey, acceptance and closing stay in front of both parties until the escrow releases.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How much does boat escrow cost?',
+        a: 'It depends on the escrow holder and the price. Escrow.com publishes its fees by transaction amount; attorneys and brokers set their own. Agree in writing on who pays.',
+      },
+      {
+        q: 'Is escrow required in a private boat sale?',
+        a: 'No, but it is the standard way to protect a deposit when the buyer and seller don’t know each other.',
+      },
+      {
+        q: 'Does BoatClosers hold the money?',
+        a: 'No. BoatClosers sets up the terms and the steps; a separate escrow holder holds the funds.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+      { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
+    ],
+    links: [{ name: 'Escrow.com: how boat escrow works', url: 'https://www.escrow.com/learn-more/how-escrow-works/boat-escrow' }],
+  },
+
+  // ─────────────────────────────────────────────────────────────── how to pay
+  {
+    slug: 'how-to-pay-for-a-boat-private-sale',
+    title: 'Best Way to Pay for a Boat in a Private Sale (Ranked by Safety)',
+    h1: 'The Safest Ways to Pay',
+    h1Accent: 'for a Boat in a Private Sale',
+    description:
+      'Escrow, wire, cashier’s check, cash, Zelle and PayPal compared for private boat sales: what protects the buyer, what protects the seller, and the payment requests that mean scam.',
+    dateModified: DATE,
+    intro:
+      'How the money moves matters as much as the price. The right method depends on the amount and on whether the two of you have met, but some methods are simply unsafe for a boat at any price.',
+    sections: [
+      {
+        h: 'Ranked from safest to riskiest',
+        ordered: true,
+        list: [
+          'Escrow: a neutral holder releases the money when both sides confirm. Best for any meaningful amount or a buyer and seller who haven’t met.',
+          'Bank wire at closing, with the seller’s bank details confirmed by phone using a number you already have. Fast and final, so verify before you send.',
+          'Cashier’s check, verified by calling the issuing bank yourself (not a number printed on the check), ideally exchanged at the bank.',
+          'Cash for small deals, counted at a bank where it can be deposited on the spot.',
+          'Zelle, Venmo and similar apps: fine for small amounts between people who know each other; limits are low and payments are hard to reverse if something goes wrong.',
+        ],
+      },
+      {
+        h: 'Never pay or accept payment this way',
+        list: [
+          'Gift cards, crypto, or money transfer apps to a stranger.',
+          'A wire to account details that “changed” by email or text at the last minute.',
+          'A check for more than the price, with a request to refund the difference.',
+          'Any payment before the boat and the title have been verified.',
+        ],
+      },
+      {
+        h: 'Timing: when money should move',
+        list: [
+          'Deposit: when the purchase agreement is signed, into escrow.',
+          'Balance: at closing, at the same time as the signed title and bill of sale change hands.',
+          'Loan payoff: directly to the seller’s lender at closing, using the lender’s payoff letter.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Should I pay for a boat with a cashier’s check or a wire?',
+        a: 'Either can work. A wire is final, so confirm the seller’s account details by phone first. A cashier’s check should be verified directly with the issuing bank. For larger deals, escrow is safer than both.',
+      },
+      {
+        q: 'Is Zelle safe for buying a boat?',
+        a: 'Only for small amounts with someone you trust. Zelle payments are fast and hard to reverse, and daily limits are often too low for a boat.',
+      },
+      {
+        q: 'Can I pay for a boat with PayPal?',
+        a: 'Check PayPal’s current terms before relying on any buyer or seller protection for a vehicle or vessel. For a boat, escrow is the more reliable protection.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+      { slug: 'boat-buyer-overpayment-scam', title: 'The overpayment scam aimed at boat sellers' },
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely' },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────── backed out
+  {
+    slug: 'buyer-or-seller-backed-out-of-boat-deal',
+    title: 'Buyer or Seller Backed Out of a Boat Deal: Who Keeps the Deposit?',
+    h1: 'Someone Backed Out of the Boat Deal.',
+    h1Accent: 'Who Keeps the Deposit?',
+    description:
+      'What happens to a boat deposit when the buyer or seller backs out, why the written agreement decides it, and how survey and acceptance deadlines protect both sides.',
+    dateModified: DATE,
+    intro:
+      'This is the question people search after it is too late to fix. The answer almost always comes down to one thing: what the two of you put in writing before the deposit moved.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'If there is a written agreement, it decides. A buyer who rejects the boat within the inspection period, as the agreement allows, usually gets the deposit back. A buyer who simply changes their mind after accepting usually does not. With no written agreement, it becomes your word against theirs.',
+        ],
+      },
+      {
+        h: 'When the buyer backs out',
+        list: [
+          'Survey or sea trial failed, rejected in writing before the deadline: deposit normally returned, minus any costs the agreement says the buyer pays.',
+          'Financing fell through and the agreement has a financing condition: usually returned if the buyer met its own deadlines.',
+          'Buyer accepted the boat, then walked: the agreement usually lets the seller keep the deposit.',
+          'No written terms: expect a dispute.',
+        ],
+      },
+      {
+        h: 'When the seller backs out',
+        list: [
+          'A seller who backs out after signing usually has to return the full deposit.',
+          'If the seller took a higher offer after accepting yours, your agreement is your leverage. Talk to an attorney if the money is significant.',
+          'A seller who cannot deliver clear title (an unpaid lien, a missing co-owner) has not met their side of the deal.',
+        ],
+      },
+      {
+        h: 'How to avoid the fight entirely',
+        list: [
+          'Put the deposit in escrow, never in the other person’s account.',
+          'Write the inspection period, acceptance deadline and closing date as actual dates.',
+          'Require acceptance or rejection in writing.',
+          'Spell out what happens to the deposit in each case.',
+        ],
+        paras: [
+          'BoatClosers writes these terms into the purchase agreement and shows both sides whose turn it is and how long is left, so nobody misses a deadline by accident.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Is a boat deposit refundable?',
+        a: 'It depends on the written agreement. Deposits are usually refundable if the buyer rejects the boat within the inspection period, and usually non-refundable after the buyer accepts.',
+      },
+      {
+        q: 'Can I get my deposit back if the survey is bad?',
+        a: 'If your agreement makes the deal subject to a satisfactory survey and you reject in writing before the deadline, typically yes.',
+      },
+      {
+        q: 'What if we only had a verbal agreement?',
+        a: 'Then it is hard to prove what was agreed. Try to settle it directly; for a large amount, talk to an attorney.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+      { slug: 'boat-survey-came-back-bad', title: 'The survey came back bad. Now what?' },
+    ],
+  },
+
+  // ──────────────────────────────────────────────────────────────── contingencies
+  {
+    slug: 'boat-offer-contingencies',
+    title: 'Boat Offer Contingencies: Survey, Sea Trial, Financing and Title',
+    h1: 'What Conditions to Put',
+    h1Accent: 'in a Boat Offer',
+    description:
+      'The conditions (contingencies) that belong in a used boat offer: satisfactory survey, sea trial, financing, clear title and lien payoff, with deadlines and written acceptance.',
+    dateModified: DATE,
+    intro:
+      'A contingency is an exit door written into your offer: if this specific thing doesn’t check out by this date, you can walk away with your deposit. Without them, a bad survey can cost you the deposit as well as the boat.',
+    sections: [
+      {
+        h: 'The conditions most buyers use',
+        list: [
+          'Satisfactory marine survey, by a surveyor the buyer chooses, by a set date.',
+          'Satisfactory sea trial, with the engines run under load.',
+          'Financing approval, if you are borrowing.',
+          'Insurance: some buyers make the deal subject to getting coverage at a reasonable cost.',
+          'Clear title: the seller delivers the boat free of liens, with any loan paid off at closing.',
+          'Engine survey or oil analysis on bigger or older engines.',
+        ],
+      },
+      {
+        h: 'Make every condition specific',
+        list: [
+          'A date, not “soon.”',
+          'Who pays for it (haul-out, survey, sea trial fuel).',
+          'How the buyer accepts or rejects: in writing.',
+          'What happens next: deposit returned, or the parties can agree a new price.',
+        ],
+      },
+      {
+        h: 'After the survey: three options',
+        ordered: true,
+        list: [
+          'Accept the boat as-is and move to closing.',
+          'Reject the boat and get the deposit back.',
+          'Propose a new price based on the findings. If the seller agrees, sign an addendum.',
+        ],
+        paras: [
+          'BoatClosers gives the buyer exactly these three choices after due diligence, and generates the addendum automatically if the price changes.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What does “subject to survey” mean on a boat?',
+        a: 'It means the buyer can cancel, or renegotiate, if the marine survey finds problems, as long as they act within the agreed deadline.',
+      },
+      {
+        q: 'Do sellers accept contingent offers?',
+        a: 'Survey and sea trial conditions are standard in used boat sales. Sellers mainly want firm dates so the boat isn’t tied up indefinitely.',
+      },
+      {
+        q: 'How long should the inspection period be?',
+        a: 'Long enough to book a surveyor and a haul-out, often one to two weeks. Write the actual date into the agreement.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
+      { slug: 'who-pays-for-boat-survey-and-haul-out', title: 'Who pays for the survey and haul-out?' },
+      { slug: 'how-to-negotiate-boat-purchase', title: 'How to negotiate a private boat purchase' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────── survey/haul-out costs
+  {
+    slug: 'who-pays-for-boat-survey-and-haul-out',
+    title: 'Who Pays for the Boat Survey, Haul-Out and Sea Trial?',
+    h1: 'Who Pays for the Survey,',
+    h1Accent: 'Haul-Out and Sea Trial?',
+    description:
+      'The usual custom for who pays the marine survey, haul-out, bottom cleaning and sea trial costs in a used boat sale, and how to put it in writing so there is no argument.',
+    dateModified: DATE,
+    intro:
+      'It’s a small line in the deal that causes big arguments at the boatyard. Here is how it usually works, and why you should write it down anyway.',
+    sections: [
+      {
+        h: 'The usual custom',
+        list: [
+          'Marine survey: the buyer pays and chooses the surveyor. The surveyor works for the buyer.',
+          'Haul-out and short-haul: usually the buyer, since it is for the buyer’s inspection.',
+          'Pressure wash or bottom cleaning for the survey: often the buyer; agree it beforehand.',
+          'Sea trial fuel and captain: commonly the seller provides the boat ready to run; agree who pays fuel.',
+          'Engine survey and oil analysis: the buyer.',
+          'Repairs found by the survey: negotiated, either a price reduction or the seller fixes before closing.',
+        ],
+      },
+      {
+        h: 'Put it in the agreement',
+        paras: [
+          'Custom isn’t a contract. Write who pays each cost into the purchase agreement, along with the survey date and the acceptance deadline. BoatClosers includes these lines in the offer so they are settled before anyone books the travel lift.',
+        ],
+      },
+      {
+        h: 'If the buyer rejects the boat',
+        paras: [
+          'The buyer normally keeps paying for their own survey and haul-out. A seller who wants the next buyer to move faster can offer to buy the rejected buyer’s survey; some do.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Does the buyer or seller pay for a boat survey?',
+        a: 'By custom, the buyer pays and chooses the surveyor, because the survey is for the buyer’s protection.',
+      },
+      {
+        q: 'Who pays for the haul-out during a boat survey?',
+        a: 'Usually the buyer, but it is negotiable. Write it into the agreement.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'boat-survey-came-back-bad', title: 'The survey came back bad. Now what?' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────── overpayment scam
+  {
+    slug: 'boat-buyer-overpayment-scam',
+    title: 'Boat Seller Scams: The Overpayment and Fake Check Scam',
+    h1: 'The Overpayment Scam',
+    h1Accent: 'Aimed at Boat Sellers',
+    description:
+      'How the overpayment and fake cashier’s check scam targets people selling boats, the shipping-agent version, and the simple rules that stop it.',
+    dateModified: DATE,
+    intro:
+      'Sellers get scammed too. The most common version arrives as a too-easy buyer who never wants to see the boat.',
+    sections: [
+      {
+        h: 'How it works',
+        ordered: true,
+        list: [
+          'A “buyer” agrees to your price without seeing the boat, often claiming to be overseas, at sea or deployed.',
+          'They send a cashier’s check or money order for more than the price, “to cover the shipper.”',
+          'They ask you to deposit it and send the extra to their shipping agent.',
+          'The check bounces days or weeks later. You lose the money you sent, and sometimes the boat.',
+        ],
+      },
+      {
+        h: 'Warning signs',
+        list: [
+          'No interest in seeing the boat or asking real questions about it.',
+          'A check for more than the price.',
+          'A shipping agent you are asked to pay.',
+          'Pressure to act before the check “clears.”',
+          'Communication only by text or email, with odd grammar or a story that keeps changing.',
+        ],
+      },
+      {
+        h: 'Rules that stop it',
+        list: [
+          'Never accept more than the price, and never refund an overpayment.',
+          'Verify any cashier’s check with the issuing bank, using a number you look up yourself.',
+          '“Funds available” is not the same as “check cleared.” Wait for the bank to confirm.',
+          'Don’t sign over the title or release the boat until the money is final.',
+          'Use escrow for any buyer you haven’t met.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'A buyer wants to send a check for more than my asking price. Is it a scam?',
+        a: 'Almost certainly. Decline, and offer escrow for the exact price instead.',
+      },
+      {
+        q: 'How do I verify a cashier’s check?',
+        a: 'Call the issuing bank using a phone number from the bank’s official website, not the one printed on the check, and confirm the check number and amount.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+      { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
+      { slug: 'sell-a-boat-without-a-broker', title: 'How to sell a boat privately without a broker' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────── out of state
+  {
+    slug: 'buy-a-boat-out-of-state',
+    title: 'Buying a Boat Out of State or Long-Distance: How to Close Safely',
+    h1: 'Buying a Boat Out of State:',
+    h1Accent: 'How to Close Long-Distance',
+    description:
+      'How to buy a boat from another state: inspecting remotely, escrow, which state’s paperwork to use, sales tax and registration at home, and getting the boat home.',
+    dateModified: DATE,
+    intro:
+      'The boat you want is often three states away. Distance raises the stakes on every step, because you can’t just drive over and sort out a problem.',
+    sections: [
+      {
+        h: 'Before you commit',
+        list: [
+          'Run the HIN and a lien check.',
+          'Get a video walkthrough, or have the seller walk the boat on a live call.',
+          'Hire a local surveyor near the boat; you don’t have to attend.',
+          'Ask for the title, registration and maintenance records up front.',
+        ],
+      },
+      {
+        h: 'Closing from a distance',
+        ordered: true,
+        list: [
+          'Sign a purchase agreement with survey, sea trial and acceptance dates.',
+          'Put the deposit in escrow.',
+          'Survey and sea trial happen locally; you accept or reject in writing.',
+          'Sign the closing documents online where allowed; send wet-ink originals where the state requires them.',
+          'Escrow releases the money when the signed title is delivered.',
+        ],
+      },
+      {
+        h: 'Which state’s paperwork?',
+        paras: [
+          'The seller signs off the title the way the boat’s current state requires. You then title and register the boat in the state where you will keep and use it, following your state’s rules, and pay any sales or use tax there. Your state may give credit for tax already paid elsewhere. Check your state’s boating agency before you buy.',
+        ],
+      },
+      {
+        h: 'Getting it home',
+        list: [
+          'Book a licensed and insured boat transporter, or a delivery captain.',
+          'Get insurance in place before the boat moves.',
+          'Keep the bill of sale with the boat until your new registration arrives.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I buy a boat without seeing it in person?',
+        a: 'Yes, if someone qualified sees it for you: a local surveyor, plus a sea trial. Never send the full price for a boat nobody independent has inspected.',
+      },
+      {
+        q: 'Do I pay sales tax in the state I buy the boat or the state I keep it?',
+        a: 'Usually where you title and keep it. Many states give credit for tax paid elsewhere. Check with your state.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+      { slug: 'coast-guard-documented-boat-transfer', title: 'Transferring a Coast Guard documented boat' },
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────── stolen boat
+  {
+    slug: 'how-to-tell-if-a-boat-is-stolen',
+    title: 'How to Tell If a Boat Is Stolen Before You Buy It',
+    h1: 'Is This Boat Stolen?',
+    h1Accent: 'How to Check Before You Buy',
+    description:
+      'How to check whether a used boat is stolen: match the HIN to the title, spot altered hull numbers, check the seller’s ID, run a HIN check, and when to call local law enforcement.',
+    dateModified: DATE,
+    intro:
+      'A stolen boat doesn’t become yours just because you paid for it. If it is recovered, it goes back to the owner or the insurer, and your money goes with the thief.',
+    sections: [
+      {
+        h: 'Checks anyone can do',
+        ordered: true,
+        list: [
+          'Find the HIN on the transom (starboard side, near the top) and compare it to the title and registration character for character.',
+          'Look for a scratched, re-riveted, glued-over or re-painted HIN plate. On many boats there is a second, hidden HIN too.',
+          'Check that the registration numbers on the hull match the registration card.',
+          'Ask to see the seller’s ID next to the title. Names should match.',
+          'Run a free HIN check to confirm the HIN is valid for the year and builder.',
+          'Compare the engine serial numbers to any paperwork.',
+        ],
+      },
+      {
+        h: 'Red flags',
+        list: [
+          'No title, or a “lost” title with a promise to mail it later.',
+          'A price far below the market with pressure to pay cash today.',
+          'A seller who won’t meet at a home, marina or storage yard.',
+          'A trailer with no plate or paperwork.',
+        ],
+      },
+      {
+        h: 'If something doesn’t add up',
+        paras: [
+          'Walk away and, if you suspect theft, contact local law enforcement or your state’s marine patrol with the HIN. Do not confront the seller.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I check if a boat is stolen by the HIN?',
+        a: 'You can confirm the HIN is valid and matches the paperwork. Theft records are held by law enforcement and some paid history services; if you suspect theft, give the HIN to local law enforcement.',
+      },
+      {
+        q: 'What happens if I buy a stolen boat?',
+        a: 'If it is recovered, it is usually returned to the owner or their insurer. You would have to recover your money from the seller.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+      { slug: 'sell-a-boat-without-a-title', title: 'Selling or buying a boat without a title' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────── lost title (FL)
+  {
+    slug: 'sell-a-boat-without-a-title',
+    title: 'Selling a Boat Without a Title (Lost Title in Florida and Other States)',
+    h1: 'Selling a Boat',
+    h1Accent: 'Without the Title',
+    description:
+      'What to do when the boat title is lost: get a duplicate before the sale (Florida form HSMV 82101), what changes if there is a lien, and why buyers should never accept “I’ll mail it later.”',
+    dateModified: DATE,
+    intro:
+      'A missing title is common and usually easy to fix. The fix is simple: the owner gets a duplicate before the sale, not after.',
+    sections: [
+      {
+        h: 'Sellers: get a duplicate first',
+        paras: [
+          'Apply to the state that issued the title. In Florida, the titled owner applies for a duplicate with form HSMV 82101 at a county tax collector or license plate agency. If there is still a lien on record, only the lienholder can apply for the duplicate. If the boat is titled in another state, the duplicate has to come from that state.',
+          'Florida also has a process that combines a duplicate with the transfer to a buyer, done at the tax collector’s office; ask your tax collector if you want to do both at once.',
+        ],
+      },
+      {
+        h: 'Buyers: don’t pay for a missing title',
+        list: [
+          'Don’t accept “the title is in the mail” or “I’ll send it later.”',
+          'Make the duplicate title a condition of the deal, or close at the tax collector together.',
+          'If the seller can’t get a duplicate, ask why. That is often the real story.',
+        ],
+      },
+      {
+        h: 'Boats that don’t have titles',
+        paras: [
+          'Some states don’t title boats at all, or only boats above a certain length or with a motor. In those states the bill of sale and registration are the ownership papers. Check the rules in both the boat’s state and yours.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I sell a boat without a title in Florida?',
+        a: 'For a titled boat, get a duplicate first with form HSMV 82101 from a county tax collector or license plate agency. If there is a lien on record, the lienholder applies.',
+      },
+      {
+        q: 'How long does a duplicate Florida boat title take?',
+        a: 'FLHSMV says a duplicate is mailed within a few working days of the application, and some counties offer faster, expedited duplicates for an added fee.',
+      },
+      {
+        q: 'Is it safe to buy a boat without a title?',
+        a: 'Not for a boat that should have one. Make the title a condition of paying.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'florida-boat-bill-of-sale', title: 'Florida boat bill of sale' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'register-a-boat-after-buying-florida', title: 'Registering a boat after you buy it in Florida' },
+    ],
+    sources: [
+      { name: 'FLHSMV: duplicate vessel titles (HSMV 82101)', url: 'https://flhsmv.gov/motor-vehicles-tags-titles/vessels/vessel-titling-registrations/renewals-title-transfers-duplicate-certificates' },
+      { name: 'FLHSMV form HSMV 82101', url: 'https://www.flhsmv.gov/pdf/forms/82101.pdf' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────── FL sales tax
+  {
+    slug: 'florida-boat-sales-tax-private-sale',
+    title: 'Florida Sales Tax on a Used Boat From a Private Seller',
+    h1: 'Florida Sales Tax',
+    h1Accent: 'on a Private Boat Sale',
+    description:
+      'Do you pay sales tax buying a used boat from a private seller in Florida? Yes: 6% plus county surtax, paid at the tax collector when you title, with a maximum of $18,000 per boat.',
+    dateModified: DATE,
+    intro:
+      'Buying from a private seller instead of a dealer doesn’t make the sale tax-free in Florida. You just pay it in a different place.',
+    sections: [
+      {
+        h: 'The short answer',
+        list: [
+          'Yes, Florida tax is due on a used boat bought from a private seller.',
+          'The rate is the 6% state tax plus any county discretionary sales surtax.',
+          'The total tax on one boat is capped at $18,000 (state tax and surtax combined).',
+          'A private seller doesn’t collect it. The buyer pays it to the county tax collector or license plate agency when titling and registering the boat.',
+        ],
+      },
+      {
+        h: 'What it’s based on',
+        paras: [
+          'Tax is figured on the purchase price, which is why the price on the bill of sale matters. Write the real price. Florida’s bill of sale (HSMV 82050) and the title application both record it.',
+        ],
+      },
+      {
+        h: 'Boats bought out of state',
+        paras: [
+          'Florida use tax can apply to a boat bought elsewhere and brought into Florida. Florida allows a credit for a like tax lawfully paid in another state; you pay the difference if the other state’s tax was lower.',
+        ],
+      },
+      {
+        h: 'Trailers and motors',
+        paras: [
+          'A trailer is titled and registered on its own, and a separately priced motor or trailer may be taxed separately. List each item and its price on the bill of sale.',
+        ],
+      },
+      {
+        h: 'A note',
+        paras: [
+          'Tax rules have exemptions and special cases. For anything unusual, check with the Florida Department of Revenue or your county tax collector before you buy.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do I pay sales tax on a used boat from a private seller in Florida?',
+        a: 'Yes. The buyer pays Florida’s 6% tax plus any county surtax to the tax collector when titling the boat, up to a maximum of $18,000 per boat.',
+      },
+      {
+        q: 'What is the maximum sales tax on a boat in Florida?',
+        a: '$18,000, including both the state tax and any county surtax.',
+      },
+      {
+        q: 'Can I write a lower price on the bill of sale to save tax?',
+        a: 'No. Understating the price is tax fraud, and the price on the bill of sale should match what was actually paid.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'register-a-boat-after-buying-florida', title: 'Registering a boat after you buy it in Florida' },
+      { slug: 'florida-boat-bill-of-sale', title: 'Florida boat bill of sale' },
+      { slug: 'buy-used-boat-private-seller-florida', title: 'Buying a used boat from a private seller in Florida' },
+    ],
+    sources: [
+      { name: 'Florida Department of Revenue: Sales and Use Tax on Boats', url: 'https://www.floridarevenue.com/Forms_library/current/gt800006.pdf' },
+      { name: 'Florida Department of Revenue: Sales and Use Tax on Boats, information for owners and purchasers', url: 'https://www.floridarevenue.com/Forms_library/current/brochure/gt800005.pdf' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────── FL registration
+  {
+    slug: 'register-a-boat-after-buying-florida',
+    title: 'How to Title and Register a Boat After Buying It in Florida',
+    h1: 'Titling and Registering a Boat',
+    h1Accent: 'After You Buy It in Florida',
+    description:
+      'You have 30 days to title and register a used boat in Florida. What to bring to the tax collector (HSMV 82040 VS, the signed title, bill of sale, ID), what to keep aboard meanwhile, and what changes for documented boats.',
+    dateModified: DATE,
+    intro:
+      'The deal is done, the boat is yours. Florida gives you a short window to put it in your name, and the paperwork is simple if you bring the right things the first time.',
+    sections: [
+      {
+        h: 'The deadline',
+        paras: [
+          'A buyer of a new or used vessel has 30 days to title and register it in Florida. During those 30 days, keep proof of the purchase date aboard; a properly completed bill of sale works. Operating an unregistered vessel after 30 days is a second-degree misdemeanor, and a late transfer adds a penalty fee.',
+        ],
+      },
+      {
+        h: 'What to bring to the tax collector',
+        list: [
+          'Form HSMV 82040 VS, Application for Certificate of Vessel Title, completed and signed. Use the current version; older versions can be rejected.',
+          'The Florida title, signed over to you by every seller listed on it (or the out-of-state title or Coast Guard paperwork).',
+          'The bill of sale showing the price and date (HSMV 82050 or your own complete bill of sale).',
+          'Your valid driver license, ID card or passport.',
+          'Payment for title and registration fees and the sales or use tax.',
+          'A lien release, if the title still shows a lien that was paid off.',
+        ],
+      },
+      {
+        h: 'Special cases',
+        list: [
+          'Out-of-state boat: bring that state’s title or registration; a HIN verification may be required.',
+          'Coast Guard documented boat: it is documented federally, but you still register it in Florida if you use it here.',
+          'Trailer: titled and registered separately, as a vehicle.',
+          'Two buyers: the way your names are joined (“and” vs “or”) matters later when you sell.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How long do I have to register a boat after buying it in Florida?',
+        a: '30 days from the purchase. Keep the bill of sale aboard as proof of the purchase date until then.',
+      },
+      {
+        q: 'Where do I register a boat in Florida?',
+        a: 'At a county tax collector’s office or licensed plate agency.',
+      },
+      {
+        q: 'What form do I need to title a boat in Florida?',
+        a: 'HSMV 82040 VS, the Application for Certificate of Vessel Title, along with the signed title, bill of sale and ID.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'florida-boat-sales-tax-private-sale', title: 'Florida sales tax on a private boat sale' },
+      { slug: 'florida-boat-bill-of-sale', title: 'Florida boat bill of sale' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+    ],
+    sources: [
+      { name: 'FLHSMV: vessel titling and registration', url: 'https://flhsmv.gov/motor-vehicles-tag-titles/vessels/vessel-titling-registrations' },
+      { name: 'FLHSMV form HSMV 82040 VS', url: 'https://www.flhsmv.gov/pdf/forms/82040-vs.pdf' },
+    ],
+  },
+
+  // ────────────────────────────────────────────────────────────────────── as-is
+  {
+    slug: 'sell-a-boat-as-is',
+    title: 'Selling a Boat As-Is: What It Means and What to Write',
+    h1: 'Selling a Boat As-Is:',
+    h1Accent: 'What It Means',
+    description:
+      'What “as-is” means in a private boat sale, what it does and does not protect, sample as-is wording for a bill of sale, and why honest disclosure still matters.',
+    dateModified: DATE,
+    intro:
+      'Most private boats are sold as-is. That’s normal and fair, as long as both sides understand what it covers and what it doesn’t.',
+    sections: [
+      {
+        h: 'What as-is means',
+        paras: [
+          'The buyer takes the boat in its current condition, with no promise from the seller that anything works or will keep working. The buyer’s protection is their own inspection, survey and sea trial before they accept the boat.',
+        ],
+      },
+      {
+        h: 'What it doesn’t cover',
+        list: [
+          'Lying. Hiding a known problem or saying something false can still create liability.',
+          'Title. As-is doesn’t excuse a seller from delivering clear title free of liens.',
+          'Anything the seller promised in writing elsewhere in the agreement.',
+        ],
+      },
+      {
+        h: 'Sample wording',
+        paras: [
+          '“The vessel, engines, trailer and equipment are sold AS-IS, WHERE-IS, with no warranties of any kind, express or implied, including merchantability or fitness for a particular purpose. Buyer has had the opportunity to inspect, survey and sea trial the vessel and accepts it in its present condition.”',
+          'Use your state’s official bill of sale where one exists, and add the as-is wording where the form allows or in the purchase agreement.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Can a buyer come back after an as-is boat sale?',
+        a: 'Generally not for condition the buyer could have found by inspecting. Fraud, a false statement or a title problem are different.',
+      },
+      {
+        q: 'Should I still disclose problems if I sell as-is?',
+        a: 'Yes. Disclosing what you know protects you and builds trust with buyers.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
+      { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence' },
+      { slug: 'after-you-sell-a-boat', title: 'What to do after you sell a boat' },
+    ],
+  },
+
+  // ────────────────────────────────────────────────────────────── two owners
+  {
+    slug: 'sell-a-boat-with-two-owners',
+    title: 'Selling a Boat With Two Owners (Divorce, Partners, “And” vs “Or”)',
+    h1: 'Selling a Boat',
+    h1Accent: 'With Two Owners on the Title',
+    description:
+      'How co-ownership affects a boat sale: “and” vs “or” on the title, when every owner has to sign, divorce and partnership sales, and what a buyer should check.',
+    dateModified: DATE,
+    intro:
+      'Two names on a title can turn a simple sale into a stalled one. It usually comes down to one small word between the names.',
+    sections: [
+      {
+        h: '“And” vs “or”',
+        list: [
+          'Names joined by “and”: usually every owner must sign to sell.',
+          'Names joined by “or”: usually either owner can sign alone.',
+          'Check the title itself, and your state’s rules, before you list the boat.',
+        ],
+      },
+      {
+        h: 'When one owner can’t be there',
+        list: [
+          'A power of attorney lets someone sign for an absent owner. Florida has its own form for this.',
+          'A deceased co-owner: see the inherited boat process.',
+          'An owner who refuses to sign: the sale can’t close until that is resolved, sometimes through a court in a divorce.',
+        ],
+      },
+      {
+        h: 'Buyers: check every name',
+        paras: [
+          'Every owner on the title should sign the title and bill of sale (or sign through a valid power of attorney). Don’t pay one owner on the promise that the other “is fine with it.”',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do both owners have to sign to sell a boat?',
+        a: 'If the names are joined by “and,” usually yes. If by “or,” usually either can sign. Check the title and your state’s rules.',
+      },
+      {
+        q: 'Can I sell a boat during a divorce?',
+        a: 'Often only with both owners’ signatures or a court order. Talk to your divorce attorney before listing it.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'sell-an-inherited-boat', title: 'Selling an inherited boat' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence' },
+    ],
+  },
+]
