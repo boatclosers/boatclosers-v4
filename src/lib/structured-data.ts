@@ -47,7 +47,7 @@ export const organization = {
     { '@type': 'Organization', '@id': 'https://myboatinspector.com/#organization', name: 'My Boat Inspector', url: 'https://myboatinspector.com' },
     { '@type': 'Organization', '@id': 'https://myboatlogs.com/#organization', name: 'My Boat Logs', url: 'https://myboatlogs.com' },
     { '@type': 'Organization', '@id': 'https://www.myboatlisting.com/#organization', name: 'My Boat Listing', url: 'https://www.myboatlisting.com' },
-    { '@type': 'Organization', '@id': 'https://hurricane-plan.vercel.app/#organization', name: 'BoatClosers Hurricane Plan', url: 'https://hurricane-plan.vercel.app' },
+    { '@type': 'Organization', '@id': 'https://www.boatclosers.com/hurricane-plan/#organization', name: 'BoatClosers Hurricane Plan', url: 'https://www.boatclosers.com/hurricane-plan' },
   ],
   sameAs: [] as string[],
 }
