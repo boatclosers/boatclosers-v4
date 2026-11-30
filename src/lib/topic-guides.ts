@@ -18,9 +18,11 @@ export type TopicGuide = {
   links?: { name: string; url: string; note?: string }[]
 }
 
+import { TRANSACTION_GUIDES } from './topic-guides-transaction'
+
 const DATE = '2026-11-14'
 
-export const TOPIC_GUIDES: TopicGuide[] = [
+const CORE_GUIDES: TopicGuide[] = [
   {
     slug: 'buy-a-boat-with-a-loan-on-it',
     title: 'How to Buy a Boat When the Seller Still Owes Money on It',
@@ -702,6 +704,10 @@ export const TOPIC_GUIDES: TopicGuide[] = [
     ],
   },
 ]
+
+// Guides for people ready to transact now (purchase agreement, escrow, paying,
+// Florida tax and registration, and more). Kept in their own file.
+export const TOPIC_GUIDES: TopicGuide[] = [...CORE_GUIDES, ...TRANSACTION_GUIDES]
 
 export function getTopicGuide(slug: string) {
   const g = TOPIC_GUIDES.find((x) => x.slug === slug)
