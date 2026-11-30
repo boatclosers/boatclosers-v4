@@ -698,8 +698,8 @@ const CORE_GUIDES: TopicGuide[] = [
       { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
     ],
     links: [
-      { name: 'BoatClosers Hurricane Plan', url: 'https://hurricane-plan.vercel.app', note: 'free hurricane plan for the boat you own' },
-      { name: 'Buying a used boat after hurricane season (Hurricane Plan guide)', url: 'https://hurricane-plan.vercel.app/guides/buying-a-used-boat-after-a-hurricane' },
+      { name: 'BoatClosers Hurricane Plan', url: 'https://www.boatclosers.com/hurricane-plan', note: 'free hurricane plan for the boat you own' },
+      { name: 'Buying a used boat after hurricane season (Hurricane Plan guide)', url: 'https://www.boatclosers.com/hurricane-plan/guides/buying-a-used-boat-after-a-hurricane' },
       { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'walk the boat system by system before you pay for a survey' },
     ],
   },
