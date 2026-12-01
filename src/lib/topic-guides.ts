@@ -703,6 +703,74 @@ const CORE_GUIDES: TopicGuide[] = [
       { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'walk the boat system by system before you pay for a survey' },
     ],
   },
+  {
+    slug: 'private-boat-sale-closed-without-a-broker',
+    title: 'Our First BoatClosers Deal Closed: A Private Boat Sale With No Broker and No Commission',
+    h1: 'Our First Deal Closed:',
+    h1Accent: 'A Private Boat Sale, No Broker',
+    description:
+      'A Ranger Tug sold between a private buyer and a private seller, start to finish on BoatClosers. What the closing looked like and what it shows about selling a boat without a broker.',
+    dateModified: '2026-12-01',
+    intro:
+      'A Ranger Tug recently changed hands between a private buyer and a private seller, start to finish on BoatClosers. No listing broker, no buyer’s broker, no commission. Just a clear process, a safe path for the money, and paperwork done right the first time.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Most boats sell privately, and buyers and sellers find each other just fine. The hard part is the closing: a written offer, a protected deposit, a plan for the survey, and the right bill of sale and title steps. BoatClosers walks both sides through all of it for a flat $249.',
+        ],
+      },
+      {
+        h: 'Where private boat deals usually get stuck',
+        list: [
+          'Who writes the offer, and what goes in it?',
+          'Where does the deposit go so nobody gets burned?',
+          'What happens if the survey turns something up?',
+          'Which bill of sale does your state accept?',
+          'How do you sign the title so the transfer goes through the first time?',
+        ],
+      },
+      {
+        h: 'How the deal closed',
+        ordered: true,
+        list: [
+          'The buyer and seller negotiated in a shared Deal Room, with every offer and counter on record and a clear view of whose turn it was.',
+          'The accepted offer became a purchase agreement with the price, deposit, survey and sea trial terms, and closing date.',
+          'The money moved through an escrow option, such as Escrow.com, instead of a wire to a stranger. BoatClosers never holds funds.',
+          'After the survey, the buyer had three clear choices: accept the boat, reject it and recover the deposit, or propose a new price.',
+          'Both sides signed the closing documents and the title, and the deal was done.',
+        ],
+      },
+      {
+        h: 'What the first deal showed',
+        list: [
+          'Buyers and sellers want structure, not a middleman. They were capable; they needed a clear process and a neutral place to run it.',
+          'Trust comes from the process: an escrow path for the money, a written offer history and the right paperwork.',
+          'Timing matters. Closing help matters most the moment you have found the boat and agreed on a price.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do I need a broker to sell or buy a boat privately?',
+        a: 'No. Brokers are useful for marketing a boat and finding a buyer. If you have already found each other, you can close the deal yourselves, as long as the offer, deposit, survey and paperwork are handled properly.',
+      },
+      {
+        q: 'How much does BoatClosers cost?',
+        a: 'A flat $249 for the deal, not a percentage of the price. For small, simple deals there is My Boat Closing at $29.99, which starts with a free HIN check.',
+      },
+      {
+        q: 'Does BoatClosers hold my money?',
+        a: 'No. Funds go through the escrow option you choose, such as Escrow.com. BoatClosers never holds, touches or releases money.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'sell-a-boat-without-a-broker', title: 'How to sell a boat privately without a broker' },
+      { slug: 'agreed-on-a-price-for-a-boat-now-what', title: 'We agreed on a price. Now what?' },
+      { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+    ],
+  },
 ]
 
 // Guides for people ready to transact now (purchase agreement, escrow, paying,
