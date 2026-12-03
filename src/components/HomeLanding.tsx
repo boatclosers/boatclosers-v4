@@ -218,6 +218,11 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
               <WatchVideo video="boatclosers" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }} />
             </div>
             <p style={{ fontSize: 14, color: N.sounding, marginTop: 22 }}>Free to start. Pay only when you’re ready to sign. The other party joins free.</p>
+            <p style={{ fontSize: 15, color: '#c9d4e2', marginTop: 10 }}>
+              Still looking at a boat?{' '}
+              <a href="/hin-check" style={{ color: N.brassLt, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4 }}>Run a free HIN check</a>
+              {' '}to see the builder, year, recalls and Coast Guard records. No email needed.
+            </p>
           </div>
           <DealRoom />
         </div>
