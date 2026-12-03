@@ -255,6 +255,7 @@ const CORE_GUIDES: TopicGuide[] = [
       { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat when the seller still owes money on it' },
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
       { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
+      { slug: 'buy-a-boat-out-of-state', title: 'Buying a boat out of state or long-distance' },
     ],
     sources: [
       {
@@ -345,6 +346,8 @@ const CORE_GUIDES: TopicGuide[] = [
       { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
       { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat when the seller still owes money on it' },
       { slug: 'how-to-negotiate-boat-purchase', title: 'How to negotiate a private boat purchase' },
+      { slug: 'boat-buyer-overpayment-scam', title: 'The overpayment and fake check scam' },
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely in a private sale' },
     ],
   },
 
@@ -430,6 +433,8 @@ const CORE_GUIDES: TopicGuide[] = [
       { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
       { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what to put in it' },
+      { slug: 'boat-offer-contingencies', title: 'Boat offer contingencies' },
     ],
   },
 
@@ -769,6 +774,7 @@ const CORE_GUIDES: TopicGuide[] = [
       { slug: 'sell-a-boat-without-a-broker', title: 'How to sell a boat privately without a broker' },
       { slug: 'agreed-on-a-price-for-a-boat-now-what', title: 'We agreed on a price. Now what?' },
       { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely in a private sale' },
     ],
   },
 ]
