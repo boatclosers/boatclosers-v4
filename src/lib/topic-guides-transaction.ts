@@ -376,6 +376,8 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
       { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
       { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
+      { slug: 'buyer-or-seller-backed-out-of-boat-deal', title: 'Buyer or seller backed out: who keeps the deposit?' },
+      { slug: 'boat-buyer-overpayment-scam', title: 'The overpayment and fake check scam' },
     ],
     links: [{ name: 'Escrow.com: how boat escrow works', url: 'https://www.escrow.com/learn-more/how-escrow-works/boat-escrow' }],
   },
@@ -440,6 +442,7 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
       { slug: 'boat-buyer-overpayment-scam', title: 'The overpayment scam aimed at boat sellers' },
       { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely' },
+      { slug: 'buy-a-boat-out-of-state', title: 'Buying a boat out of state or long-distance' },
     ],
   },
 
@@ -578,6 +581,7 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
       { slug: 'who-pays-for-boat-survey-and-haul-out', title: 'Who pays for the survey and haul-out?' },
       { slug: 'how-to-negotiate-boat-purchase', title: 'How to negotiate a private boat purchase' },
+      { slug: 'buyer-or-seller-backed-out-of-boat-deal', title: 'Buyer or seller backed out: who keeps the deposit?' },
     ],
   },
 
@@ -1009,6 +1013,7 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'florida-boat-sales-tax-private-sale', title: 'Florida sales tax on a private boat sale' },
       { slug: 'florida-boat-bill-of-sale', title: 'Florida boat bill of sale' },
       { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'buy-a-boat-out-of-state', title: 'Buying a boat out of state or long-distance' },
     ],
     sources: [
       { name: 'FLHSMV: vessel titling and registration', url: 'https://flhsmv.gov/motor-vehicles-tag-titles/vessels/vessel-titling-registrations' },
