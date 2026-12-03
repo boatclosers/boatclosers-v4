@@ -5798,6 +5798,71 @@ function Welcome({ name, role, onStart, onSignOut }) {
   );
 }
 
+// ── WELCOME FROM ANOTHER APP ── shown before sign-in when someone arrives from
+// My Boat Listing ("Make an offer") or My Boat Inspector, so a first-time visitor
+// sees their boat and what BoatClosers does before being asked to make an account.
+function HandoffWelcome({ info, onSignup, onLogin, onLearnMore }) {
+  const selling = info?.role === "seller";
+  const boat = info?.boat || "";
+  const from = info?.from || "";
+  const points = selling
+    ? [
+        ["Offers in writing", "Buyers make real offers and you counter back and forth in one deal room, not a text thread."],
+        ["The deposit, on record", "Agree where the buyer's deposit goes (escrow, an attorney or title company, or you) and both of you confirm it arrived. BoatClosers never holds the money."],
+        ["Survey, sea trial and title, tracked", "Every due diligence step has a checklist and a deadline, so nothing slips."],
+        ["All the paperwork", "Purchase agreement, bill of sale and the rest for your state, e-signed where the law allows."],
+      ]
+    : [
+        ["Make a real offer", "Send a written offer with your terms. Counter back and forth with the seller in one deal room."],
+        ["A safer deposit", "Choose where it goes (an escrow company, an attorney or title company, or the seller) and both of you confirm it in writing. BoatClosers never holds the money."],
+        ["Survey, sea trial and title, tracked", "Every due diligence step has a checklist and a deadline, so you know what to check before you pay."],
+        ["All the paperwork", "Purchase agreement, bill of sale and the rest for your state, e-signed where the law allows."],
+      ];
+  return (
+    <div style={{ minHeight:"100vh", background:C.navy, display:"flex", flexDirection:"column" }}>
+      <div style={{ padding:"1.5rem 2rem", display:"flex", alignItems:"center", justifyContent:"center", borderBottom:"1px solid rgba(184,134,58,0.2)" }}>
+        <div style={{ textAlign:"center" }}>
+          <div style={{ ...S.logo, fontSize:22 }}>BOATCLOSERS<span style={{ color:C.brass }}>.COM</span></div>
+          <div style={{ ...S.logoSub, color:"rgba(255,255,255,0.35)" }}>PRIVATE VESSEL TRANSACTIONS</div>
+        </div>
+      </div>
+      <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:"2rem 1.25rem" }}>
+        <div style={{ background:"#fff", borderRadius:10, padding:"2.25rem 2rem", width:"100%", maxWidth:520, border:`1px solid rgba(184,134,58,0.2)`, fontFamily:FONT.sans }}>
+          {from && <div style={{ fontSize:12, fontWeight:700, letterSpacing:1.4, textTransform:"uppercase", color:C.brass, marginBottom:8 }}>From {from}</div>}
+          <h1 style={{ ...S.h1, marginBottom:10 }}>
+            {selling ? (boat ? `Close the sale of your ${boat}, safely` : "Close your boat sale, safely") : (boat ? `Make your offer on the ${boat}` : "Make your offer, safely")}
+          </h1>
+          <p style={{ fontSize:15, color:C.slate, lineHeight:1.6, margin:"0 0 20px" }}>
+            BoatClosers walks {selling ? "you and your buyer" : "you and the seller"} through a private boat sale step by step, the way a broker would, without the broker's commission.
+            {boat ? " We've already filled in the boat for you." : ""}
+          </p>
+          <div style={{ display:"grid", gap:14, marginBottom:22 }}>
+            {points.map(([t, d]) => (
+              <div key={t} style={{ display:"flex", gap:12, alignItems:"flex-start" }}>
+                <span aria-hidden="true" style={{ flex:"none", width:22, height:22, borderRadius:11, background:C.tealLight, color:C.teal, fontSize:13, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center", marginTop:1 }}>✓</span>
+                <div>
+                  <div style={{ fontSize:14.5, fontWeight:700, color:C.navy }}>{t}</div>
+                  <div style={{ fontSize:13.5, color:C.slate, lineHeight:1.5, marginTop:2 }}>{d}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ background:C.sand, borderRadius:8, padding:"12px 14px", fontSize:13.5, color:C.navy, lineHeight:1.55, marginBottom:20 }}>
+            <strong>Free to start.</strong> Nothing to pay until a price is agreed and both of you sign. Then whoever started the deal pays a flat $249, once. No commission.
+          </div>
+          <button style={{ ...S.btnBrass, width:"100%", fontSize:15, padding:"13px" }} onClick={onSignup}>
+            {selling ? "Create my free account" : "Create my free account and make an offer"}
+          </button>
+          <div style={{ display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:10, marginTop:14, fontSize:13 }}>
+            <button onClick={onLogin} style={{ background:"none", border:"none", padding:0, cursor:"pointer", color:C.navy, fontWeight:600, textDecoration:"underline", fontFamily:FONT.sans }}>I already have an account</button>
+            <button onClick={onLearnMore} style={{ background:"none", border:"none", padding:0, cursor:"pointer", color:C.slate, textDecoration:"underline", fontFamily:FONT.sans }}>Learn more about BoatClosers</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function AuthScreen({ onAuth, prefillEmail, notice, defaultMode, defaultRole, onHome }) {
   const [mode, setMode] = useState(defaultMode || "signup");
   const [role, setRole] = useState(defaultRole || null);
@@ -6461,6 +6526,8 @@ export default function BoatClosers() {
   const [myDeals, setMyDeals] = useState([]);
   const [myDealsLoading, setMyDealsLoading] = useState(false);
   const [authRole, setAuthRole] = useState(null);
+  const [authMode, setAuthMode] = useState(null); // "login" when they tap "I already have an account"
+  const [handoffInfo, setHandoffInfo] = useState(null); // boat coming from My Boat Listing / My Boat Inspector
   const [stripeReturn, setStripeReturn] = useState(null);
   // Guide pages link to /?start=buyer|seller — open sign-up with that role
   // picked, unless someone is already signed in (they go to their deals).
@@ -6483,11 +6550,22 @@ export default function BoatClosers() {
       if (fi && fi.length <= 3000 && /^[A-Za-z0-9_-]+$/.test(fi)) {
         localStorage.setItem("bc_from_inspector", fi);
         let fiRole = "buyer";
-        try { fiRole = JSON.parse(decodeURIComponent(escape(atob(fi.replace(/-/g, "+").replace(/_/g, "/"))))).role === "sell" ? "seller" : "buyer"; } catch (e) {}
+        let fiInfo = { role: "buyer", boat: "", from: "" };
+        try {
+          const d = JSON.parse(decodeURIComponent(escape(atob(fi.replace(/-/g, "+").replace(/_/g, "/")))));
+          fiRole = d.role === "sell" ? "seller" : "buyer";
+          const clean = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, n) : "");
+          fiInfo = {
+            role: fiRole,
+            boat: [clean(d.year, 4), clean(d.make, 60), clean(d.model, 80)].filter(Boolean).join(" "),
+            from: d.src === "mbl" ? "My Boat Listing" : d.src === "mbi" ? "My Boat Inspector" : "",
+          };
+        } catch (e) {}
         qs.delete("fromInspector");
         const left = qs.toString();
         window.history.replaceState(null, "", window.location.pathname + (left ? `?${left}` : "") + window.location.hash);
-        if (!localStorage.getItem("bc_session")) { setAuthRole(fiRole); setScreen("auth"); }
+        // New visitors see their boat and what BoatClosers does first, then sign up.
+        if (!localStorage.getItem("bc_session")) { setAuthRole(fiRole); setHandoffInfo(fiInfo); setScreen("handoff"); }
         return;
       }
       const r = qs.get("start");
@@ -7514,7 +7592,8 @@ export default function BoatClosers() {
   );
   if (screen==="terms") return withFooter(<LegalScreen page="terms" onBack={()=>setScreen("landing")} />);
   if (screen==="privacy") return withFooter(<LegalScreen page="privacy" onBack={()=>setScreen("landing")} />);
-  if (screen==="auth") return withFooter(<AuthScreen onAuth={handleAuth} onHome={()=>setScreen("landing")} prefillEmail={deepLink?.email} notice={deepLink ? (deepLink.expired ? (deepLink.email ? `Your sign-in expired. Sign in as ${deepLink.email} to get back to your deal.` : "Your sign-in expired. Sign in to get back to your deal.") : (deepLink.email ? `Sign in as ${deepLink.email} to review this deal.` : "Sign in to open your deal.")) : null} defaultMode={deepLink ? "login" : "signup"} defaultRole={authRole} />);
+  if (screen==="handoff") return withFooter(<HandoffWelcome info={handoffInfo} onSignup={()=>{ setAuthMode("signup"); setScreen("auth"); }} onLogin={()=>{ setAuthMode("login"); setScreen("auth"); }} onLearnMore={()=>setScreen("landing")} />);
+  if (screen==="auth") return withFooter(<AuthScreen onAuth={handleAuth} onHome={()=>setScreen("landing")} prefillEmail={deepLink?.email} notice={deepLink ? (deepLink.expired ? (deepLink.email ? `Your sign-in expired. Sign in as ${deepLink.email} to get back to your deal.` : "Your sign-in expired. Sign in to get back to your deal.") : (deepLink.email ? `Sign in as ${deepLink.email} to review this deal.` : "Sign in to open your deal.")) : null} defaultMode={deepLink ? "login" : (authMode || "signup")} defaultRole={authRole} />);
   if (screen==="deal" && showWelcome) return withFooter(<Welcome name={user?.name} role={myDealRole || user?.role} onStart={()=>{ try { if (user?.userId) localStorage.setItem("bc_intro_seen_" + user.userId, "1"); } catch (e) {} setShowWelcome(false); try { window.scrollTo({ top:0 }); } catch (e) {} }} onSignOut={handleSignOut} />);
 
   return (
