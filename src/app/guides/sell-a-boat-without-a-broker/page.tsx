@@ -2,19 +2,58 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'How to Sell a Boat Privately Without a Broker',
+  title: 'How to Sell a Boat Privately: Step-by-Step Guide (No Broker Needed)',
   description:
-    'A step-by-step guide to selling your boat privately: pricing, listing, vetting buyers, handling the survey, and closing the transaction legally without paying a broker commission.',
+    'How to sell a boat privately, step by step: price it, gather the paperwork, list it, screen buyers, put the offer in writing, handle the survey, get paid safely, and sign over the title.',
   alternates: {
     canonical: 'https://www.boatclosers.com/guides/sell-a-boat-without-a-broker',
   },
   openGraph: {
     type: 'article',
     url: 'https://www.boatclosers.com/guides/sell-a-boat-without-a-broker',
-    title: 'How to Sell a Boat Privately Without a Broker',
+    title: 'How to Sell a Boat Privately: Step-by-Step Guide',
     description:
-      'A step-by-step guide to selling your boat privately without paying a broker commission.',
+      'How to sell a boat privately, step by step, from pricing to signing over the title.',
   },
+}
+
+const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it legal to sell a boat privately without a broker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Selling your own boat is legal in every state. You don't need a license to sell a boat you own; you need a clean title (or Coast Guard documentation), a bill of sale, and a buyer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What paperwork do I need to sell my boat privately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The title or Coast Guard documentation, a bill of sale (use your state's official form if it has one), a lien release if there was a loan, and the trailer title if a trailer is included. Many states also want you to file a notice of sale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the safest way to get paid for a boat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A wire you have confirmed arrived in your account, a cashier's check verified with the issuing bank, or an escrow service that releases funds at closing. Avoid personal checks, payment apps and any overpayment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sell my boat if I still owe money on it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The loan is paid off from the sale price at closing: the payoff goes directly to your lender, the rest comes to you, and the lender releases its lien so the title can transfer."
+      }
+    }
+  ]
 }
 
 const navy = '#0f1b2d'
@@ -108,6 +147,15 @@ export default function Page() {
           put in place yourself.
         </p>
 
+        <p>
+          <strong style={{ color: gold }}>The short version:</strong> to sell a boat
+          privately, price it against real sales, gather the title and records, list it
+          where buyers look, screen buyers and show the boat, put the offer in writing
+          with a deposit, handle the survey, get paid in funds that have actually
+          cleared, and only then sign over the title and bill of sale. Each step is
+          below.
+        </p>
+
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 44 }}>
           What you are really replacing
         </h2>
@@ -159,7 +207,24 @@ export default function Page() {
         </p>
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
-          Step three: separate real buyers from browsers
+          Step three: list it where buyers look
+        </h2>
+        <p>
+          Most private boats sell through Facebook Marketplace, Boat Trader, Craigslist
+          and owner forums for the make you own. Post in more than one place, and use
+          the same price everywhere.
+        </p>
+        <p>
+          Good photos sell boats: wash it first, shoot in daylight, and include the
+          helm, engines, hull, cabin, trailer and the HIN plate. Write a description
+          that answers the questions buyers always ask: year, make and model, engine
+          hours, service history, what&rsquo;s included, what doesn&rsquo;t work, and
+          where the boat is. Honest listings get fewer wasted calls and fewer fights
+          after the survey.
+        </p>
+
+        <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
+          Step four: screen buyers, then show the boat
         </h2>
         <p>
           A serious buyer asks about survey scheduling, engine hours, and whether the
@@ -173,9 +238,14 @@ export default function Page() {
           hard to wire funds outside a neutral holding account are the two most common
           fraud patterns in this market.
         </p>
+        <p>
+          For showings, meet at the boat, bring a friend, and have the paperwork ready
+          to show (not hand over). A sea trial is for buyers who have already made an
+          offer, or are about to. Don&rsquo;t take strangers out for a joyride.
+        </p>
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
-          Step four: put the offer in writing
+          Step five: put the offer in writing
         </h2>
         <p>
           Verbal agreements on a dock feel efficient and are worth nothing. A written
@@ -193,7 +263,7 @@ export default function Page() {
         </p>
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
-          Step five: expect a survey, and expect a renegotiation
+          Step six: expect a survey, and expect a renegotiation
         </h2>
         <p>
           Any buyer financing or insuring the vessel will require a survey, and most
@@ -209,7 +279,31 @@ export default function Page() {
         </p>
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
-          Step six: close in the right order
+          Step seven: get paid safely
+        </h2>
+        <p>
+          Payment is where private sellers get burned. Safe options are a wire you have
+          confirmed landed in your own account, a cashier&rsquo;s check you verify by
+          calling the issuing bank at a number you look up yourself (or cash it together
+          at that bank), or an escrow service that releases the funds at closing.
+          Personal checks, payment apps and &ldquo;overpayments&rdquo; with a request to
+          send back the difference are how scams work. See{' '}
+          <Link href="/guides/boat-buyer-overpayment-scam" style={{ color: gold }}>
+            the overpayment and fake check scam
+          </Link>
+          .
+        </p>
+        <p>
+          If you still owe money on the boat, the payoff goes straight to your lender
+          at closing and the rest comes to you. See{' '}
+          <Link href="/guides/buy-a-boat-with-a-loan-on-it" style={{ color: gold }}>
+            selling a boat with a lien on it
+          </Link>
+          .
+        </p>
+
+        <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
+          Step eight: sign over the title in the right order
         </h2>
         <p>
           At closing, the balance of funds, the signed bill of sale, the lien release,
@@ -225,7 +319,40 @@ export default function Page() {
           After closing, file the transfer with your state agency or the Coast Guard,
           cancel your insurance and registration, and keep a signed copy of every
           document. The paperwork is what proves the boat is no longer your liability.
+          Many states also want you to report the sale yourself. See{' '}
+          <Link href="/guides/after-you-sell-a-boat" style={{ color: gold }}>
+            what to do after you sell a boat
+          </Link>{' '}
+          and{' '}
+          <Link href="/guides/how-to-sign-over-a-boat-title" style={{ color: gold }}>
+            how to sign over a boat title
+          </Link>
+          .
         </p>
+
+        <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
+          Common questions
+        </h2>
+        <h3 style={{ fontFamily: 'Georgia, serif', color: cream, fontSize: 20, marginTop: 28 }}>
+          Is it legal to sell a boat privately without a broker?
+        </h3>
+        <p>Yes. Selling your own boat is legal in every state. You don&rsquo;t need a license to sell a boat you own; you need a clean title (or Coast Guard documentation), a bill of sale, and a buyer.</p>
+        <h3 style={{ fontFamily: 'Georgia, serif', color: cream, fontSize: 20, marginTop: 28 }}>
+          What paperwork do I need to sell my boat privately?
+        </h3>
+        <p>The title or Coast Guard documentation, a bill of sale (use your state&rsquo;s official form if it has one), a lien release if there was a loan, and the trailer title if a trailer is included. Many states also want you to file a notice of sale.</p>
+        <h3 style={{ fontFamily: 'Georgia, serif', color: cream, fontSize: 20, marginTop: 28 }}>
+          What is the safest way to get paid for a boat?
+        </h3>
+        <p>A wire you have confirmed arrived in your account, a cashier&rsquo;s check verified with the issuing bank, or an escrow service that releases funds at closing. Avoid personal checks, payment apps and any overpayment.</p>
+        <h3 style={{ fontFamily: 'Georgia, serif', color: cream, fontSize: 20, marginTop: 28 }}>
+          Can I sell my boat if I still owe money on it?
+        </h3>
+        <p>Yes. The loan is paid off from the sale price at closing: the payoff goes directly to your lender, the rest comes to you, and the lender releases its lien so the title can transfer.</p>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        />
 
         <div
           style={{
