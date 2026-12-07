@@ -101,6 +101,21 @@ export function seaYachtsTierCost(t, price) {
 // Owner preview: boatclosers.com/?preview=on shows Sea Yachts (and guided mode)
 // in that one browser while ENABLED is still false for everyone else.
 export const PREVIEW_KEY = "bc_preview";
+
+// Strict rule (Garry, Dec 2026): Sea Yachts only handles boats OVER 32 feet,
+// which is what Florida's Yacht and Ship Brokers' Act covers (a "yacht" is a
+// vessel that exceeds 32 feet). 32 ft and under, or no length entered yet,
+// means the Sea Yachts option is not offered and the deal uses the normal
+// BoatClosers escrow choices.
+export const SEA_YACHTS_MIN_LENGTH_FT = 32;
+export function seaYachtsLengthOk(loa) {
+  const ft = parseFloat(String(loa ?? "").replace(/[^0-9.]/g, ""));
+  return Number.isFinite(ft) && ft > SEA_YACHTS_MIN_LENGTH_FT;
+}
+// Shown to this boat? (switched on or owner preview) AND over 32 ft.
+export function seaYachtsOffered(loa) {
+  return seaYachtsVisible() && seaYachtsLengthOk(loa);
+}
 export function seaYachtsVisible() {
   if (SEA_YACHTS.ENABLED) return true;
   try { return typeof window !== "undefined" && window.localStorage.getItem(PREVIEW_KEY) === "1"; } catch (e) { return false; }
