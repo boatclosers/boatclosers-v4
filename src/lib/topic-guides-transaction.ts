@@ -1126,4 +1126,95 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence' },
     ],
   },
+
+  // ──────────────────────────────────────────────── buy from a private seller
+  {
+    slug: 'how-to-buy-a-used-boat-from-a-private-seller',
+    title: 'How to Buy a Used Boat From a Private Seller (Step by Step)',
+    h1: 'How to Buy a Used Boat',
+    h1Accent: 'From a Private Seller',
+    description:
+      'Found a boat for sale by owner? The steps to buy it safely: check the HIN and title, look for liens, inspect, make a written offer, protect the deposit, pay the right way and sign the paperwork correctly.',
+    dateModified: '2026-12-07',
+    intro:
+      'Buying from a private seller usually saves money, but nobody is checking the paperwork for you. Dealers and brokers do a handful of checks on every deal. Here they are, in the order you need them, so you can do the same yourself.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Confirm the boat is what the paperwork says it is, confirm the seller can actually sell it, put the deal in writing, keep the deposit out of the seller’s pocket until the conditions are met, and pay the balance only when you get a correctly signed title. Everything below is detail on those five things.',
+        ],
+      },
+      {
+        h: 'Step by step',
+        ordered: true,
+        list: [
+          'Get the HIN (hull identification number) before you go see the boat, and check it. The HIN should match the title and registration exactly.',
+          'Ask for a photo of the title, front and back. Check the name on it matches the seller, and note every owner listed. Everyone on the title has to sign.',
+          'Check for liens. If there is a loan on the boat, it has to be paid off at closing and the lender has to release the title.',
+          'See the boat in person, or send someone you trust. Look at the HIN on the transom yourself and compare it to the title.',
+          'Do your own walk-through. Look at the hull, the engines, the electrics and the trailer, and write down anything that needs a closer look.',
+          'Decide if you need a marine survey and sea trial. For anything you would hate to lose money on, the answer is usually yes.',
+          'Make your offer in writing: price, deposit, survey and sea trial conditions, deadlines, what is included (trailer, electronics, gear) and the closing date.',
+          'Put the deposit in escrow, not in the seller’s bank account, so it comes back to you if the boat fails the conditions you agreed.',
+          'Do the survey and sea trial, then accept the boat, ask for repairs or a lower price, or walk away inside the deadline you agreed.',
+          'At closing, pay the balance in a traceable way and get the signed title, a bill of sale and any lien release at the same time.',
+          'Title and register the boat in your name within your state’s deadline, and pay any sales tax due.',
+        ],
+      },
+      {
+        h: 'Red flags that mean slow down',
+        list: [
+          'The seller can’t show you the title, or the name on it isn’t theirs.',
+          'The HIN on the boat is missing, scratched or doesn’t match the paperwork.',
+          'Pressure to pay a deposit before you have seen the boat.',
+          'Requests to pay by gift card, crypto, a payment app with no protection, or a wire to an account that changed at the last minute.',
+          'A price far below every similar boat, with a story about why it has to sell today.',
+        ],
+      },
+      {
+        h: 'Paperwork you should leave with',
+        list: [
+          'The original title, signed by every owner on it (or Coast Guard documentation paperwork for a documented boat).',
+          'A bill of sale with the price, date, HIN and both signatures. Some states have their own official form.',
+          'A lien release or payoff letter if the boat had a loan.',
+          'Separate paperwork for the trailer and any outboard motor if your state titles them on their own.',
+        ],
+      },
+      {
+        h: 'The tools for each step',
+        list: [
+          'Free HIN check and lien check: boatclosers.com/hin-check and boatclosers.com/lien-check.',
+          'A guided walk-through before you pay for a survey: My Boat Inspector.',
+          'Small, simple deal with the price already agreed: My Boat Closing ($29.99) for your state’s bill of sale, title signing help and a payment receipt.',
+          'Anything with a deposit, a survey, a loan or a long distance: BoatClosers ($249 flat) for the written offer, escrow, deadlines and online signing.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Is it safe to buy a boat from a private seller?',
+        a: 'Yes, if you verify the HIN and title, check for liens, see the boat, put the deal in writing and protect your deposit. Most problems come from skipping one of those steps.',
+      },
+      {
+        q: 'How do I pay a private seller for a boat?',
+        a: 'Use a traceable method such as a cashier’s check verified with the issuing bank, a bank wire you confirm by phone, or escrow. Pay the balance when you receive the signed title, not before.',
+      },
+      {
+        q: 'Do I need a marine survey when buying from a private seller?',
+        a: 'For most boats worth more than you could comfortably lose, yes. A private seller has no obligation to disclose problems, and a survey is also what most lenders and insurers ask for.',
+      },
+      {
+        q: 'What if the seller still owes money on the boat?',
+        a: 'The loan has to be paid off at closing and the lender has to release the title. Pay the lender directly from escrow or at the bank, never by handing the payoff money to the seller.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely' },
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
+      { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
+    ],
+  },
 ]
