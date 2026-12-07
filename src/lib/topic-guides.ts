@@ -197,19 +197,31 @@ const CORE_GUIDES: TopicGuide[] = [
 
   {
     slug: 'coast-guard-documented-boat-transfer',
-    title: 'How to Transfer a Coast Guard Documented Boat',
-    h1: 'How to Transfer a',
+    title: 'Selling or Buying a Coast Guard Documented Boat: Forms, Fees and Steps',
+    h1: 'Selling or Buying a',
     h1Accent: 'Coast Guard Documented Boat',
     description:
-      'Buying or selling a USCG documented vessel: Form CG-1340 bill of sale, Form CG-1258 application, the Abstract of Title, mortgages, current NVDC fees, and state registration.',
-    dateModified: DATE,
+      'How to sell or buy a USCG documented boat privately: the CG-1340 bill of sale, the CG-1258 exchange, checking the Abstract of Title for mortgages, current NVDC fees and state registration.',
+    dateModified: '2026-12-07',
     intro:
-      'A documented boat is registered with the federal government through the Coast Guard’s National Vessel Documentation Center (NVDC) instead of, or as well as, a state title. The transfer is straightforward once you know the forms.',
+      'A documented boat is registered with the federal government through the Coast Guard’s National Vessel Documentation Center (NVDC) instead of, or as well as, a state title. Selling one privately is straightforward once you know the forms. The seller signs the bill of sale, the buyer files to put the documentation in their name, and any mortgage is paid off first.',
     sections: [
       {
         h: 'The short answer',
         paras: [
           'The seller signs a bill of sale (Form CG-1340) in front of a notary. The buyer applies for an exchange of the Certificate of Documentation on Form CG-1258 through the NVDC’s online eStorefront and uploads the bill of sale. If there is a mortgage, it has to be satisfied or the lender has to consent.',
+        ],
+      },
+      {
+        h: 'If you are selling a documented boat',
+        ordered: true,
+        list: [
+          'Order the Abstract of Title (Form CG-1332) yourself before you list. It confirms you are the owner of record and shows any recorded mortgages, so nothing surprises you or the buyer later.',
+          'If there is a mortgage on the boat, ask your lender for a written payoff letter. At closing the payoff goes to the lender, and the lender files a satisfaction of mortgage with the NVDC.',
+          'Look at your Certificate of Documentation and note whether it is current. Tell buyers its status up front, because an expired certificate can add a step to their filing.',
+          'Put the sale in a written purchase agreement and have the buyer’s deposit held in escrow.',
+          'At closing, once you have been paid, sign Form CG-1340 Bill of Sale with your signature acknowledged before a notary, and give it to the buyer.',
+          'If the boat is also registered with your state, check whether your state wants you to report the sale.',
         ],
       },
       {
@@ -248,6 +260,10 @@ const CORE_GUIDES: TopicGuide[] = [
       },
     ],
     faq: [
+      {
+        q: 'Can I sell a documented boat myself, without a broker?',
+        a: 'Yes. The forms are the same whether or not a broker is involved. You sign Form CG-1340 Bill of Sale (acknowledged before a notary), the buyer files Form CG-1258 with the NVDC, and any mortgage is paid off at closing.',
+      },
       {
         q: 'What form do I use to sell a documented boat?',
         a: 'The seller signs Form CG-1340 Bill of Sale, with the signature acknowledged before a notary. The buyer then files Form CG-1258 to exchange the Certificate of Documentation into their name.',
