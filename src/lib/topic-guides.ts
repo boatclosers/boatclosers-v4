@@ -25,14 +25,14 @@ const DATE = '2026-11-14'
 const CORE_GUIDES: TopicGuide[] = [
   {
     slug: 'buy-a-boat-with-a-loan-on-it',
-    title: 'How to Sell or Buy a Boat With a Lien on It (Private Sale)',
-    h1: 'Selling or Buying a Boat',
+    title: 'How to Buy a Boat With a Lien on It From a Private Seller',
+    h1: 'Buying a Boat',
     h1Accent: 'With a Lien on It',
     description:
-      'How to sell a boat you still owe money on, or buy one that has a loan: get a payoff letter, pay the lender first at closing, get the lien released, and only then transfer the title.',
-    dateModified: '2026-12-03',
+      'Buying a boat that still has a loan on it: check for the lien, get the payoff letter, pay the lender first at closing, and only take the title once the lien is released.',
+    dateModified: '2026-12-07',
     intro:
-      'Plenty of good boats still have a loan on them. You can sell a boat with a lien on it, and you can buy one. It just means the money has to move in the right order: the lender gets paid first, the seller gets the rest, and the buyer ends up owning the boat free and clear.',
+      'Plenty of good boats still have a loan on them, and you can safely buy one. It just means the money has to move in the right order: the lender gets paid first, the seller gets the rest, and you end up owning the boat free and clear. (Selling a boat you still owe on? See our seller’s guide to selling a boat with a lien.)',
     sections: [
       {
         h: 'The short answer',
@@ -41,14 +41,9 @@ const CORE_GUIDES: TopicGuide[] = [
         ],
       },
       {
-        h: 'If you are selling a boat with a lien on it',
-        ordered: true,
-        list: [
-          'Call your lender before you list the boat and ask for a written payoff letter: the exact amount, a good-through date, and where the money must be sent.',
-          'Ask how they release the lien (electronic release, signed-off title, or a mailed lien release) and how long it takes.',
-          'Tell buyers up front that there is a loan and that it will be paid off from the sale price at closing. Serious buyers expect this.',
-          'If you owe more than the sale price, plan to bring the difference to closing. The lien does not come off until the loan is paid in full.',
-          'At closing, the payoff goes straight to your lender and the balance comes to you. Sign the title over once the lender has been paid.',
+        h: 'If you are the seller',
+        paras: [
+          'The seller’s side has its own steps: getting the payoff letter, telling buyers about the loan, and what to do if you owe more than the boat will sell for. They are all in our guide to selling a boat with a lien on it.',
         ],
       },
       {
@@ -90,10 +85,6 @@ const CORE_GUIDES: TopicGuide[] = [
     ],
     faq: [
       {
-        q: 'Can I sell my boat if I still owe money on it?',
-        a: 'Yes. You sell it like any other boat, and the loan is paid off from the buyer’s money at closing. The payoff goes directly to your lender, you receive the rest, and the lender releases its lien so the title can transfer.',
-      },
-      {
         q: 'Can I buy a boat that still has a loan on it?',
         a: 'Yes. The loan is paid off out of the purchase price at closing. Part of your money goes directly to the lender, the rest goes to the seller, and the lender then releases its lien so the title can transfer to you.',
       },
@@ -112,8 +103,8 @@ const CORE_GUIDES: TopicGuide[] = [
     ],
     cta: 'bc',
     related: [
+      { slug: 'sell-a-boat-with-a-lien', title: 'How to sell a boat with a lien on it' },
       { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
-      { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence: verify your title and payoff first' },
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
     ],
     sources: [
@@ -121,6 +112,91 @@ const CORE_GUIDES: TopicGuide[] = [
         name: 'NVDC fee schedule (Abstract of Title, CG-1332)',
         url: 'https://www.dco.uscg.mil/Portals/9/DCO%20Documents/NVDC/Instructions/09-2025/FEE%20SCHEDULE%2009-2025.pdf',
       },
+    ],
+  },
+
+  {
+    slug: 'sell-a-boat-with-a-lien',
+    title: 'How to Sell a Boat With a Lien on It (When You Still Owe Money)',
+    h1: 'How to Sell a Boat',
+    h1Accent: 'With a Lien on It',
+    description:
+      'Still owe money on your boat? You can sell it privately. Get a payoff letter, tell buyers up front, have the lender paid first at closing, and sign the title over once the lien is released.',
+    dateModified: '2026-12-07',
+    intro:
+      'Owing money on your boat does not stop you from selling it. Most boats sold privately with a loan get sold the same way: the buyer’s money pays off your lender at closing, you keep whatever is left, and the lender releases its lien so the title can go to the buyer. Here is how to do it without scaring buyers off or getting stuck.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Yes, you can sell a boat with a lien on it. Get a written payoff letter from your lender, tell buyers about the loan up front, and at closing have the payoff sent straight to the lender. You receive the rest. Once the lender confirms the loan is paid and releases the lien, you sign the title over.',
+        ],
+      },
+      {
+        h: 'Step by step',
+        ordered: true,
+        list: [
+          'Call your lender before you list the boat. Ask for a written payoff letter with the exact payoff amount, a good-through date, and where the money has to be sent.',
+          'Ask how the lender releases the lien: an electronic release, the title mailed back with the lien signed off, or a separate lien release letter. Ask how long it usually takes.',
+          'Price the boat knowing your payoff. If the sale price will not cover the loan, plan now for how you will cover the difference (see below).',
+          'Say it in the listing or the first conversation: “There is a loan on the boat. It will be paid off from the sale price at closing.” Serious buyers expect this, and it builds trust instead of surprising them later.',
+          'Put the deal in a written purchase agreement that says the boat will be delivered free of liens and that the payoff comes out of the purchase price.',
+          'Have the buyer’s deposit held in escrow, not in your account. That protects both of you while the payoff is arranged.',
+          'At closing, the payoff amount goes directly to your lender and the balance comes to you. Get an updated payoff figure if your letter is close to its good-through date.',
+          'When the lender releases the lien, sign the title over to the buyer and give them the lien release. Keep copies of everything.',
+        ],
+      },
+      {
+        h: 'If you owe more than the boat will sell for',
+        paras: [
+          'This is common, especially on newer boats. The lien does not come off until the loan is paid in full, so the gap has to be covered at closing. Most sellers bring the difference from savings or arrange a small personal loan to cover it.',
+          'Do not ask the buyer to “pay what they can” toward the loan and promise to handle the rest later. A buyer who knows the lien will not be fully paid at closing will, and should, walk away.',
+        ],
+      },
+      {
+        h: 'If your boat is Coast Guard documented',
+        paras: [
+          'A loan on a documented boat is usually recorded with the Coast Guard as a preferred ship mortgage instead of being printed on a state title. After the payoff, your lender files a satisfaction of mortgage with the National Vessel Documentation Center. Buyers often order an Abstract of Title to check for mortgages, so expect them to see yours.',
+        ],
+      },
+      {
+        h: 'What makes buyers nervous (and how to avoid it)',
+        list: [
+          'Not mentioning the loan until late in the deal. Bring it up first.',
+          'Refusing to share the payoff letter. Showing it proves the numbers add up.',
+          'Asking the buyer to send the full price to you. They will want the payoff to go to the lender directly, and that is the right way to do it.',
+          'An expired payoff letter at closing. Ask the lender for an updated one a few days before.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I sell my boat if I still owe money on it?',
+        a: 'Yes. You sell it like any other boat, and the loan is paid off from the buyer’s money at closing. The payoff goes directly to your lender, you receive the rest, and the lender releases its lien so the title can transfer.',
+      },
+      {
+        q: 'Do I need my lender’s permission to sell my boat?',
+        a: 'You don’t need permission to find a buyer and agree on a price, but the lender has to be paid in full before it releases its lien, and the buyer cannot get a clean title until it does. Call your lender early so the payoff and release go smoothly.',
+      },
+      {
+        q: 'What if I owe more on the boat than it’s worth?',
+        a: 'You have to cover the difference at closing so the loan is paid in full. If the full payoff isn’t funded, the lien stays on the boat and the buyer won’t get a clean title.',
+      },
+      {
+        q: 'Can the buyer pay my lender directly?',
+        a: 'Yes, and that is the safest way. The payoff amount from your lender’s payoff letter is sent straight to the lender, and the rest of the purchase price comes to you.',
+      },
+      {
+        q: 'How long does a lien release take after I sell?',
+        a: 'It depends on the lender and the state. Some release electronically within days; others mail a paper release or the title in a few weeks. Ask your lender before you list so you can tell buyers what to expect.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
+      { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence: verify your title and payoff first' },
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+      { slug: 'sell-a-boat-without-a-broker', title: 'How to sell a boat privately without a broker' },
     ],
   },
 
