@@ -141,7 +141,7 @@ export default function Page() {
         </h1>
 
         <p style={{ fontSize: 20, opacity: 0.85, marginBottom: 44 }}>
-          Selling your own boat is legal in every state, and on a vessel worth a few
+          Selling a boat privately is legal in every state, and on a vessel worth a few
           hundred thousand dollars it keeps a great deal of money in your pocket. What
           a broker actually provides is structure, and structure is something you can
           put in place yourself.
