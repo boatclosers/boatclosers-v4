@@ -11,11 +11,11 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.boatclosers.com'),
   title: {
-    default: 'BoatClosers: Close a Private Boat Sale Online',
+    default: 'Sell or Buy a Boat Privately, Close It Online | BoatClosers',
     template: '%s · BoatClosers',
   },
   description:
-    'Online closing tool for private boat sales. Offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
+    'Selling or buying a boat privately? Close the deal online: offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
   keywords: [
     'sell a boat without a broker',
     'buy a boat without a broker',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.boatclosers.com',
     siteName: 'BoatClosers',
-    title: 'BoatClosers: Close a Private Boat Sale Online',
+    title: 'Sell or Buy a Boat Privately, Close It Online | BoatClosers',
     description:
       'Online closing tool for private boat sales. Offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
     locale: 'en_US',
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BoatClosers: Close a Private Boat Sale Online',
+    title: 'Sell or Buy a Boat Privately, Close It Online | BoatClosers',
     description:
       'Online closing tool for private boat sales. Offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
     images: ['/og-image.png'],

@@ -9,7 +9,7 @@ import WatchVideo from '@/components/WatchVideo'
 // deposit, and now neither of you knows how to close it. We walk you through it.
 
 export const metadata: Metadata = {
-  title: 'My Boat Closing: Check the HIN Free, Then Close the Boat Sale Right',
+  title: { absolute: 'Free Boat HIN Check and Your State’s Bill of Sale | My Boat Closing' },
   description:
     'Shook hands on a boat? Check the HIN free to see the boat matches its paperwork, then get your state’s bill of sale and step-by-step help signing the title. $29.99 for the paperwork, all 50 states.',
   alternates: { canonical: 'https://myboatclosing.com' },
