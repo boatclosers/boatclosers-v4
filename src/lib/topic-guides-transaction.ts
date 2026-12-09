@@ -1217,4 +1217,129 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
     ],
   },
+
+  // ──────────────────────────────────────────────────────────────── sea trial
+  {
+    slug: 'boat-sea-trial-checklist',
+    title: 'Boat Sea Trial Checklist: What to Check Before You Buy',
+    h1: 'The Boat Sea Trial:',
+    h1Accent: 'What to Check Before You Buy',
+    description:
+      'How to run a sea trial on a used boat in a private sale: when it fits in the deal, cold start, what to check at the dock, underway and after, who drives and pays, and what happens to your deposit if the boat fails.',
+    dateModified: '2026-12-09',
+    intro:
+      'A sea trial is the test drive, but on a used boat it is also one of the conditions your deposit depends on. Most checklists cover the gauges and the steering. This one also covers the part dealers handle for you in a private sale: where the sea trial fits in the deal, who drives, who pays, and what you do in writing afterwards.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Do the sea trial after you have a written offer and the deposit is somewhere safe, ideally on the same day as the marine survey so the surveyor can watch the boat run. Insist on a cold start, run the engines up to full throttle for a few minutes, watch the temperatures and the bilge, and note everything that doesn’t work. Then accept the boat, ask for a lower price or repairs, or reject it, in writing and before the deadline in your agreement.',
+        ],
+      },
+      {
+        h: 'Where the sea trial fits in a private deal',
+        ordered: true,
+        list: [
+          'Agree a price and sign a written offer that is subject to a satisfactory survey and sea trial, with a deadline.',
+          'Put the deposit in escrow, not in the seller’s bank account, so it comes back to you if the boat fails the conditions.',
+          'Book the surveyor, the haul-out and the sea trial. On most boats the surveyor does a short haul to look at the bottom and running gear and rides along on the sea trial.',
+          'Run the sea trial and get the survey report.',
+          'Decide: accept, renegotiate or reject, in writing, before the deadline.',
+        ],
+        paras: [
+          'A quick ride before you make an offer is fine on a small boat, and many sellers will offer one. Treat it as a first look, not the sea trial your deposit depends on.',
+        ],
+      },
+      {
+        h: 'Before you leave the dock',
+        list: [
+          'Ask the seller not to run the engines before you arrive. Put a hand on the engine or the exhaust: a warm engine hides hard starting and smoke on start-up.',
+          'Look in the bilge before the engines start: water, oil or fuel smell, and how often the bilge pump runs.',
+          'Check engine oil and coolant, and look at belts, hoses and the hose clamps.',
+          'Start the engines and watch the exhaust. A little white vapor that clears is normal; heavy blue or black smoke that doesn’t clear is a question for a mechanic.',
+          'On an inboard or sterndrive, check there is cooling water coming out with the exhaust. On an outboard, look for a steady tell-tale stream.',
+          'Turn on everything: navigation lights, pumps, electronics, horn, windlass, generator, air conditioning, and anything listed in the ad.',
+          'Write down the engine hours shown on each engine before you go.',
+        ],
+      },
+      {
+        h: 'Underway: what to check',
+        list: [
+          'Shifting: smooth into forward and reverse, no hard clunks.',
+          'Steering: no play or stiffness, and the boat goes where you point it.',
+          'Acceleration and getting on plane: compare with what the seller says the boat should do.',
+          'Wide-open throttle for a few minutes: the engines should reach the maker’s rated RPM range. A boat that can’t may be overloaded, have the wrong propeller, a fouled bottom or a tired engine. Your surveyor or an engine surveyor can tell you which.',
+          'Temperatures and oil pressure, watched the whole time, especially after the hard run.',
+          'Vibration at different speeds, which can point to a bent prop or shaft.',
+          'Trim tabs, power trim and any bow or stern thruster.',
+          'Handling in a turn and in some chop, if there is any.',
+          'Whether the bilge pump starts working harder underway.',
+        ],
+      },
+      {
+        h: 'Back at the dock',
+        list: [
+          'Open the engine compartment straight away and look for leaks, smoke or steam, and anything that smells hot.',
+          'Look in the bilge again.',
+          'Note the engine hours after the trial.',
+          'Write a short list of everything that didn’t work or that you want a professional to look at. A photo or short video of each item helps when you negotiate.',
+        ],
+      },
+      {
+        h: 'Who drives, who pays, and the insurance question',
+        paras: [
+          'In a private sale the seller usually drives, or a captain the seller trusts, and the boat should go out on the seller’s insurance. If the seller lets you take the helm, it is still their boat and their policy until closing, so ask first and go gently.',
+          'By custom the seller supplies the boat ready to run, and who pays for fuel is agreed between you. A big boat on a long trial can burn a lot of fuel, so write it into the agreement along with who pays the haul-out and survey. Practice varies, and none of this is set by law, so the written agreement is what counts.',
+          'Keep the trial to the buyer, the seller, the surveyor and maybe a mechanic. A crowd on board makes it harder to concentrate on the boat.',
+        ],
+      },
+      {
+        h: 'If the boat fails the sea trial',
+        paras: [
+          'A failed sea trial doesn’t always mean the deal is dead. Some problems are cheap to fix and some change the value of the boat. You normally have three choices: accept the boat as it is, propose a lower price or repairs before closing, or reject the boat and get the deposit back. Whichever you choose, do it in writing and before the deadline in your agreement. Miss the deadline and some agreements treat silence as acceptance.',
+          'If the price changes, sign an addendum so the new price and any repairs are in writing before anyone pays the balance.',
+          NOT_LEGAL,
+        ],
+      },
+      {
+        h: 'Tools for this step',
+        list: [
+          'My Boat Inspector walks you through the boat and the sea trial system by system and gives you a written report. It is a guide, not a marine survey.',
+          'BoatClosers ($249 flat per deal) puts the survey and sea trial into the written offer with deadlines, keeps the deposit in escrow through Escrow.com or another escrow holder, and records your accept, reject or renegotiate decision, with an addendum if the price changes.',
+          'Free HIN check and lien check before you book anything: boatclosers.com/hin-check and boatclosers.com/lien-check.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How long should a sea trial take?',
+        a: 'Long enough to get the engines fully warm and run them hard for a few minutes, and to check everything on board. On a small outboard boat that can be 30 minutes. On a larger boat with a surveyor aboard, plan for an hour or more on the water.',
+      },
+      {
+        q: 'Does the buyer pay for the sea trial?',
+        a: 'By custom the seller supplies the boat ready to run and the buyer pays for the survey and haul-out. Fuel and a captain, if needed, are often negotiated. Write it into the purchase agreement so nobody argues at the dock.',
+      },
+      {
+        q: 'Should I do a sea trial if I am getting a marine survey?',
+        a: 'Yes. Most surveyors want to see the boat run, and some problems only show up under load. Doing both on the same day saves time and a second trip.',
+      },
+      {
+        q: 'Can I get my deposit back if the boat fails the sea trial?',
+        a: 'Usually, if your agreement makes the deal subject to a satisfactory sea trial and you reject the boat in writing before the deadline. That is why the sea trial belongs in the written offer, and why the deposit should sit in escrow rather than with the seller.',
+      },
+      {
+        q: 'What if the seller won’t allow a sea trial?',
+        a: 'For a boat that is in the water and runs, that is a reason to slow down. If the boat can’t be launched, for example in winter, you can make the deal subject to a sea trial by a later date, or price in the risk of buying it untested.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'boat-survey-came-back-bad', title: 'The survey came back bad. Now what?' },
+    ],
+    links: [
+      { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'guided inspection and sea trial walkthrough with a written report' },
+    ],
+  },
 ]
