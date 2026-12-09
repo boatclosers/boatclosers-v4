@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     'Answers to common questions about buying and selling a boat privately: offers, deposits and escrow, documents, title transfer, liens, inherited boats and fees.',
   alternates: { canonical: URL },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'website',
     url: URL,
     title: 'Private Boat Sale Questions, Answered',

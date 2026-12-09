@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: URL },
-  openGraph: { type: 'article', url: URL, title: `${TITLE} | BoatClosers`, description: DESC },
+  openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
+    type: 'article', url: URL, title: `${TITLE} | BoatClosers`, description: DESC,
+  },
 }
 
 const BUYER = [

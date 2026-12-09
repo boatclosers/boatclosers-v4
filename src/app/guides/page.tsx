@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'website',
     url: 'https://www.boatclosers.com/guides',
     title: 'Private Boat Sale Guides',

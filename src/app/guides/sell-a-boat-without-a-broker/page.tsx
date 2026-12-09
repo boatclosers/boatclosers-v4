@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/sell-a-boat-without-a-broker',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/sell-a-boat-without-a-broker',
     title: 'How to Sell a Boat Privately: Step-by-Step Guide',
