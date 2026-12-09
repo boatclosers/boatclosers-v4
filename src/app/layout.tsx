@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import MetaPixel from '@/components/MetaPixel'
@@ -102,6 +103,8 @@ export default function RootLayout({
         {children}
         {/* Meta Pixel: loads only when NEXT_PUBLIC_META_PIXEL_ID is set in Vercel. */}
         <MetaPixel />
+        {/* Vercel Web Analytics: privacy-friendly visitor counts the weekly sales report reads. */}
+        <Analytics />
         {/* Google Analytics 4. Loaded with afterInteractive so it never blocks
             first paint — the deal flow renders before analytics touches the page. */}
         <Script
