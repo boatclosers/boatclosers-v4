@@ -11,7 +11,7 @@ import VesselLookup from "./VesselLookup";
 import DocFinder from "./DocFinder";
 import HinInlineCheck from "./HinInlineCheck";
 import { emo, Icon } from "./Icon";
-import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost, seaYachtsVisible, PREVIEW_KEY } from "../lib/seaYachts";
+import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost, seaYachtsOffered, PREVIEW_KEY } from "../lib/seaYachts";
 import GuidedStep from "./GuidedMode"; // GUIDED MODE
 import { DealCtx, useDealCtx, AssistantBar, AssistantDock } from "./DealAssistantAI"; // DEAL ASSISTANT
 import { FAQS } from "../lib/faqs";
@@ -3110,7 +3110,7 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
           <div style={{ fontSize:11.5, fontFamily:FONT.sans, color:C.slate, lineHeight:1.6, marginBottom:7 }}>
             Choose this first. Who holds the money affects what it costs to hold &mdash; which is worth knowing before you settle on an amount.
           </div>
-          <EscrowSelector price={Number(offerAmt||0)} value={escrowPath} onChange={(v)=>{ setEscrowPath(v); if (v === "none") { setEscrowPct("0"); setCustomMode(false); } }} depositAmt={Math.round(Number(offerAmt||0)*Number(escrowPct)/100)} />
+          <EscrowSelector price={Number(offerAmt||0)} loa={vessel?.loa} value={escrowPath} onChange={(v)=>{ setEscrowPath(v); if (v === "none") { setEscrowPct("0"); setCustomMode(false); } }} depositAmt={Math.round(Number(offerAmt||0)*Number(escrowPct)/100)} />
           {escrowPath==="escrow_com" && (
             <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginTop:6, lineHeight:1.5 }}>Opening Escrow.com launches a new tab. Everything above is already saved, so you can set it up there and come back to send your offer.</div>
           )}
@@ -3559,7 +3559,9 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
 // ─────────────────────────────────────────────────────────────────────────────
 // ESCROW SELECTOR — reusable expanded card picker
 // ─────────────────────────────────────────────────────────────────────────────
-function EscrowSelector({ value, onChange, depositAmt, price }) {
+function EscrowSelector({ value, onChange, depositAmt, price, loa }) {
+  // Sea Yachts is only offered for boats over 32 ft (see lib/seaYachts.js).
+  const seaOn = seaYachtsOffered(loa);
   // Nothing is pre-selected. This used to fall back to options[0] when `value` was
   // empty, so the page rendered Escrow.com's full explanation, disclaimer and button
   // before the buyer had chosen anything — it looked decided when it wasn't.
@@ -3590,7 +3592,7 @@ function EscrowSelector({ value, onChange, depositAmt, price }) {
       detail:"Both parties agree on an attorney or title company to act as escrow agent. Many charge a flat fee for holding a deposit rather than a percentage, which on a larger deposit is often cheaper than an online escrow service — worth asking for a quote before you decide. Their fees and terms are outside BoatClosers. Our documents support the transaction but we are not involved in fund handling.",
       warn:"Agree on the attorney or title company in writing before transferring any funds. BoatClosers documents (Escrow Instructions, Closing Statement) can be shared with them to support their work.",
     },
-    ...(seaYachtsVisible() ? [{
+    ...(seaOn ? [{
       id:"sea_yachts", icon:"⚓", label:"Sea Yachts", badge:"Licensed · real person", badgeColor:C.navy,
       tint:"#eef2f7", line:C.navy,
       desc:"A licensed Florida yacht brokerage holds your money in a state-regulated trust account, and a real broker you can call runs the closing.",
@@ -3598,7 +3600,7 @@ function EscrowSelector({ value, onChange, depositAmt, price }) {
       warn:"Send money only after both of you have signed the Sea Yachts agreement, and always confirm wiring instructions by phone with Sea Yachts. Sea Yachts never changes wiring instructions by email.",
     }] : []),
     {
-      id:"brokerage", icon:"🛥️", label: seaYachtsVisible() ? "Other Licensed Broker" : "Licensed Broker", badge:"Brokerage", badgeColor:C.navy,
+      id:"brokerage", icon:"🛥️", label: seaOn ? "Other Licensed Broker" : "Licensed Broker", badge:"Brokerage", badgeColor:C.navy,
       tint:"#eef2f7", line:C.navy,
       desc:"A state-licensed yacht brokerage holds the deposit in their trust account.",
       detail:"If the boat is listed with a broker — or you're using a buyer's broker — a state-licensed brokerage can hold the deposit in their trust/escrow account per state law. Brokerage trust accounts are regulated by the state and often carry little or no separate holding fee, since it's part of the brokerage's normal business. Any commission and terms are between you and the broker.",
@@ -3659,7 +3661,7 @@ function EscrowSelector({ value, onChange, depositAmt, price }) {
               <br/><span style={{ fontSize:11 }}>Estimate based on their published tiers; check their calculator for the current rate. Note their policy: if the buyer rejects the vessel or cancels after funds are approved, the buyer pays the escrow fee.</span>
             </div>
           )}
-          {value==="sea_yachts" && (
+          {seaOn && value==="sea_yachts" && (
             <div style={{ background:C.paper, border:`1px solid ${selected.line}`, borderRadius:8, padding:"12px 14px", marginTop:10, fontSize:12, fontFamily:FONT.sans, color:C.slate, lineHeight:1.65 }}>
               <div style={{ fontWeight:600, color:C.navy, fontSize:13, marginBottom:6 }}>What it costs, up front</div>
               {SEA_YACHTS.tiers.map(t=>{
@@ -7944,7 +7946,7 @@ export default function BoatClosers() {
             vessel={vessel} setVessel={setVesselAndSave} parties={parties} setParties={setPartiesAndSave}
             negotiate={negotiate} setNegotiate={setNegotiateAndSave} user={user} dealId={dealId}
             ensureSaved={ensureDealSaved} authToken={tokenRef.current?.token} authHeaders={authHeaders}
-            partyBJoined={partyBJoined} expressMax={EXPRESS_SUGGEST_MAX} seaYachtsOn={seaYachtsVisible()}
+            partyBJoined={partyBJoined} expressMax={EXPRESS_SUGGEST_MAX} seaYachtsOn={seaYachtsOffered(vessel?.loa)}
             contactPrefsEl={<MyContactPrefs authToken={tokenRef.current?.token} defaultPhone={parties?.[role]?.phone} />}
             onNext={()=>goToStep(step + 1)} onShowForm={()=>{ if (step === 2) { setOfferFormOpen(true); setTimeout(() => { try {
               // Land on the offer summary and its Send button, not the top of the long form.
