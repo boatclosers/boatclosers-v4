@@ -49,7 +49,7 @@ export const organization = {
     { '@type': 'Organization', '@id': 'https://www.myboatlisting.com/#organization', name: 'My Boat Listing', url: 'https://www.myboatlisting.com' },
     { '@type': 'Organization', '@id': 'https://www.boatclosers.com/hurricane-plan/#organization', name: 'BoatClosers Hurricane Plan', url: 'https://www.boatclosers.com/hurricane-plan' },
   ],
-  sameAs: [] as string[],
+  sameAs: ['https://www.facebook.com/profile.php?id=61593220421265'] as string[],
 }
 
 // The website itself. Google uses the WebSite name for the site name shown
