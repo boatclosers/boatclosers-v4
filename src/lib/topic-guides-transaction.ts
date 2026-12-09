@@ -17,12 +17,12 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
   // ─────────────────────────────────────────────────────────────── purchase agreement
   {
     slug: 'boat-purchase-agreement',
-    title: 'Boat Purchase Agreement: What It Must Include (Private Sale)',
+    title: 'Boat Purchase Agreement: Create One Free + What It Must Include',
     h1: 'Boat Purchase Agreement:',
     h1Accent: 'What It Must Include',
     description:
-      'What a boat purchase and sale agreement covers in a private sale: price, deposit, escrow, survey and sea trial conditions, acceptance, title, closing date and what happens if either side backs out.',
-    dateModified: DATE,
+      'Create a boat purchase agreement free for a private sale, and see what it must cover: price, deposit, escrow, survey and sea trial deadlines, closing date and what happens if either side backs out.',
+    dateModified: '2026-12-03',
     intro:
       'A bill of sale records that the boat changed hands. A purchase agreement is what you sign before that, when you agree on a price but still need a survey, a sea trial, a loan payoff or a few days to move money. It is the document that decides who gets the deposit if something goes wrong, so it is worth getting right.',
     sections: [
@@ -65,12 +65,16 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       {
         h: 'Template vs a guided agreement',
         paras: [
-          'A free template is better than a handshake, but a template does not chase deadlines, hold the deposit or tell you what happens when the survey finds a soft deck. BoatClosers builds the purchase agreement from your actual offer, keeps the survey and acceptance dates in front of both sides, routes the deposit to escrow, and generates the addendum if the price changes after the survey. Both parties sign online. It is a flat $249 per deal, not a commission.',
+          'A free template is better than a handshake, but most one-page forms say nothing about who holds the deposit or what happens if someone backs out, and a template does not chase deadlines, hold the deposit or tell you what happens when the survey finds a soft deck. BoatClosers builds the purchase agreement from your actual offer, keeps the survey and acceptance dates in front of both sides, routes the deposit to escrow, and generates the addendum if the price changes after the survey. Both parties sign online. It is a flat $249 per deal, not a commission.',
         ],
       },
       { h: 'A note on legal advice', paras: [NOT_LEGAL] },
     ],
     faq: [
+      {
+        q: 'Is there a free boat purchase agreement?',
+        a: 'Yes. BoatClosers builds a full purchase and sale agreement from your offer for free, and both parties can negotiate and sign it free. The flat $249 is due only after both have signed, to make the deal binding, and only the person who started the deal pays it.',
+      },
       {
         q: 'Do I need a purchase agreement to buy a used boat from a private seller?',
         a: 'Not always. If you pay and take the boat the same day, a complete bill of sale and a properly signed title are often enough. Once there is a deposit, a survey, a sea trial or a lender involved, a written purchase agreement is what protects the deposit and sets the deadlines.',

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { TopicGuide } from '@/lib/topic-guides'
 import { guideJsonLdGraph } from '@/lib/guide-schema'
@@ -33,7 +34,7 @@ export function topicGuideMetadata(g: TopicGuide): Metadata {
   }
 }
 
-export default function TopicGuidePage({ g }: { g: TopicGuide }) {
+export default function TopicGuidePage({ g, children }: { g: TopicGuide; children?: ReactNode }) {
   const url = `${BASE}/${g.slug}`
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -88,6 +89,7 @@ export default function TopicGuidePage({ g }: { g: TopicGuide }) {
           {g.h1} <span style={{ color: gold }}>{g.h1Accent}</span>
         </h1>
         <p style={{ fontSize: 20, opacity: 0.85, marginBottom: 20 }}>{g.intro}</p>
+        {children}
 
         {g.sections.map((s, i) => {
           const ListTag = s.ordered ? 'ol' : 'ul'
