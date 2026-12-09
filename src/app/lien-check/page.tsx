@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/lien-check',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'website',
     url: 'https://www.boatclosers.com/lien-check',
     title: 'Free Boat Lien Check | BoatClosers',

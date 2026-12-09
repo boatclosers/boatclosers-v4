@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { guideJsonLd } from '@/lib/guide-schema'
+
+const TITLE_FOR_SCHEMA = 'Seller Due Diligence: What You Owe the Buyer and What Protects You'
+const DESC_FOR_SCHEMA = 'Due diligence is not only the buyer\'s job. What a boat seller must disclose, how to verify your own title and payoff, how to vet a buyer, and what protects you after closing.'
 
 export const metadata: Metadata = {
   title: 'Seller Due Diligence: What You Owe the Buyer and What Protects You',
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/seller-due-diligence-boat-sale',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/seller-due-diligence-boat-sale',
     title: 'Seller Due Diligence: What You Owe the Buyer and What Protects You',
@@ -24,6 +29,7 @@ const cream = '#f5f1e8'
 export default function Page() {
   return (
     <div style={{ background: navy, minHeight: '100vh', color: cream }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideJsonLd({ slug: 'seller-due-diligence-boat-sale', title: TITLE_FOR_SCHEMA, description: DESC_FOR_SCHEMA }) }} />
       <header
         style={{
           display: 'flex',

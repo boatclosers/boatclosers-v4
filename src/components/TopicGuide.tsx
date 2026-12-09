@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { TopicGuide } from '@/lib/topic-guides'
+import { guideJsonLdGraph } from '@/lib/guide-schema'
 
 const BASE = 'https://www.boatclosers.com/guides'
 const navy = '#0f1b2d'
@@ -25,7 +26,10 @@ export function topicGuideMetadata(g: TopicGuide): Metadata {
     title: g.title,
     description: g.description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', url, title: g.title, description: g.description },
+    openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
+    type: 'article', url, title: g.title, description: g.description,
+  },
   }
 }
 
@@ -34,14 +38,7 @@ export default function TopicGuidePage({ g }: { g: TopicGuide }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Article',
-        headline: g.title,
-        description: g.description,
-        url,
-        dateModified: g.dateModified,
-        publisher: { '@type': 'Organization', name: 'BoatClosers', url: 'https://www.boatclosers.com' },
-      },
+      ...guideJsonLdGraph(g),
       {
         '@type': 'FAQPage',
         mainEntity: g.faq.map((f) => ({

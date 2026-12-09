@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { guideJsonLd } from '@/lib/guide-schema'
+
+const TITLE_FOR_SCHEMA = 'How to Buy a Used Boat From a Private Seller in Florida'
+const DESC_FOR_SCHEMA = 'A step-by-step guide to buying a used boat, trailer, or motor from a private seller in Florida: HIN and lien checks, the inspection, paying safely, the bill of sale, and titling within 30 days.'
 
 export const metadata: Metadata = {
   title: 'How to Buy a Used Boat From a Private Seller in Florida',
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/buy-used-boat-private-seller-florida',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/buy-used-boat-private-seller-florida',
     title: 'How to Buy a Used Boat From a Private Seller in Florida',
@@ -23,6 +28,7 @@ const cream = '#f5f1e8'
 export default function Page() {
   return (
     <div style={{ background: navy, minHeight: '100vh', color: cream, fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideJsonLd({ slug: 'buy-used-boat-private-seller-florida', title: TITLE_FOR_SCHEMA, description: DESC_FOR_SCHEMA }) }} />
       <style>{'body{margin:0;background:#0f1b2d}'}</style>
       <header
         style={{
