@@ -1217,4 +1217,130 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
     ],
   },
+
+  // ──────────────────────────────────────────────────────────── engine survey
+  {
+    slug: 'boat-engine-survey',
+    title: 'Boat Engine Survey: Do You Need One Before You Buy?',
+    h1: 'Boat Engine Survey:',
+    h1Accent: 'Do You Need One Before You Buy?',
+    description:
+      'Most marine surveys only take a quick look at the engines. When a used boat needs a separate engine survey, what the mechanic checks (compression, oil analysis, computer data), what it costs, and how to write it into your offer.',
+    dateModified: '2026-12-11',
+    intro:
+      'Most buyers assume the marine survey covers the engines. It mostly doesn’t. A general surveyor looks at the hull, the structure, the systems and the safety gear, and will watch the engines run, but almost every survey report says in writing that it is not a mechanical inspection. On a lot of boats the engines are the most expensive thing aboard, so it pays to know when to bring in an engine specialist and how to fit that into the deal.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'If the engines are a big share of what you are paying, get an engine survey from a mechanic trained on that make, on the same day as the marine survey and sea trial. Write it into your offer as a condition, with a deadline, before any deposit leaves your hands. On a small boat with a newer outboard, a dealer computer check and a compression test may be all you need. On diesel inboards, twin engines, older engines or anything with a generator, a full engine survey is cheap insurance.',
+        ],
+      },
+      {
+        h: 'Why the marine survey isn’t enough',
+        paras: [
+          'A good marine surveyor will note engine make, model, serial numbers and hours, watch for smoke, leaks and overheating, and check that the boat reaches its rated RPM on the sea trial. What most won’t do is pull injectors, test compression, read the engine computer or send fluids to a lab. They aren’t being lazy. It is outside their training, and their report will say so. BoatUS puts it plainly: most general surveyors are not qualified to run in-depth diagnostic testing on engines.',
+          'That gap matters because engine problems are the ones you can’t see on a walk-through. A boat can start, idle and look clean in the engine room and still have worn rings, a history of overheating or water in the oil.',
+        ],
+      },
+      {
+        h: 'When you should get a separate engine survey',
+        list: [
+          'Diesel inboards of any size, and especially twin diesels. Replacing or rebuilding one is a major bill.',
+          'Gas inboards and sterndrives with unknown or high hours, or no service records.',
+          'Older outboards, or big outboards on a twin or triple setup, where a repower would cost a large share of the boat’s value.',
+          'Boats with a generator, pod drives, joystick systems or other complex machinery.',
+          'Any boat where the seller can’t tell you when the engines were last serviced, or the hours don’t match the age.',
+          'Anything you are borrowing money for. Your lender and insurer may ask for the marine survey; the engine survey protects you.',
+        ],
+        paras: [
+          'Where you can often skip it: a small boat with one newer outboard that comes with dealer service records. Even then, a dealer computer printout and a compression test are worth the small cost.',
+        ],
+      },
+      {
+        h: 'What an engine survey usually includes',
+        list: [
+          'A cold start. Ask the seller not to run the engines for a day before the survey. A warm engine hides hard starting and smoke.',
+          'A compression test on each cylinder. The readings should be close to each other and within the maker’s range. One low cylinder is a question to answer before you sign off.',
+          'A computer download on modern electronic engines. On many newer outboards and diesels, the dealer software can show total hours, how many of those hours were spent at each RPM range, stored fault codes and alarms such as overheating. An engine that spent a lot of time at wide-open throttle tells a different story from one that cruised.',
+          'Fluid samples: engine oil, and often transmission fluid and coolant, sent to a lab. Results show metals from wear, fuel or coolant in the oil, and other warning signs. One sample is a snapshot; past results from the seller make it far more useful.',
+          'A run under load on the sea trial, watching temperatures, oil pressure, exhaust smoke and whether each engine reaches its rated RPM.',
+          'A look at mounts, hoses, belts, exhaust, cooling, raw-water pump and signs of past repairs or leaks.',
+        ],
+      },
+      {
+        h: 'What it costs and who pays',
+        paras: [
+          'Prices vary by region, engine type and size. As one recent reference point, BoatUS magazine said in early 2026 to expect about $500 per engine for an engine survey, with an outboard taking about half the time. Lab fees for oil analysis are small by comparison. Get a quote from the mechanic before you book.',
+          'In a private sale, the buyer normally pays for the engine survey, the same as the marine survey, because it is the buyer’s inspection. The seller’s job is to make the boat available, have it ready to run and let the mechanic do the testing. Agree in writing who pays for fuel, the haul-out and any captain for the sea trial.',
+          'One practical tip: book the engine mechanic for the same day as the marine survey and sea trial. You pay for one haul-out and one trip instead of two, and the surveyor and mechanic can compare notes.',
+        ],
+      },
+      {
+        h: 'How to write it into your offer',
+        ordered: true,
+        list: [
+          'Make the offer subject to a marine survey, a sea trial and an engine survey, all to your satisfaction.',
+          'Set an inspection deadline that leaves time for lab results. Oil analysis can take a few days, and survey reports often take several days to arrive.',
+          'Hold the deposit in escrow, not with the seller, so it comes back to you if you reject the boat within the deadline.',
+          'Say what happens next: by the deadline, you accept the boat, ask for repairs or a lower price, or reject it in writing and get your deposit back.',
+          'Ask the seller for engine service records and any past oil analysis results before the survey. They help the mechanic and cost nothing.',
+        ],
+      },
+      {
+        h: 'What to do with the results',
+        paras: [
+          'A clean engine survey is your green light. If it finds problems, get a written repair estimate from a shop, not a guess. Then you have three honest choices: ask the seller to fix it before closing, ask for the repair cost off the price, or walk away inside your deadline. Small findings on an older boat are normal; a low cylinder, metal in the oil or a history of overheating are worth taking seriously.',
+          'The report belongs to you because you paid for it. You don’t have to give it to the seller, though sharing the relevant page often makes a price conversation easier.',
+        ],
+      },
+      {
+        h: 'It depends',
+        paras: [
+          'There is no law requiring an engine survey in a private boat sale, and no state sets what one must include. Lenders and insurers each have their own rules about surveys, and some only ask for the marine survey. The right level of checking depends on the boat, the engines and how much you are paying. When in doubt, ask the mechanic what they would check if they were buying it.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Walk the boat and the sea trial yourself first, before you pay for surveys, with My Boat Inspector. You can also upload a survey or an oil analysis report and get it explained in plain words.',
+          'Put the survey and engine conditions, deadlines and escrowed deposit into a written offer with BoatClosers ($249 flat).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Does a marine survey include the engines?',
+        a: 'Only at a basic level. A general marine surveyor will watch the engines run, note hours and look for obvious problems, but most survey reports say they are not a mechanical inspection. For a detailed check you need an engine mechanic.',
+      },
+      {
+        q: 'How much does a boat engine survey cost?',
+        a: 'It depends on the engine type, size and your area. BoatUS magazine suggested about $500 per engine in early 2026, with outboards usually quicker and cheaper. Ask the mechanic for a quote first.',
+      },
+      {
+        q: 'Who pays for the engine survey, the buyer or the seller?',
+        a: 'In a private sale the buyer usually pays, because it is the buyer’s inspection. The seller makes the boat available and ready to run. Agree who pays for fuel and haul-out in writing.',
+      },
+      {
+        q: 'Is oil analysis worth it when buying a boat?',
+        a: 'Yes, on inboards and larger engines it is inexpensive and can show wear metals, fuel or coolant in the oil. One sample is a snapshot, so ask the seller for any past results to compare.',
+      },
+      {
+        q: 'Can I do an engine survey on an outboard?',
+        a: 'Yes. A dealer trained on that brand can run a compression test and, on most modern electronic outboards, read the engine computer for hours, RPM history and fault codes.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'boat-survey-came-back-bad', title: 'The survey came back bad. Now what?' },
+    ],
+    sources: [
+      {
+        name: 'BoatUS Magazine: The Boat Survey (2026)',
+        url: 'https://boatus.geico.com/expert-advice/expert-advice-archive/2026/january/the-boat-survey/',
+      },
+    ],
+  },
 ]
