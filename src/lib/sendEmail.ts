@@ -6,6 +6,32 @@ import { getPrefs, isOptedOut, sendSms, smsFromEmail, unsubscribeUrl, type Chann
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 const FROM_ADDRESS = 'BoatClosers <notifications@boatclosers.com>';
+// Replies go to a real inbox. A reachable reply-to is one of the things that makes
+// Gmail treat these as personal deal notices instead of marketing.
+const DEFAULT_REPLY_TO = 'support@boatclosers.com';
+
+// Plain-text copy of an email, sent alongside the HTML. HTML-only mail is one of
+// the signals Gmail uses to file messages under Promotions instead of Primary.
+export function htmlToText(html: string) {
+  return html
+    .replace(/<(style|script)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_m, href, label) => {
+      const text = label.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim()
+      const url = href.replace(/&amp;/g, '&')
+      return !text || text === url ? url : `${text}: ${url}`
+    })
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h[1-6]|li|tr|table)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '- ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&rarr;/g, '→')
+    .replace(/&middot;|&#183;/g, '·')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
 
 // Gmail groups messages from the same sender into one conversation, which buries
 // the newest under the older ones — a customer opens a "3 hours left" reminder and
@@ -98,12 +124,14 @@ async function deliverEmail({ to, subject, html, attachments, replyTo }: SendArg
         to: [to],
         subject,
         html: body,
-        ...(replyTo ? { reply_to: replyTo } : {}),
+        text: htmlToText(body),
+        reply_to: replyTo || DEFAULT_REPLY_TO,
         ...(attachments && attachments.length ? { attachments } : {}),
         headers: {
           'X-Entity-Ref-ID': uniqueRef(),
-          // Lets Gmail and Apple Mail show their own one-tap Unsubscribe button.
-          ...(unsub ? { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } : {}),
+          // No List-Unsubscribe header: Gmail reads it as a newsletter or marketing
+          // blast and files the message under Promotions. These are notices about
+          // the person's own deal. The unsubscribe link stays in the footer.
         }
       })
     });
