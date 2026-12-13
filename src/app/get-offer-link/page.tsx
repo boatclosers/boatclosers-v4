@@ -38,8 +38,8 @@ export default function Page() {
           Stop the lowball messages. Take written offers.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.65, opacity: 0.88, margin: '0 0 26px' }}>
-          Get a free offer link for your listing. Serious buyers use it to make a real offer, with price, deposit and
-          survey terms, in a private deal room with you.
+          Get a free offer link for your listing. Serious buyers use it to send you a real offer, with price, deposit
+          and survey terms, all in writing.
         </p>
 
         <div style={{ background: cream, color: navy, borderRadius: 8, padding: '24px 22px' }}>

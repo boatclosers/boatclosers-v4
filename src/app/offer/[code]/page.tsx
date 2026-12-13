@@ -99,11 +99,11 @@ export default async function Page(props: { params: Promise<{ code: string }> })
 
             <div style={{ background: cream, color: navy, borderRadius: 8, padding: '26px 24px' }}>
               <div style={{ fontFamily: 'Georgia, serif', fontSize: 24, fontWeight: 700, marginBottom: 6 }}>
-                Serious about this boat?
+                Want this boat? Make your offer.
               </div>
               <p style={{ fontSize: 15.5, lineHeight: 1.6, margin: '0 0 18px' }}>
-                The seller handles offers through BoatClosers. Enter your name and email to open your own private deal
-                room with them.
+                Name your price and the seller gets it by email right away, ready to accept or counter. It&apos;s free
+                to make an offer, and every counter is in writing.
               </p>
               <OfferForm code={code.toUpperCase()} />
             </div>
