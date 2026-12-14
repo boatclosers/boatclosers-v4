@@ -81,7 +81,7 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       { slug: 'coast-guard-documented-boat-transfer', title: 'Transferring a Coast Guard documented boat' },
       { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
       { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
-      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
+      { slug: 'inspect-a-used-boat-yourself-before-you-buy', title: 'Inspect the boat yourself before you offer' },
     ],
   },
 
@@ -428,6 +428,82 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely' },
       { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
       { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────── the step people skip
+  {
+    slug: 'inspect-a-used-boat-yourself-before-you-buy',
+    title: 'Inspect a Used Boat Yourself Before You Offer (the Step Most Buyers Skip)',
+    h1: 'Inspect the Boat Yourself',
+    h1Accent: 'Before You Offer',
+    description:
+      'The step most boat buyers skip: walking the boat yourself before you make an offer or pay for a survey. What to check, how it shapes your offer, and how My Boat Inspector guides you through it from your phone.',
+    dateModified: DATE,
+    intro:
+      'Most buyers go straight from the listing photos to an offer, then find out what is wrong when the surveyor does, after they have paid for the survey and the haul-out. A careful walk-through of your own, before you offer, catches a lot of problems early, tells you whether a survey is worth paying for, and gives you real points to negotiate on.',
+    sections: [
+      {
+        h: 'Why this step matters',
+        list: [
+          'You find deal-breakers before you spend money on a survey and haul-out.',
+          'Your offer is based on the boat in front of you, not the photos.',
+          'You know what to ask the surveyor to look at closely.',
+          'If you walk away, you walk away early, before a deposit is tied up.',
+        ],
+      },
+      {
+        h: 'What to check yourself',
+        list: [
+          'The HIN on the transom against the title and the listing.',
+          'Hull and deck: cracks, blisters, repairs, and soft spots underfoot.',
+          'Engines: hours, a cold start, steady cooling water, and any smoke or leaks.',
+          'Electrical and electronics: everything powers up and works.',
+          'Bilge: water, oil and the bilge pump.',
+          'Safety gear and the inventory that comes with the boat.',
+          'The trailer, if there is one.',
+          'A sea trial: how it starts, runs, steers and holds temperature under way.',
+        ],
+      },
+      {
+        h: 'Do it with My Boat Inspector',
+        paras: [
+          'My Boat Inspector walks you around the boat step by step on your phone, out loud with a live voice inspector or by reading and tapping, including a sea trial. You end up with a report: what looks fine, what needs a closer look, points to raise in your offer, and whether a marine survey is worth it. It works for any boat, with or without a HIN. Sellers can use it too, to find and fix problems before listing, or to walk the boat for a buyer who can’t be there.',
+          'It is a guide, not a marine survey. It never grades the boat or tells you what to offer. When you are ready, you can carry the boat into a BoatClosers or My Boat Closing deal.',
+        ],
+      },
+      {
+        h: 'Then, if the boat passes your check',
+        ordered: true,
+        list: [
+          'Make a written offer with a survey and sea trial period.',
+          'Put the deposit in escrow.',
+          'Hire a marine surveyor and point them at anything your walk-through flagged.',
+          'Accept, reject or renegotiate in writing, then close.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I inspect a used boat myself instead of getting a survey?',
+        a: 'Your own inspection is the first filter, not a replacement. It helps you decide whether a boat is worth a survey and what to negotiate. On most purchases, especially with financing or insurance, a marine survey is still recommended.',
+      },
+      {
+        q: 'What if I’m buying a boat out of state?',
+        a: 'With My Boat Inspector, the seller can walk the boat with the app and send you the report before you travel or pay for a survey.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'who-pays-for-boat-survey-and-haul-out', title: 'Who pays for the survey and haul-out?' },
+      { slug: 'how-to-negotiate-boat-purchase', title: 'How to negotiate a private boat purchase' },
+      { slug: 'boatclosers-apps-buyer-seller-protection', title: 'How the BoatClosers apps protect buyers and sellers' },
+    ],
+    links: [
+      { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'Guided used-boat inspection and sea trial from your phone' },
+      { name: 'Used boat inspection checklist', url: 'https://myboatinspector.com/guides/used-boat-inspection-checklist' },
+      { name: 'Boat sea trial checklist', url: 'https://myboatinspector.com/guides/boat-sea-trial-checklist' },
+      { name: 'Marine survey vs My Boat Inspector', url: 'https://myboatinspector.com/guides/marine-survey-vs-my-boat-inspector' },
     ],
   },
 ]
