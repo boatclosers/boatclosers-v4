@@ -262,4 +262,172 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       { slug: 'buying-a-boat-trailer-and-motor-together', title: 'Buying a boat, trailer and motor together' },
     ],
   },
+  // ─────────────────────────────────────────────────────────────── how BoatClosers runs a complex purchase
+  {
+    slug: 'how-boatclosers-handles-a-complex-boat-purchase',
+    title: 'How a Complex Boat Purchase Works on BoatClosers, Step by Step',
+    h1: 'How a Complex Boat Purchase',
+    h1Accent: 'Works on BoatClosers',
+    description:
+      'A walk-through of a bigger boat deal on BoatClosers: offers and counters in one deal room, the deposit in escrow, survey and sea trial, accept, reject or renegotiate, the loan paid off, and the closing documents signed.',
+    dateModified: DATE,
+    intro:
+      'Take a typical complex deal: a $180,000 center console, a buyer two states away, a loan still on the boat, and a survey and sea trial to schedule. Lots of steps, lots of money, and plenty of places for it to go wrong. Here is how that deal runs on BoatClosers, and what keeps each side protected along the way.',
+    sections: [
+      {
+        h: '1. Before the offer',
+        paras: [
+          'The buyer runs the free HIN check and the boat lien check to confirm the boat is what the listing says and whether a lender is recorded. Buyers who want to look the boat over themselves first can walk it with My Boat Inspector, then carry the boat’s details straight into a BoatClosers deal.',
+        ],
+      },
+      {
+        h: '2. Offers and counters in one deal room',
+        paras: [
+          'Either side opens the deal and invites the other. The buyer writes the offer terms (price, deposit, survey period, closing date and conditions) and the seller can accept or counter the price. Every round is recorded, with the gap between the two numbers and whose turn it is, so nothing gets lost in a text thread.',
+        ],
+      },
+      {
+        h: '3. Agreement, then the deal locks',
+        paras: [
+          'When both sides accept, the purchase agreement is filled in from the terms they agreed and signed electronically. Once it is signed, the terms lock, so neither side can quietly change them afterward. The $249 fee is paid at this point, by whoever opened the deal.',
+        ],
+      },
+      {
+        h: '4. The deposit goes to a neutral third party',
+        paras: [
+          'The deposit is held by Escrow.com, a licensed brokerage trust account, an attorney or a title company, never by the seller and never by BoatClosers. BoatClosers does not hold money. The agreement says when the deposit comes back to the buyer and when it goes to the seller.',
+        ],
+      },
+      {
+        h: '5. Survey and sea trial, then a written decision',
+        paras: [
+          'The buyer schedules the survey and sea trial within the agreed period. Afterward the buyer makes one of three choices in the deal room: accept the boat as-is, reject it (and the deposit is returned under the agreement), or propose a new price. If a new price is agreed, an addendum to the purchase agreement is created and signed, so the change is on paper.',
+        ],
+      },
+      {
+        h: '6. Closing: the loan first, then the seller',
+        paras: [
+          'Before money moves, the seller provides a payoff letter for any loan. At closing the lender is paid first and the seller gets the rest, so the buyer takes the boat free of the lien. The closing documents (bill of sale, lien release, and the title or Coast Guard documentation forms) are filled in for the deal and signed.',
+        ],
+      },
+      {
+        h: '7. After closing',
+        paras: [
+          'The buyer registers or retitles the boat in their state. Many owners then start a My Boat Logs log for the boat’s records, and owners in hurricane country can build a free BoatClosers Hurricane Plan.',
+        ],
+      },
+      {
+        h: 'What BoatClosers is and isn’t',
+        list: [
+          'It is a guided closing platform: the steps, the documents and the record of who agreed to what.',
+          'It is not a brokerage and does not represent either side.',
+          'It never holds money; the deposit and purchase funds go through a neutral third party.',
+          'It does not replace a marine survey or legal advice on a complicated deal.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Who pays the $249?',
+        a: 'Whoever opens the deal pays it, when the deal is ready to sign. The other party joins free. Escrow fees, if you use Escrow.com, are separate.',
+      },
+      {
+        q: 'What if the survey finds problems?',
+        a: 'The buyer chooses in the deal room: accept the boat as-is, reject it, or propose a new price. A new price becomes a signed addendum to the purchase agreement.',
+      },
+      {
+        q: 'Can a broker still be involved?',
+        a: 'Yes. A licensed brokerage trust account is one of the ways the deposit can be held, and BoatClosers simply organizes the deal and the paperwork.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
+      { slug: 'boat-closing-service', title: 'Boat closing services: your options' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────── protection across the suite
+  {
+    slug: 'boatclosers-apps-buyer-seller-protection',
+    title: 'How the BoatClosers Apps Protect Boat Buyers and Sellers',
+    h1: 'How the BoatClosers Apps',
+    h1Accent: 'Protect Buyers and Sellers',
+    description:
+      'The protection each BoatClosers app adds at each stage of buying, selling and owning a boat: HIN and lien checks, inspection, written offers, escrow, due diligence, closing documents, records and storm planning.',
+    dateModified: DATE,
+    intro:
+      'Buying or selling a boat is a complex purchase: big money, a title or documentation to transfer, sometimes a loan, and often a stranger on the other side. The BoatClosers apps are built so each stage has a safeguard. No app can guarantee a boat or a person, but each one puts the right protection in the right order, and on paper.',
+    sections: [
+      {
+        h: 'Before you look: is the boat what it claims to be?',
+        list: [
+          'Free HIN check: compare the builder, model year, recalls and Coast Guard records with the listing and the title.',
+          'Boat lien check: see whether a lender may still be recorded before any money moves.',
+        ],
+      },
+      {
+        h: 'Before you offer: what condition is it in?',
+        paras: [
+          'My Boat Inspector walks a buyer (or a seller) through the boat step by step, including a sea trial, and produces a report: what looks fine, what needs a closer look, and whether a marine survey is worth it. It is a guide, not a marine survey, and it never grades the boat or suggests a price.',
+        ],
+      },
+      {
+        h: 'Negotiating and agreeing: everything in writing',
+        paras: [
+          'In BoatClosers, offers and counters live in one deal room with a full history, and the purchase agreement is filled in from the agreed terms and signed electronically. Once signed, the terms lock.',
+        ],
+      },
+      {
+        h: 'The deposit: never straight to a stranger',
+        paras: [
+          'The deposit is held by a neutral third party (Escrow.com, a licensed brokerage trust account, an attorney or a title company). BoatClosers never holds money.',
+        ],
+      },
+      {
+        h: 'Due diligence: a clear decision on the record',
+        paras: [
+          'After survey and sea trial the buyer accepts, rejects or proposes a new price in the deal room, and a price change becomes a signed addendum.',
+        ],
+      },
+      {
+        h: 'Closing: the right papers, in the right order',
+        paras: [
+          'Any loan is paid off first, then the seller is paid, and the bill of sale, lien release and title or Coast Guard forms are prepared for the deal. For smaller, simpler purchases, My Boat Closing gives the buyer a free HIN check, their state’s own bill of sale and step-by-step title signing help, with papers signed in ink.',
+        ],
+      },
+      {
+        h: 'Selling: honest listings attract serious buyers',
+        paras: [
+          'My Boat Listing builds a listing from the seller’s own answers, starting with the HIN, and includes a seller disclosure section, so buyers see the boat’s real history up front.',
+        ],
+      },
+      {
+        h: 'Owning: records and storm plans',
+        list: [
+          'My Boat Logs keeps maintenance, receipts and engine hours in one place, with a shareable vessel history for the next sale.',
+          'The free BoatClosers Hurricane Plan builds a storm plan for the boat, a preparedness report for insurers, lenders and marinas, and a time-stamped damage record.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do the apps replace a surveyor, attorney or broker?',
+        a: 'No. They organize the steps and the paperwork and keep a record. A marine survey is still recommended on most purchases, and a maritime attorney on a complicated deal. A broker can still be part of the deal.',
+      },
+      {
+        q: 'Which app do I need?',
+        a: 'Use BoatClosers for a bigger or more complex deal (over $50,000, a deposit over $1,000, a loan, a survey period). Use My Boat Closing for a smaller, simple purchase. Add My Boat Inspector before you offer, and My Boat Listing if you are selling.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'how-boatclosers-handles-a-complex-boat-purchase', title: 'How a complex boat purchase works on BoatClosers' },
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely' },
+      { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+    ],
+  },
 ]
