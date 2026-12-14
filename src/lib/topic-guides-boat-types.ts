@@ -506,4 +506,153 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       { name: 'Marine survey vs My Boat Inspector', url: 'https://myboatinspector.com/guides/marine-survey-vs-my-boat-inspector' },
     ],
   },
+  // ─────────────────────────────────────────────────────────────── sellers: how to use the apps
+  {
+    slug: 'how-to-sell-your-boat-with-the-boatclosers-apps',
+    title: 'How to Sell Your Boat Using the BoatClosers Apps, Step by Step',
+    h1: 'Selling Your Boat',
+    h1Accent: 'With the BoatClosers Apps',
+    description:
+      'A seller’s step-by-step guide to the BoatClosers apps: prepare the boat with My Boat Inspector, show its records with My Boat Logs, build the listing with My Boat Listing, then close the sale safely with BoatClosers or My Boat Closing.',
+    dateModified: DATE,
+    intro:
+      'Each BoatClosers app handles one part of selling a boat. You can use one or all of them. Here is the order that works, and what each one does for you as the seller.',
+    sections: [
+      {
+        h: '1. Get the boat ready: My Boat Inspector',
+        paras: [
+          'Walk your own boat with My Boat Inspector before you list it. You get a seller prep list of what to fix or disclose, and a report link you can share with buyers, so the surveyor finds fewer surprises and the price holds. A buyer who can’t travel can also ask you to walk the boat with the app and send the report.',
+        ],
+      },
+      {
+        h: '2. Show the history: My Boat Logs',
+        paras: [
+          'If you keep your maintenance, receipts and engine hours in My Boat Logs, you can share a vessel history report with buyers. When the boat sells, the log can transfer to the new owner with your personal information removed. A documented boat is an easier boat to sell.',
+        ],
+      },
+      {
+        h: '3. Build the listing: My Boat Listing',
+        paras: [
+          'Start with the HIN and answer questions that fit your type of boat. My Boat Listing writes options from your answers and photos, you pick the ones that sound like you, and you get a hosted listing page plus ready-to-paste ads for Facebook Marketplace, Craigslist, Boat Trader and more. You can bring your boat’s details in from My Boat Logs or My Boat Inspector. Put the listing link in your ads, and serious buyers get their questions answered before they message you.',
+        ],
+      },
+      {
+        h: '4. Negotiate and close: BoatClosers or My Boat Closing',
+        list: [
+          'BoatClosers ($249 flat): for bigger or more complex sales, a deposit over $1,000, a loan to pay off, or a buyer who wants a survey. Offers and counters, escrow, due diligence, the documents and e-signing in one deal room. You can open the deal and invite the buyer, and your asking price becomes the starting point.',
+          'My Boat Closing: for a smaller, simple sale where you have shaken on a price. The buyer gets the state bill of sale and title signing help, and you don’t need to sign up.',
+        ],
+      },
+      {
+        h: '5. After the sale',
+        paras: [
+          'File your notice of sale where your state requires one, cancel your registration and insurance, and keep a copy of the signed paperwork.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do I have to use every app?',
+        a: 'No. Each app stands on its own. Many sellers just use My Boat Listing to sell and BoatClosers to close.',
+      },
+      {
+        q: 'Who pays for BoatClosers when I sell?',
+        a: 'Whoever opens the deal pays the $249 when it is ready to sign; the other party joins free.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'sell-a-boat-without-a-broker', title: 'How to sell a boat privately' },
+      { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence' },
+      { slug: 'after-you-sell-a-boat', title: 'What to do after you sell a boat' },
+      { slug: 'boatclosers-apps-buyer-seller-protection', title: 'How the BoatClosers apps protect buyers and sellers' },
+    ],
+    links: [
+      { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'Prepare your boat and share a report with buyers' },
+      { name: 'My Boat Logs', url: 'https://myboatlogs.com', note: 'Service history buyers can trust' },
+      { name: 'My Boat Listing', url: 'https://www.myboatlisting.com', note: 'Build your listing and ads' },
+      { name: 'My Boat Closing', url: 'https://myboatclosing.com', note: 'Simple closings for smaller sales' },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────── buyers: the benefits
+  {
+    slug: 'why-boat-buyers-use-the-boatclosers-apps',
+    title: 'Buying a Boat? What the BoatClosers Apps Do for You',
+    h1: 'Buying a Boat?',
+    h1Accent: 'What the Apps Do for You',
+    description:
+      'The benefits of the BoatClosers apps for boat buyers: a free HIN check, inspecting the boat yourself, a written offer, a protected deposit, an AI guide in your deal, the right paperwork for your state, and records after you buy.',
+    dateModified: DATE,
+    intro:
+      'Buying a used boat from a private seller means checking the boat, checking the seller, protecting your money and getting the paperwork right, usually all at once. Here is what each BoatClosers app does for you as the buyer.',
+    sections: [
+      {
+        h: 'Know the boat is what it claims to be',
+        list: [
+          'Free HIN check: builder, model year, recalls and Coast Guard records to compare with the listing and the title.',
+          'Boat lien check: see whether a lender may still be recorded before you pay.',
+        ],
+      },
+      {
+        h: 'Know its condition before you offer',
+        paras: [
+          'My Boat Inspector walks you around the boat on your phone, out loud or by tapping, including a sea trial, and gives you a report with offer points and whether a survey is worth paying for. It covers up to 3 boats, so you can compare. It is a guide, not a marine survey.',
+        ],
+      },
+      {
+        h: 'Make an offer that protects you',
+        paras: [
+          'In BoatClosers, you write the offer terms (price, deposit, survey period, conditions) and every counter is recorded. The purchase agreement is filled in from what you both agreed and locks once it is signed.',
+        ],
+      },
+      {
+        h: 'Keep your deposit safe',
+        paras: [
+          'Your deposit goes to a neutral third party such as Escrow.com, never straight to the seller, and BoatClosers never holds money. If you reject the boat after survey and sea trial, the agreement says how you get it back.',
+        ],
+      },
+      {
+        h: 'An AI guide in your deal',
+        paras: [
+          'The Virtual Broker answers your questions about your own deal, using your numbers and dates, and tells you where to go next. In My Boat Closing, a helper answers your questions and a title pre-check reads a photo of the seller’s title for common problems before you hand over money.',
+        ],
+      },
+      {
+        h: 'The right paperwork for your state',
+        paras: [
+          'BoatClosers fills in the closing documents for your deal. For a smaller, simple purchase, My Boat Closing gives you your state’s own bill of sale and step-by-step help signing the title.',
+        ],
+      },
+      {
+        h: 'After you buy',
+        list: [
+          'My Boat Logs keeps your maintenance, receipts and engine hours, and builds the history that helps when you sell.',
+          'The free BoatClosers Hurricane Plan builds a storm plan for your boat and a report for your insurer, lender or marina.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Which app should a buyer start with?',
+        a: 'Start with the free HIN check, then walk the boat with My Boat Inspector. For the deal itself, use BoatClosers for a bigger or more complex purchase and My Boat Closing for a smaller, simple one.',
+      },
+      {
+        q: 'Does the seller have to sign up?',
+        a: 'In BoatClosers the seller joins the deal free from your invite. In My Boat Closing the seller does not need to sign up at all.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'inspect-a-used-boat-yourself-before-you-buy', title: 'Inspect the boat yourself before you offer' },
+      { slug: 'how-boatclosers-handles-a-complex-boat-purchase', title: 'How a complex purchase works on BoatClosers' },
+      { slug: 'how-to-buy-a-used-boat-from-a-private-seller', title: 'How to buy a used boat from a private seller' },
+      { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+    ],
+    links: [
+      { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'Inspect the boat yourself before you offer' },
+      { name: 'My Boat Closing', url: 'https://myboatclosing.com', note: 'Paperwork for smaller, simple purchases' },
+      { name: 'My Boat Logs', url: 'https://myboatlogs.com', note: 'Records after you buy' },
+    ],
+  },
 ]
