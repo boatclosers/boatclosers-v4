@@ -22,7 +22,7 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       'How a private yacht sale works without a broker: purchase agreement, deposit in escrow, survey, haul-out and sea trial, Coast Guard documentation, liens, and closing the deal safely.',
     dateModified: DATE,
     intro:
-      'A yacht sale has more moving parts than a trailer boat: a bigger deposit, a full survey with a haul-out and sea trial, often a loan to pay off, and usually Coast Guard documentation instead of a state title. None of that requires a broker. It does require doing the steps in the right order, with the money protected the whole way.',
+      'A yacht sale has more moving parts than a trailer boat: a bigger deposit, a full survey with a haul-out and sea trial, often a loan to pay off, and usually Coast Guard documentation instead of a state title. None of that requires a broker. What keeps buyer and seller safe, broker or not, is doing the steps in the right order, with the money protected the whole way.',
     sections: [
       {
         h: 'The short answer',
@@ -62,6 +62,10 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       {
         q: 'Can you sell a yacht without a broker?',
         a: 'Yes. A broker is optional in a private sale. What matters is a written purchase agreement, a deposit held in escrow, a survey and sea trial period, and a closing where any loan is paid off and the documentation or title is transferred.',
+      },
+      {
+        q: 'How do I protect my deposit when buying a yacht?',
+        a: 'Put it in escrow with a neutral third party, never straight to the seller, and tie it to a written purchase agreement that says when you get it back: if you reject the boat after survey and sea trial, or if the seller can’t deliver a clear title.',
       },
       {
         q: 'How much deposit is normal on a yacht?',

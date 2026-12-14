@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     'sell a pontoon boat',
     'jet ski bill of sale',
     'boat title',
+    'how to buy a boat safely',
+    'boat buying scams',
   ],
   authors: [{ name: 'BoatClosers' }],
   creator: 'BoatClosers',
