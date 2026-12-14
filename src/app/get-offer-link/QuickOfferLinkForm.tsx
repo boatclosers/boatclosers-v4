@@ -30,10 +30,11 @@ const button = {
 }
 
 export default function QuickOfferLinkForm() {
-  const [f, setF] = useState({ year: '', make: '', model: '', askingPrice: '', name: '', email: '', website: '' })
+  const [f, setF] = useState({ year: '', make: '', model: '', askingPrice: '', name: '', email: '', phone: '', website: '' })
+  const [smsOk, setSmsOk] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [done, setDone] = useState<null | { url?: string; emailed?: boolean; session?: any }>(null)
+  const [done, setDone] = useState<null | { url?: string; emailed?: boolean; texted?: boolean; session?: any }>(null)
   const [copied, setCopied] = useState('')
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value })
@@ -46,7 +47,7 @@ export default function QuickOfferLinkForm() {
       const res = await fetch('/api/offer-link/quick', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(f),
+        body: JSON.stringify({ ...f, smsOk }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
@@ -74,8 +75,12 @@ export default function QuickOfferLinkForm() {
   if (done?.emailed) {
     return (
       <div style={{ fontSize: 16, lineHeight: 1.6 }}>
-        <strong>Check your email.</strong> You already have a BoatClosers account with that address, so we sent your
-        offer link there instead of showing it here.
+        <strong>Your link is ready. Check your email.</strong> You already have a BoatClosers account with that
+        address, so for your security we sent the link there instead of showing it here.
+        <p style={{ fontSize: 14.5, margin: '12px 0 0' }}>
+          Don&apos;t see it in a minute? Look in your <strong>Promotions</strong> and <strong>Spam</strong> folders,
+          or <a href="/" style={{ color: navy, fontWeight: 700 }}>sign in</a> and your link is in your boat deal.
+        </p>
       </div>
     )
   }
@@ -101,7 +106,8 @@ export default function QuickOfferLinkForm() {
           {copied === 'line' ? 'Copied ✓' : 'Copy the line'}
         </button>
         <p style={{ fontSize: 14, lineHeight: 1.6, margin: '18px 0 0', opacity: 0.8 }}>
-          We also emailed you the link. When a buyer makes an offer, you&apos;ll get an email.{' '}
+          Copy it now. We also {done.texted ? 'texted and ' : ''}emailed it to you (if the email isn&apos;t in your
+          inbox, check Promotions or Spam). When a buyer makes an offer, you&apos;ll hear from us right away.{' '}
           {done.session ? (
             <a href="/" style={{ color: navy, fontWeight: 700 }}>Open my deal room →</a>
           ) : null}
@@ -120,6 +126,20 @@ export default function QuickOfferLinkForm() {
       <input style={input} inputMode="numeric" placeholder="Asking price (optional)" value={f.askingPrice} onChange={set('askingPrice')} />
       <input style={input} required placeholder="Your name" autoComplete="name" value={f.name} onChange={set('name')} />
       <input style={input} required type="email" placeholder="Your email" autoComplete="email" value={f.email} onChange={set('email')} />
+      <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 15, margin: '2px 0 10px', cursor: 'pointer' }}>
+        <input type="checkbox" checked={smsOk} onChange={(e) => setSmsOk(e.target.checked)} style={{ width: 18, height: 18 }} />
+        Text me too, so I never miss an offer
+      </label>
+      {smsOk && (
+        <>
+          <input style={input} required type="tel" inputMode="tel" autoComplete="tel" placeholder="Your mobile number" value={f.phone} onChange={set('phone')} />
+          <div style={{ fontSize: 12.5, lineHeight: 1.5, opacity: 0.75, margin: '-4px 0 12px' }}>
+            By choosing Text you agree to get deal texts from BoatClosers about offers, signatures, and deadlines. Msg
+            frequency varies. Msg &amp; data rates may apply. Reply STOP to stop, HELP for help.{' '}
+            <a href="/sms-terms" style={{ color: navy }}>Terms</a> · <a href="/privacy" style={{ color: navy }}>Privacy</a>
+          </div>
+        </>
+      )}
       {/* Hidden spam trap: people never see or fill this. */}
       <input
         type="text"

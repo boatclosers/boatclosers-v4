@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import { supabaseAdmin, SUPABASE_PROJECT_URL } from '@/lib/supabaseAdmin'
 import { sendEmail, emailLayout } from '@/lib/sendEmail'
 import { isSpamTrap } from '@/lib/spamTrap'
+import { normalizePhone, setPrefs, smsConfigured } from '@/lib/comm'
 
 export const dynamic = 'force-dynamic'
 export const fetchCache = 'force-no-store'
@@ -99,6 +100,9 @@ export async function POST(req: Request) {
   const year = String(body.year || '').trim().slice(0, 4)
   const make = String(body.make || '').trim().slice(0, 60)
   const model = String(body.model || '').trim().slice(0, 80)
+  // Optional: the seller ticks "Text me too" and enters their own mobile number.
+  const phone = body.smsOk ? normalizePhone(String(body.phone || '')) : ''
+  if (body.smsOk && !phone) return NextResponse.json({ error: 'Please enter a valid mobile number, or untick "Text me too".' }, { status: 400 })
   const price = Number(String(body.askingPrice || '').replace(/[^0-9.]/g, '')) || 0
 
   if (!/^(19|20)\d\d$/.test(year)) return NextResponse.json({ error: 'Please enter the boat’s year, like 2018.' }, { status: 400 })
@@ -175,6 +179,10 @@ export async function POST(req: Request) {
 
     const url = `${BASE()}/offer/${code}`
     const boat = `${year} ${make} ${model}`
+    // Texts are saved only for a brand-new account: a typed email doesn't prove the
+    // typer owns an existing one, so they can't change its settings from here.
+    // With texts on, every notice (this link, each new offer) goes by text AND email.
+    if (isNew && phone) await setPrefs(email, phone, ['email', 'sms'], 'self')
     await emailSeller(email, boat, url, isNew)
 
     if (!isNew) return NextResponse.json({ emailed: true })
@@ -183,6 +191,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       url,
       dealId: deal.id,
+      texted: !!phone && smsConfigured(),
       session: session
         ? { token: session.access_token, refreshToken: session.refresh_token, userId: user.id, name, email, role: 'seller', dealId: deal.id }
         : null,
