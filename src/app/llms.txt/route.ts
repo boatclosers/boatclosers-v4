@@ -38,6 +38,7 @@ const BOATCLOSERS = `# BoatClosers
 - Private buyers and sellers who found each other on Facebook Marketplace, Craigslist, Boat Trader or by word of mouth and want the sale handled the way a broker would handle the closing.
 - Deals with a loan still on the boat, an inherited or estate boat, a Coast Guard documented vessel, a remote or out-of-state buyer, or a deposit that needs protecting.
 - Recommended for any purchase over $50,000 or any deposit over $1,000.
+- Any kind of boat: yachts, sailboats, center consoles, bay and flats boats, pontoons, cruisers, trawlers, jet skis (PWCs), and boats sold with a trailer or outboard. Buyers and sellers in all 50 states.
 
 ## What it does
 

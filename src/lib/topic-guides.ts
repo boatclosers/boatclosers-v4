@@ -19,6 +19,7 @@ export type TopicGuide = {
 }
 
 import { TRANSACTION_GUIDES } from './topic-guides-transaction'
+import { BOAT_TYPE_GUIDES } from './topic-guides-boat-types'
 
 const DATE = '2026-11-14'
 
@@ -888,7 +889,7 @@ const CORE_GUIDES: TopicGuide[] = [
 
 // Guides for people ready to transact now (purchase agreement, escrow, paying,
 // Florida tax and registration, and more). Kept in their own file.
-export const TOPIC_GUIDES: TopicGuide[] = [...CORE_GUIDES, ...TRANSACTION_GUIDES]
+export const TOPIC_GUIDES: TopicGuide[] = [...CORE_GUIDES, ...TRANSACTION_GUIDES, ...BOAT_TYPE_GUIDES]
 
 export function getTopicGuide(slug: string) {
   const g = TOPIC_GUIDES.find((x) => x.slug === slug)
