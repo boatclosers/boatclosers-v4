@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { guideJsonLd } from '@/lib/guide-schema'
+
+const TITLE_FOR_SCHEMA = 'What a Marine Survey Covers and What It Costs'
+const DESC_FOR_SCHEMA = 'What a marine surveyor actually inspects, what a survey costs, how long it takes, the difference between a pre-purchase and insurance survey, and how to read the report.'
 
 export const metadata: Metadata = {
   title: 'What a Marine Survey Covers and What It Costs',
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/marine-survey-what-it-covers',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/marine-survey-what-it-covers',
     title: 'What a Marine Survey Covers and What It Costs',
@@ -24,6 +29,7 @@ const cream = '#f5f1e8'
 export default function Page() {
   return (
     <div style={{ background: navy, minHeight: '100vh', color: cream }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideJsonLd({ slug: 'marine-survey-what-it-covers', title: TITLE_FOR_SCHEMA, description: DESC_FOR_SCHEMA }) }} />
       <header
         style={{
           display: 'flex',

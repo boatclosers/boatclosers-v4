@@ -18,24 +18,33 @@ export type TopicGuide = {
   links?: { name: string; url: string; note?: string }[]
 }
 
+import { TRANSACTION_GUIDES } from './topic-guides-transaction'
+import { BOAT_TYPE_GUIDES } from './topic-guides-boat-types'
+
 const DATE = '2026-11-14'
 
-export const TOPIC_GUIDES: TopicGuide[] = [
+const CORE_GUIDES: TopicGuide[] = [
   {
     slug: 'buy-a-boat-with-a-loan-on-it',
-    title: 'How to Buy a Boat When the Seller Still Owes Money on It',
-    h1: 'Buying a Boat When the Seller',
-    h1Accent: 'Still Owes Money on It',
+    title: 'How to Buy a Boat With a Lien on It From a Private Seller',
+    h1: 'Buying a Boat',
+    h1Accent: 'With a Lien on It',
     description:
-      'How a lien payoff works in a private boat sale: get a payoff letter, pay the lender first, get the lien released, and never hand the seller the full price while a loan is still on the title.',
-    dateModified: DATE,
+      'Buying a boat that still has a loan on it: check for the lien, get the payoff letter, pay the lender first at closing, and only take the title once the lien is released.',
+    dateModified: '2026-12-07',
     intro:
-      'Plenty of good boats still have a loan on them. That is not a reason to walk away. It just means the money has to move in the right order, so you end up owning the boat free and clear instead of inheriting the seller’s debt.',
+      'Plenty of good boats still have a loan on them, and you can safely buy one. It just means the money has to move in the right order: the lender gets paid first, the seller gets the rest, and you end up owning the boat free and clear. (Selling a boat you still owe on? See our seller’s guide to selling a boat with a lien.)',
     sections: [
       {
         h: 'The short answer',
         paras: [
           'Never pay the seller the full price while the lender is still on the title. Part of your money goes straight to the lender to pay off the loan, the rest goes to the seller, and the closing is not finished until the lender releases its lien in writing.',
+        ],
+      },
+      {
+        h: 'If you are the seller',
+        paras: [
+          'The seller’s side has its own steps: getting the payoff letter, telling buyers about the loan, and what to do if you owe more than the boat will sell for. They are all in our guide to selling a boat with a lien on it.',
         ],
       },
       {
@@ -95,8 +104,8 @@ export const TOPIC_GUIDES: TopicGuide[] = [
     ],
     cta: 'bc',
     related: [
+      { slug: 'sell-a-boat-with-a-lien', title: 'How to sell a boat with a lien on it' },
       { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
-      { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence: verify your title and payoff first' },
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
     ],
     sources: [
@@ -104,6 +113,91 @@ export const TOPIC_GUIDES: TopicGuide[] = [
         name: 'NVDC fee schedule (Abstract of Title, CG-1332)',
         url: 'https://www.dco.uscg.mil/Portals/9/DCO%20Documents/NVDC/Instructions/09-2025/FEE%20SCHEDULE%2009-2025.pdf',
       },
+    ],
+  },
+
+  {
+    slug: 'sell-a-boat-with-a-lien',
+    title: 'How to Sell a Boat With a Lien on It (When You Still Owe Money)',
+    h1: 'How to Sell a Boat',
+    h1Accent: 'With a Lien on It',
+    description:
+      'Still owe money on your boat? You can sell it privately. Get a payoff letter, tell buyers up front, have the lender paid first at closing, and sign the title over once the lien is released.',
+    dateModified: '2026-12-07',
+    intro:
+      'Owing money on your boat does not stop you from selling it. Most boats sold privately with a loan get sold the same way: the buyer’s money pays off your lender at closing, you keep whatever is left, and the lender releases its lien so the title can go to the buyer. Here is how to do it without scaring buyers off or getting stuck.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Yes, you can sell a boat with a lien on it. Get a written payoff letter from your lender, tell buyers about the loan up front, and at closing have the payoff sent straight to the lender. You receive the rest. Once the lender confirms the loan is paid and releases the lien, you sign the title over.',
+        ],
+      },
+      {
+        h: 'Step by step',
+        ordered: true,
+        list: [
+          'Call your lender before you list the boat. Ask for a written payoff letter with the exact payoff amount, a good-through date, and where the money has to be sent.',
+          'Ask how the lender releases the lien: an electronic release, the title mailed back with the lien signed off, or a separate lien release letter. Ask how long it usually takes.',
+          'Price the boat knowing your payoff. If the sale price will not cover the loan, plan now for how you will cover the difference (see below).',
+          'Say it in the listing or the first conversation: “There is a loan on the boat. It will be paid off from the sale price at closing.” Serious buyers expect this, and it builds trust instead of surprising them later.',
+          'Put the deal in a written purchase agreement that says the boat will be delivered free of liens and that the payoff comes out of the purchase price.',
+          'Have the buyer’s deposit held in escrow, not in your account. That protects both of you while the payoff is arranged.',
+          'At closing, the payoff amount goes directly to your lender and the balance comes to you. Get an updated payoff figure if your letter is close to its good-through date.',
+          'When the lender releases the lien, sign the title over to the buyer and give them the lien release. Keep copies of everything.',
+        ],
+      },
+      {
+        h: 'If you owe more than the boat will sell for',
+        paras: [
+          'This is common, especially on newer boats. The lien does not come off until the loan is paid in full, so the gap has to be covered at closing. Most sellers bring the difference from savings or arrange a small personal loan to cover it.',
+          'Do not ask the buyer to “pay what they can” toward the loan and promise to handle the rest later. A buyer who knows the lien will not be fully paid at closing will, and should, walk away.',
+        ],
+      },
+      {
+        h: 'If your boat is Coast Guard documented',
+        paras: [
+          'A loan on a documented boat is usually recorded with the Coast Guard as a preferred ship mortgage instead of being printed on a state title. After the payoff, your lender files a satisfaction of mortgage with the National Vessel Documentation Center. Buyers often order an Abstract of Title to check for mortgages, so expect them to see yours.',
+        ],
+      },
+      {
+        h: 'What makes buyers nervous (and how to avoid it)',
+        list: [
+          'Not mentioning the loan until late in the deal. Bring it up first.',
+          'Refusing to share the payoff letter. Showing it proves the numbers add up.',
+          'Asking the buyer to send the full price to you. They will want the payoff to go to the lender directly, and that is the right way to do it.',
+          'An expired payoff letter at closing. Ask the lender for an updated one a few days before.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I sell my boat if I still owe money on it?',
+        a: 'Yes. You sell it like any other boat, and the loan is paid off from the buyer’s money at closing. The payoff goes directly to your lender, you receive the rest, and the lender releases its lien so the title can transfer.',
+      },
+      {
+        q: 'Do I need my lender’s permission to sell my boat?',
+        a: 'You don’t need permission to find a buyer and agree on a price, but the lender has to be paid in full before it releases its lien, and the buyer cannot get a clean title until it does. Call your lender early so the payoff and release go smoothly.',
+      },
+      {
+        q: 'What if I owe more on the boat than it’s worth?',
+        a: 'You have to cover the difference at closing so the loan is paid in full. If the full payoff isn’t funded, the lien stays on the boat and the buyer won’t get a clean title.',
+      },
+      {
+        q: 'Can the buyer pay my lender directly?',
+        a: 'Yes, and that is the safest way. The payoff amount from your lender’s payoff letter is sent straight to the lender, and the rest of the purchase price comes to you.',
+      },
+      {
+        q: 'How long does a lien release take after I sell?',
+        a: 'It depends on the lender and the state. Some release electronically within days; others mail a paper release or the title in a few weeks. Ask your lender before you list so you can tell buyers what to expect.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
+      { slug: 'seller-due-diligence-boat-sale', title: 'Seller due diligence: verify your title and payoff first' },
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+      { slug: 'sell-a-boat-without-a-broker', title: 'How to sell a boat privately without a broker' },
     ],
   },
 
@@ -180,19 +274,31 @@ export const TOPIC_GUIDES: TopicGuide[] = [
 
   {
     slug: 'coast-guard-documented-boat-transfer',
-    title: 'How to Transfer a Coast Guard Documented Boat',
-    h1: 'How to Transfer a',
+    title: 'Selling or Buying a Coast Guard Documented Boat: Forms, Fees and Steps',
+    h1: 'Selling or Buying a',
     h1Accent: 'Coast Guard Documented Boat',
     description:
-      'Buying or selling a USCG documented vessel: Form CG-1340 bill of sale, Form CG-1258 application, the Abstract of Title, mortgages, current NVDC fees, and state registration.',
-    dateModified: DATE,
+      'How to sell or buy a USCG documented boat privately: the CG-1340 bill of sale, the CG-1258 exchange, checking the Abstract of Title for mortgages, current NVDC fees and state registration.',
+    dateModified: '2026-12-07',
     intro:
-      'A documented boat is registered with the federal government through the Coast Guard’s National Vessel Documentation Center (NVDC) instead of, or as well as, a state title. The transfer is straightforward once you know the forms.',
+      'A documented boat is registered with the federal government through the Coast Guard’s National Vessel Documentation Center (NVDC) instead of, or as well as, a state title. Selling one privately is straightforward once you know the forms. The seller signs the bill of sale, the buyer files to put the documentation in their name, and any mortgage is paid off first.',
     sections: [
       {
         h: 'The short answer',
         paras: [
           'The seller signs a bill of sale (Form CG-1340) in front of a notary. The buyer applies for an exchange of the Certificate of Documentation on Form CG-1258 through the NVDC’s online eStorefront and uploads the bill of sale. If there is a mortgage, it has to be satisfied or the lender has to consent.',
+        ],
+      },
+      {
+        h: 'If you are selling a documented boat',
+        ordered: true,
+        list: [
+          'Order the Abstract of Title (Form CG-1332) yourself before you list. It confirms you are the owner of record and shows any recorded mortgages, so nothing surprises you or the buyer later.',
+          'If there is a mortgage on the boat, ask your lender for a written payoff letter. At closing the payoff goes to the lender, and the lender files a satisfaction of mortgage with the NVDC.',
+          'Look at your Certificate of Documentation and note whether it is current. Tell buyers its status up front, because an expired certificate can add a step to their filing.',
+          'Put the sale in a written purchase agreement and have the buyer’s deposit held in escrow.',
+          'At closing, once you have been paid, sign Form CG-1340 Bill of Sale with your signature acknowledged before a notary, and give it to the buyer.',
+          'If the boat is also registered with your state, check whether your state wants you to report the sale.',
         ],
       },
       {
@@ -232,6 +338,10 @@ export const TOPIC_GUIDES: TopicGuide[] = [
     ],
     faq: [
       {
+        q: 'Can I sell a documented boat myself, without a broker?',
+        a: 'Yes. The forms are the same whether or not a broker is involved. You sign Form CG-1340 Bill of Sale (acknowledged before a notary), the buyer files Form CG-1258 with the NVDC, and any mortgage is paid off at closing.',
+      },
+      {
         q: 'What form do I use to sell a documented boat?',
         a: 'The seller signs Form CG-1340 Bill of Sale, with the signature acknowledged before a notary. The buyer then files Form CG-1258 to exchange the Certificate of Documentation into their name.',
       },
@@ -250,9 +360,10 @@ export const TOPIC_GUIDES: TopicGuide[] = [
     ],
     cta: 'bc',
     related: [
-      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat when the seller still owes money on it' },
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Selling or buying a boat with a lien on it' },
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
       { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
+      { slug: 'buy-a-boat-out-of-state', title: 'Buying a boat out of state or long-distance' },
     ],
     sources: [
       {
@@ -341,8 +452,10 @@ export const TOPIC_GUIDES: TopicGuide[] = [
     cta: 'both',
     related: [
       { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
-      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat when the seller still owes money on it' },
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Selling or buying a boat with a lien on it' },
       { slug: 'how-to-negotiate-boat-purchase', title: 'How to negotiate a private boat purchase' },
+      { slug: 'boat-buyer-overpayment-scam', title: 'The overpayment and fake check scam' },
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely in a private sale' },
     ],
   },
 
@@ -428,6 +541,8 @@ export const TOPIC_GUIDES: TopicGuide[] = [
       { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
       { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what to put in it' },
+      { slug: 'boat-offer-contingencies', title: 'Boat offer contingencies' },
     ],
   },
 
@@ -494,7 +609,7 @@ export const TOPIC_GUIDES: TopicGuide[] = [
     cta: 'both',
     related: [
       { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
-      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat when the seller still owes money on it' },
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Selling or buying a boat with a lien on it' },
       { slug: 'coast-guard-documented-boat-transfer', title: 'Transferring a Coast Guard documented boat' },
     ],
   },
@@ -630,7 +745,151 @@ export const TOPIC_GUIDES: TopicGuide[] = [
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
     ],
   },
+  {
+    slug: 'buying-a-used-boat-after-a-hurricane',
+    title: 'Buying a Used Boat After Hurricane Season: How to Avoid a Storm-Damaged Boat',
+    h1: 'Buying a Used Boat',
+    h1Accent: 'After Hurricane Season',
+    description:
+      'Storm-damaged boats get cleaned up and resold. How to check the HIN and title history, spot signs of flood or storm damage, and keep your deposit safe until the survey is done.',
+    dateModified: '2026-11-27',
+    intro:
+      'Every hurricane season leaves boats behind that were flooded, sunk or banged up, and some of them come back on the market looking fine. Most are sold honestly. The risk is buying one without knowing. Here is how to find out before your money moves.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Run the HIN, check the title and a history report for salvage or total-loss records, ask the seller in writing whether the boat has been in a storm, look for the signs below, get a professional survey, and keep your deposit with a neutral party until the survey is done.',
+        ],
+      },
+      {
+        h: 'Check the paperwork before you drive out',
+        list: [
+          'Run the HIN and make sure it matches the title and the boat.',
+          'Look for a salvage, rebuilt or total-loss history. A boat history report can show insurance total losses and storm damage.',
+          'Ask the seller directly whether the boat has been in a hurricane, sunk or submerged, and get the answer in writing.',
+          'Ask for service records. A gap right after a storm, or a recently replaced engine with no clear reason, deserves a question.',
+        ],
+      },
+      {
+        h: 'Signs a boat may have been in a storm',
+        list: [
+          'Water lines, staining or a musty smell inside, and brand-new carpet or upholstery on an older boat.',
+          'Corrosion on wiring, connectors and electronics, or new electronics sitting on old wiring.',
+          'Patches of fresh gelcoat or paint, especially along the hull sides and rub rail.',
+          'Mud or silt in bilges, lockers and other hard-to-reach places.',
+          'A trailer with rusted-through bearings, lights or frame on a boat that is supposedly lightly used.',
+        ],
+      },
+      {
+        h: 'Protect your deposit',
+        paras: [
+          'Put the deal in writing with a survey contingency, so you can walk away or renegotiate if the survey finds storm damage. Have a neutral party such as an escrow company hold the deposit instead of handing cash to the seller.',
+        ],
+      },
+      {
+        h: 'Already own a boat in hurricane country?',
+        paras: [
+          'Make a plan before the next storm has a name. The free BoatClosers Hurricane Plan builds one for your boat, with a report your insurer, lender or marina can use and a damage record if the worst happens.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How can I tell if a used boat was in a hurricane?',
+        a: 'Check the title and a history report for salvage or total-loss records, ask the seller in writing, and look for water lines, corrosion, patchy new gelcoat and silt in bilges and lockers. Then get a professional survey.',
+      },
+      {
+        q: 'Should I buy a boat that was damaged in a hurricane?',
+        a: 'It can be a fair deal if the damage was properly repaired and documented and the price reflects it. Get the repair records and a survey, and keep your deposit protected until both check out.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+      { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+    ],
+    links: [
+      { name: 'BoatClosers Hurricane Plan', url: 'https://www.boatclosers.com/hurricane-plan', note: 'free hurricane plan for the boat you own' },
+      { name: 'Buying a used boat after hurricane season (Hurricane Plan guide)', url: 'https://www.boatclosers.com/hurricane-plan/guides/buying-a-used-boat-after-a-hurricane' },
+      { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'walk the boat system by system before you pay for a survey' },
+    ],
+  },
+  {
+    slug: 'private-boat-sale-closed-without-a-broker',
+    title: 'Our First BoatClosers Deal Closed: A Private Boat Sale With No Broker and No Commission',
+    h1: 'Our First Deal Closed:',
+    h1Accent: 'A Private Boat Sale, No Broker',
+    description:
+      'A Ranger Tug sold between a private buyer and a private seller, start to finish on BoatClosers. What the closing looked like and what it shows about selling a boat without a broker.',
+    dateModified: '2026-12-01',
+    intro:
+      'A Ranger Tug recently changed hands between a private buyer and a private seller, start to finish on BoatClosers. No listing broker, no buyer’s broker, no commission. Just a clear process, a safe path for the money, and paperwork done right the first time.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Most boats sell privately, and buyers and sellers find each other just fine. The hard part is the closing: a written offer, a protected deposit, a plan for the survey, and the right bill of sale and title steps. BoatClosers walks both sides through all of it for a flat $249.',
+        ],
+      },
+      {
+        h: 'Where private boat deals usually get stuck',
+        list: [
+          'Who writes the offer, and what goes in it?',
+          'Where does the deposit go so nobody gets burned?',
+          'What happens if the survey turns something up?',
+          'Which bill of sale does your state accept?',
+          'How do you sign the title so the transfer goes through the first time?',
+        ],
+      },
+      {
+        h: 'How the deal closed',
+        ordered: true,
+        list: [
+          'The buyer and seller negotiated in a shared Deal Room, with every offer and counter on record and a clear view of whose turn it was.',
+          'The accepted offer became a purchase agreement with the price, deposit, survey and sea trial terms, and closing date.',
+          'The money moved through an escrow option, such as Escrow.com, instead of a wire to a stranger. BoatClosers never holds funds.',
+          'After the survey, the buyer had three clear choices: accept the boat, reject it and recover the deposit, or propose a new price.',
+          'Both sides signed the closing documents and the title, and the deal was done.',
+        ],
+      },
+      {
+        h: 'What the first deal showed',
+        list: [
+          'Buyers and sellers want structure, not a middleman. They were capable; they needed a clear process and a neutral place to run it.',
+          'Trust comes from the process: an escrow path for the money, a written offer history and the right paperwork.',
+          'Timing matters. Closing help matters most the moment you have found the boat and agreed on a price.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do I need a broker to sell or buy a boat privately?',
+        a: 'No. Brokers are useful for marketing a boat and finding a buyer. If you have already found each other, you can close the deal yourselves, as long as the offer, deposit, survey and paperwork are handled properly.',
+      },
+      {
+        q: 'How much does BoatClosers cost?',
+        a: 'A flat $249 for the deal, not a percentage of the price. For small, simple deals there is My Boat Closing at $29.99, which starts with a free HIN check.',
+      },
+      {
+        q: 'Does BoatClosers hold my money?',
+        a: 'No. Funds go through the escrow option you choose, such as Escrow.com. BoatClosers never holds, touches or releases money.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'sell-a-boat-without-a-broker', title: 'How to sell a boat privately without a broker' },
+      { slug: 'agreed-on-a-price-for-a-boat-now-what', title: 'We agreed on a price. Now what?' },
+      { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely in a private sale' },
+    ],
+  },
 ]
+
+// Guides for people ready to transact now (purchase agreement, escrow, paying,
+// Florida tax and registration, and more). Kept in their own file.
+export const TOPIC_GUIDES: TopicGuide[] = [...CORE_GUIDES, ...TRANSACTION_GUIDES, ...BOAT_TYPE_GUIDES]
 
 export function getTopicGuide(slug: string) {
   const g = TOPIC_GUIDES.find((x) => x.slug === slug)

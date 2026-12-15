@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { guideJsonLd } from '@/lib/guide-schema'
+
+const TITLE_FOR_SCHEMA = 'What Documents You Need to Close a Private Boat Sale'
+const DESC_FOR_SCHEMA = 'A complete checklist of the documents required to legally close a private boat sale: bill of sale, purchase agreement, title transfer, lien release, and USCG paperwork.'
 
 export const metadata: Metadata = {
   title: 'What Documents You Need to Close a Private Boat Sale',
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/documents-needed-private-boat-sale',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/documents-needed-private-boat-sale',
     title: 'What Documents You Need to Close a Private Boat Sale',
@@ -24,6 +29,7 @@ const cream = '#f5f1e8'
 export default function Page() {
   return (
     <div style={{ background: navy, minHeight: '100vh', color: cream }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideJsonLd({ slug: 'documents-needed-private-boat-sale', title: TITLE_FOR_SCHEMA, description: DESC_FOR_SCHEMA }) }} />
       <header
         style={{
           display: 'flex',

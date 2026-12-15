@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { guideJsonLd } from '@/lib/guide-schema'
+
+const TITLE_FOR_SCHEMA = 'Boat Bill of Sale: What It Must Include to Hold Up'
+const DESC_FOR_SCHEMA = 'What a boat bill of sale must contain to be legally valid: hull identification number, purchase price, as-is language, signatures, and when notarization is required.'
 
 export const metadata: Metadata = {
   title: 'Boat Bill of Sale: What It Must Include to Hold Up',
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/boat-bill-of-sale',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/boat-bill-of-sale',
     title: 'Boat Bill of Sale: What It Must Include to Hold Up',
@@ -24,6 +29,7 @@ const cream = '#f5f1e8'
 export default function Page() {
   return (
     <div style={{ background: navy, minHeight: '100vh', color: cream }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideJsonLd({ slug: 'boat-bill-of-sale', title: TITLE_FOR_SCHEMA, description: DESC_FOR_SCHEMA }) }} />
       <header
         style={{
           display: 'flex',

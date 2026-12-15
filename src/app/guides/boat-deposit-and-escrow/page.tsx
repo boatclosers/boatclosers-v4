@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { guideJsonLd } from '@/lib/guide-schema'
+
+const TITLE_FOR_SCHEMA = 'Why Every Private Boat Deal Needs a Deposit and Escrow'
+const DESC_FOR_SCHEMA = 'How deposits and escrow protect both the buyer and the seller in a private boat sale, when a deposit is refundable, and why holding funds yourself is a mistake.'
 
 export const metadata: Metadata = {
   title: 'Why Every Private Boat Deal Needs a Deposit and Escrow',
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/boat-deposit-and-escrow',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/boat-deposit-and-escrow',
     title: 'Why Every Private Boat Deal Needs a Deposit and Escrow',
@@ -24,6 +29,7 @@ const cream = '#f5f1e8'
 export default function Page() {
   return (
     <div style={{ background: navy, minHeight: '100vh', color: cream }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideJsonLd({ slug: 'boat-deposit-and-escrow', title: TITLE_FOR_SCHEMA, description: DESC_FOR_SCHEMA }) }} />
       <header
         style={{
           display: 'flex',

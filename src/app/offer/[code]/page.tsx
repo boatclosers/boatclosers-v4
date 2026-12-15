@@ -102,8 +102,9 @@ export default async function Page(props: { params: Promise<{ code: string }> })
                 Serious about this boat?
               </div>
               <p style={{ fontSize: 15.5, lineHeight: 1.6, margin: '0 0 18px' }}>
-                The seller handles offers through BoatClosers. Enter your name and email to open your own private deal
-                room with them.
+                The seller handles offers through BoatClosers. Enter your name and email to start. You&apos;ll get your
+                own private page with the seller where you can make your offer, ask questions and see every reply. It&apos;s
+                free for buyers.
               </p>
               <OfferForm code={code.toUpperCase()} />
             </div>

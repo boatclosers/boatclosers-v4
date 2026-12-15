@@ -16,6 +16,8 @@ import GuidedStep from "./GuidedMode"; // GUIDED MODE
 import { DealCtx, useDealCtx, AssistantBar, AssistantDock } from "./DealAssistantAI"; // DEAL ASSISTANT
 import { FAQS } from "../lib/faqs";
 import HomeLanding from "./HomeLanding";
+import { trackPurchase } from "../lib/track";
+import WatchVideo from "./WatchVideo";
 import { FONT } from "../lib/theme";
 // ─────────────────────────────────────────────────────────────────────────────
 // BOATCLOSERS v4
@@ -1359,9 +1361,12 @@ function StepParties({ data, setData, userRole, partyBJoined, vessel, offers, on
     }
     setOfferLinkLoading(false);
   };
-  const offerAdLine = `Serious buyers: make your offer here (deposit held in escrow, paperwork handled): ${offerLink}`;
+  const offerAdLine = `Ready to make an offer? I only accept written offers, through BoatClosers.com, the closing service I'm using. It's free for buyers, there's nothing to pay to make an offer, and the deposit is held in escrow: ${offerLink}`;
+  // "Make an offer through BoatClosers" badge: a picture of the offer link with a QR code.
+  const offerBadge = offerLink ? offerLink + "/badge" : "";
+  const offerBadgeHtml = `<a href="${offerLink}" target="_blank" rel="noopener"><img src="${offerBadge}?style=banner" alt="Make an offer through BoatClosers" width="450" style="max-width:100%;height:auto"></a>`;
   const copyOffer = (what) => {
-    navigator.clipboard?.writeText(what === "line" ? offerAdLine : offerLink);
+    navigator.clipboard?.writeText(what === "line" ? offerAdLine : what === "html" ? offerBadgeHtml : offerLink);
     setOfferLinkCopied(what);
     setTimeout(() => setOfferLinkCopied(""), 2000);
   };
@@ -1605,6 +1610,31 @@ function StepParties({ data, setData, userRole, partyBJoined, vessel, offers, on
                     <button onClick={()=>copyOffer("link")} style={{ background:"transparent", color:"#fff", border:"1px solid rgba(255,255,255,0.3)", borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, cursor:"pointer" }}>
                       {offerLinkCopied === "link" ? "Copied!" : "Copy link only"}
                     </button>
+                  </div>
+                  <div style={{ marginTop:14, paddingTop:12, borderTop:"1px solid rgba(255,255,255,0.12)" }}>
+                    <div style={{ fontSize:12, fontFamily:FONT.sans, color:"#fff", fontWeight:600, marginBottom:4 }}>
+                      Your &ldquo;Make an offer through BoatClosers&rdquo; badge
+                    </div>
+                    <div style={{ fontSize:11.5, fontFamily:FONT.sans, color:"rgba(255,255,255,0.75)", lineHeight:1.55, marginBottom:8 }}>
+                      Add it as the last photo in your ad, or print it and tape it in the boat&rsquo;s window. Buyers scan the code or type the link to make their offer.
+                    </div>
+                    <a href={offerBadge} target="_blank" rel="noopener noreferrer">
+                      <img src={offerBadge} alt="Make an offer through BoatClosers badge" style={{ width:150, height:150, borderRadius:6, display:"block" }} />
+                    </a>
+                    <div style={{ display:"flex", gap:8, marginTop:8, flexWrap:"wrap" }}>
+                      <a href={offerBadge} download="make-an-offer-badge.png" style={{ background:C.brass, color:C.navy, borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:700, textDecoration:"none" }}>
+                        Download badge photo
+                      </a>
+                      <a href={offerBadge + "?style=banner"} download="make-an-offer-banner.png" style={{ background:"transparent", color:"#fff", border:"1px solid rgba(255,255,255,0.3)", borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, textDecoration:"none" }}>
+                        Download wide banner
+                      </a>
+                      <button onClick={()=>copyOffer("html")} style={{ background:"transparent", color:"#fff", border:"1px solid rgba(255,255,255,0.3)", borderRadius:5, padding:"7px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, cursor:"pointer" }}>
+                        {offerLinkCopied === "html" ? "Copied!" : "Copy code for a website"}
+                      </button>
+                    </div>
+                    <div style={{ fontSize:11, fontFamily:FONT.sans, color:"rgba(255,255,255,0.6)", marginTop:6, lineHeight:1.5 }}>
+                      The website code is for your own site or a forum that allows HTML. Marketplace and Craigslist don&rsquo;t, so use the photo there.
+                    </div>
                   </div>
                 </div>
               )}
@@ -5706,6 +5736,9 @@ function Welcome({ name, role, onStart, onSignOut }) {
           <p style={{ fontFamily:FONT.sans, fontSize:15.5, color:C.slate, lineHeight:1.65, margin:0 }}>
             BoatClosers exists to make a private boat sale as safe and organized as a broker-run deal, without the commission. You and the {r === "buyer" ? "seller" : "buyer"} work in one shared deal room, from the first offer to the signed title, for one flat $249.
           </p>
+          <div style={{ marginTop:14, color:C.navy }}>
+            <WatchVideo video="boatclosers" label="Watch how it works (5 min)" style={{ minHeight:44, fontSize:15 }} />
+          </div>
 
           <h2 style={{ fontFamily:FONT.sans, fontSize:12, letterSpacing:1.2, textTransform:"uppercase", color:C.navy, fontWeight:700, margin:"26px 0 12px" }}>How it helps you</h2>
           <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
@@ -5761,6 +5794,71 @@ function Welcome({ name, role, onStart, onSignOut }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+// ── WELCOME FROM ANOTHER APP ── shown before sign-in when someone arrives from
+// My Boat Listing ("Make an offer") or My Boat Inspector, so a first-time visitor
+// sees their boat and what BoatClosers does before being asked to make an account.
+function HandoffWelcome({ info, onSignup, onLogin, onLearnMore }) {
+  const selling = info?.role === "seller";
+  const boat = info?.boat || "";
+  const from = info?.from || "";
+  const points = selling
+    ? [
+        ["Offers in writing", "Buyers make real offers and you counter back and forth in one deal room, not a text thread."],
+        ["The deposit, on record", "Agree where the buyer's deposit goes (escrow, an attorney or title company, or you) and both of you confirm it arrived. BoatClosers never holds the money."],
+        ["Survey, sea trial and title, tracked", "Every due diligence step has a checklist and a deadline, so nothing slips."],
+        ["All the paperwork", "Purchase agreement, bill of sale and the rest for your state, e-signed where the law allows."],
+      ]
+    : [
+        ["Make a real offer", "Send a written offer with your terms. Counter back and forth with the seller in one deal room."],
+        ["A safer deposit", "Choose where it goes (an escrow company, an attorney or title company, or the seller) and both of you confirm it in writing. BoatClosers never holds the money."],
+        ["Survey, sea trial and title, tracked", "Every due diligence step has a checklist and a deadline, so you know what to check before you pay."],
+        ["All the paperwork", "Purchase agreement, bill of sale and the rest for your state, e-signed where the law allows."],
+      ];
+  return (
+    <div style={{ minHeight:"100vh", background:C.navy, display:"flex", flexDirection:"column" }}>
+      <div style={{ padding:"1.5rem 2rem", display:"flex", alignItems:"center", justifyContent:"center", borderBottom:"1px solid rgba(184,134,58,0.2)" }}>
+        <div style={{ textAlign:"center" }}>
+          <div style={{ ...S.logo, fontSize:22 }}>BOATCLOSERS<span style={{ color:C.brass }}>.COM</span></div>
+          <div style={{ ...S.logoSub, color:"rgba(255,255,255,0.35)" }}>PRIVATE VESSEL TRANSACTIONS</div>
+        </div>
+      </div>
+      <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:"2rem 1.25rem" }}>
+        <div style={{ background:"#fff", borderRadius:10, padding:"2.25rem 2rem", width:"100%", maxWidth:520, border:`1px solid rgba(184,134,58,0.2)`, fontFamily:FONT.sans }}>
+          {from && <div style={{ fontSize:12, fontWeight:700, letterSpacing:1.4, textTransform:"uppercase", color:C.brass, marginBottom:8 }}>From {from}</div>}
+          <h1 style={{ ...S.h1, marginBottom:10 }}>
+            {selling ? (boat ? `Close the sale of your ${boat}, safely` : "Close your boat sale, safely") : (boat ? `Make your offer on the ${boat}` : "Make your offer, safely")}
+          </h1>
+          <p style={{ fontSize:15, color:C.slate, lineHeight:1.6, margin:"0 0 20px" }}>
+            BoatClosers walks {selling ? "you and your buyer" : "you and the seller"} through a private boat sale step by step, the way a broker would, without the broker's commission.
+            {boat ? " We've already filled in the boat for you." : ""}
+          </p>
+          <div style={{ display:"grid", gap:14, marginBottom:22 }}>
+            {points.map(([t, d]) => (
+              <div key={t} style={{ display:"flex", gap:12, alignItems:"flex-start" }}>
+                <span aria-hidden="true" style={{ flex:"none", width:22, height:22, borderRadius:11, background:C.tealLight, color:C.teal, fontSize:13, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center", marginTop:1 }}>✓</span>
+                <div>
+                  <div style={{ fontSize:14.5, fontWeight:700, color:C.navy }}>{t}</div>
+                  <div style={{ fontSize:13.5, color:C.slate, lineHeight:1.5, marginTop:2 }}>{d}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ background:C.sand, borderRadius:8, padding:"12px 14px", fontSize:13.5, color:C.navy, lineHeight:1.55, marginBottom:20 }}>
+            <strong>Free to start.</strong> Nothing to pay until a price is agreed and both of you sign. Then whoever started the deal pays a flat $249, once. No commission.
+          </div>
+          <button style={{ ...S.btnBrass, width:"100%", fontSize:15, padding:"13px" }} onClick={onSignup}>
+            {selling ? "Create my free account" : "Create my free account and make an offer"}
+          </button>
+          <div style={{ display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:10, marginTop:14, fontSize:13 }}>
+            <button onClick={onLogin} style={{ background:"none", border:"none", padding:0, cursor:"pointer", color:C.navy, fontWeight:600, textDecoration:"underline", fontFamily:FONT.sans }}>I already have an account</button>
+            <button onClick={onLearnMore} style={{ background:"none", border:"none", padding:0, cursor:"pointer", color:C.slate, textDecoration:"underline", fontFamily:FONT.sans }}>Learn more about BoatClosers</button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -6378,7 +6476,7 @@ const LEGAL = {
       ["Where your data is stored and security", ["Your data is stored with our hosting and database provider. We use reasonable technical and organizational safeguards to protect it, but no method of storage or transmission is perfectly secure."]],
       ["Data retention and your choices", ["We keep deal data to provide the service and maintain records. You can request access to, correction of, or deletion of your account data by emailing us — though some records may be retained where the law requires it."]],
       ["Children", ["BoatClosers is for adults 18 and older and is not directed to children. We do not knowingly collect information from anyone under 18."]],
-      ["Cookies, analytics and advertising", ["We use essential cookies and browser storage to keep you signed in and to run the app.", "We also use Google Analytics to understand how people use our website, such as which pages they visit and which free tools they use. Google Analytics uses cookies and collects information such as your browser and device type, approximate location, and the pages you view. You can opt out with Google’s opt-out browser add-on at tools.google.com/dlpage/gaoptout.", "When it is turned on, we use the Meta Pixel (from Meta, the company behind Facebook and Instagram) to measure how our ads perform and to show our ads to people who have visited our website. It uses cookies and similar technology to record things like the pages you visit and actions you take on our site, such as signing up for our checklist. We never send Meta your deal details, documents, or messages. You can manage the ads you see in your Facebook or Instagram ad preferences (facebook.com/adpreferences) and limit cookies in your browser settings."]],
+      ["Cookies, analytics and advertising", ["We use essential cookies and browser storage to keep you signed in and to run the app.", "We also use Google Analytics to understand how people use our website, such as which pages they visit and which free tools they use. Google Analytics uses cookies and collects information such as your browser and device type, approximate location, and the pages you view. You can opt out with Google’s opt-out browser add-on at tools.google.com/dlpage/gaoptout.", "We use Google Ads to show our ads on Google Search and to measure which ads lead to a purchase. When you arrive from one of our Google ads, Google uses cookies to record the visit, and if you pay for BoatClosers or My Boat Closing we tell Google that a purchase happened and its amount. We never send Google your deal details, documents, or messages. You can manage Google ads personalization at adssettings.google.com.", "When it is turned on, we use the Meta Pixel (from Meta, the company behind Facebook and Instagram) to measure how our ads perform and to show our ads to people who have visited our website. It uses cookies and similar technology to record things like the pages you visit and actions you take on our site, such as signing up for our checklist. We never send Meta your deal details, documents, or messages. You can manage the ads you see in your Facebook or Instagram ad preferences (facebook.com/adpreferences) and limit cookies in your browser settings."]],
       ["Changes to this policy", ["We may update this policy from time to time. The \u201Clast updated\u201D date at the top shows the current version."]],
       ["Contact", ["Questions about your privacy or data: support@boatclosers.com."]],
     ],
@@ -6428,6 +6526,8 @@ export default function BoatClosers() {
   const [myDeals, setMyDeals] = useState([]);
   const [myDealsLoading, setMyDealsLoading] = useState(false);
   const [authRole, setAuthRole] = useState(null);
+  const [authMode, setAuthMode] = useState(null); // "login" when they tap "I already have an account"
+  const [handoffInfo, setHandoffInfo] = useState(null); // boat coming from My Boat Listing / My Boat Inspector
   const [stripeReturn, setStripeReturn] = useState(null);
   // Guide pages link to /?start=buyer|seller — open sign-up with that role
   // picked, unless someone is already signed in (they go to their deals).
@@ -6450,11 +6550,22 @@ export default function BoatClosers() {
       if (fi && fi.length <= 3000 && /^[A-Za-z0-9_-]+$/.test(fi)) {
         localStorage.setItem("bc_from_inspector", fi);
         let fiRole = "buyer";
-        try { fiRole = JSON.parse(decodeURIComponent(escape(atob(fi.replace(/-/g, "+").replace(/_/g, "/"))))).role === "sell" ? "seller" : "buyer"; } catch (e) {}
+        let fiInfo = { role: "buyer", boat: "", from: "" };
+        try {
+          const d = JSON.parse(decodeURIComponent(escape(atob(fi.replace(/-/g, "+").replace(/_/g, "/")))));
+          fiRole = d.role === "sell" ? "seller" : "buyer";
+          const clean = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, n) : "");
+          fiInfo = {
+            role: fiRole,
+            boat: [clean(d.year, 4), clean(d.make, 60), clean(d.model, 80)].filter(Boolean).join(" "),
+            from: d.src === "mbl" ? "My Boat Listing" : d.src === "mbi" ? "My Boat Inspector" : "",
+          };
+        } catch (e) {}
         qs.delete("fromInspector");
         const left = qs.toString();
         window.history.replaceState(null, "", window.location.pathname + (left ? `?${left}` : "") + window.location.hash);
-        if (!localStorage.getItem("bc_session")) { setAuthRole(fiRole); setScreen("auth"); }
+        // New visitors see their boat and what BoatClosers does first, then sign up.
+        if (!localStorage.getItem("bc_session")) { setAuthRole(fiRole); setHandoffInfo(fiInfo); setScreen("handoff"); }
         return;
       }
       const r = qs.get("start");
@@ -6487,11 +6598,14 @@ export default function BoatClosers() {
             console.warn('[PAY VERIFY] deal did not lock:', v.dbg);
           }
           if (v?.paid) {
-            if (v.dealId) {
-              window.location.replace(`/?dealId=${encodeURIComponent(v.dealId)}&step=3`);
-            } else {
-              setStripeReturn({ paid: true, who: v.who || "initiator", dealId: null }); setStep(2);
-            }
+            // Count the sale (Google Analytics / Google Ads), then carry on as before.
+            trackPurchase({ product: "boatclosers", value: 249, id: sid }, () => {
+              if (v.dealId) {
+                window.location.replace(`/?dealId=${encodeURIComponent(v.dealId)}&step=3`);
+              } else {
+                setStripeReturn({ paid: true, who: v.who || "initiator", dealId: null }); setStep(2);
+              }
+            });
           }
         })
         .catch(() => {});
@@ -7517,7 +7631,8 @@ export default function BoatClosers() {
   );
   if (screen==="terms") return withFooter(<LegalScreen page="terms" onBack={()=>setScreen("landing")} />);
   if (screen==="privacy") return withFooter(<LegalScreen page="privacy" onBack={()=>setScreen("landing")} />);
-  if (screen==="auth") return withFooter(<AuthScreen onAuth={handleAuth} onHome={()=>setScreen("landing")} prefillEmail={deepLink?.email} notice={deepLink ? (deepLink.expired ? (deepLink.email ? `Your sign-in expired. Sign in as ${deepLink.email} to get back to your deal.` : "Your sign-in expired. Sign in to get back to your deal.") : (deepLink.email ? `Sign in as ${deepLink.email} to review this deal.` : "Sign in to open your deal.")) : null} defaultMode={deepLink ? "login" : "signup"} defaultRole={authRole} />);
+  if (screen==="handoff") return withFooter(<HandoffWelcome info={handoffInfo} onSignup={()=>{ setAuthMode("signup"); setScreen("auth"); }} onLogin={()=>{ setAuthMode("login"); setScreen("auth"); }} onLearnMore={()=>setScreen("landing")} />);
+  if (screen==="auth") return withFooter(<AuthScreen onAuth={handleAuth} onHome={()=>setScreen("landing")} prefillEmail={deepLink?.email} notice={deepLink ? (deepLink.expired ? (deepLink.email ? `Your sign-in expired. Sign in as ${deepLink.email} to get back to your deal.` : "Your sign-in expired. Sign in to get back to your deal.") : (deepLink.email ? `Sign in as ${deepLink.email} to review this deal.` : "Sign in to open your deal.")) : null} defaultMode={deepLink ? "login" : (authMode || "signup")} defaultRole={authRole} />);
   if (screen==="deal" && showWelcome) return withFooter(<Welcome name={user?.name} role={myDealRole || user?.role} onStart={()=>{ try { if (user?.userId) localStorage.setItem("bc_intro_seen_" + user.userId, "1"); } catch (e) {} setShowWelcome(false); try { window.scrollTo({ top:0 }); } catch (e) {} }} onSignOut={handleSignOut} />);
 
   return (
@@ -7576,9 +7691,7 @@ export default function BoatClosers() {
               </div>
             </div>
           )}
-          {saveError ? (
-            <button onClick={()=>{ setSaveError(false); scheduleSave(); }} title="Your last change didn't save. Click to try again — keep this tab open." style={{ fontSize:10.5, color:"#fff", background:C.red, border:"none", borderRadius:16, padding:"5px 12px", cursor:"pointer", fontFamily:FONT.sans, fontWeight:700 }}>{emo("⚠️")} Couldn't save — Retry</button>
-          ) : saving ? (
+          {saving ? (
             <span style={{ fontSize:10, color:"rgba(255,255,255,0.45)", fontFamily:FONT.sans }}>Saving…</span>
           ) : savedOk ? (
             <span style={{ fontSize:10, color:"#8fd6a6", fontFamily:FONT.sans }}>✓ Saved</span>

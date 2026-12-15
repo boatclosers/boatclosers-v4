@@ -1,6 +1,9 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import MetaPixel from '@/components/MetaPixel'
+
+import { GOOGLE_ADS_ID } from '@/lib/track'
 
 const GA_ID = 'G-TSE5VMCK7N'
 
@@ -9,11 +12,11 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.boatclosers.com'),
   title: {
-    default: 'BoatClosers: Close a Private Boat Sale Online',
+    default: 'Sell or Buy a Boat Privately, Close It Online | BoatClosers',
     template: '%s · BoatClosers',
   },
   description:
-    'Online closing tool for private boat sales. Offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
+    'Selling or buying a boat privately? Close the deal online: offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
   keywords: [
     'sell a boat without a broker',
     'buy a boat without a broker',
@@ -27,6 +30,16 @@ export const metadata: Metadata = {
     'USCG documented vessel transfer',
     'how to sell a boat privately',
     'inherited boat sale',
+    'how to buy a used boat',
+    'selling my boat',
+    'boat for sale by owner',
+    'sell a yacht privately',
+    'sell a sailboat',
+    'sell a pontoon boat',
+    'jet ski bill of sale',
+    'boat title',
+    'how to buy a boat safely',
+    'boat buying scams',
   ],
   authors: [{ name: 'BoatClosers' }],
   creator: 'BoatClosers',
@@ -40,14 +53,14 @@ export const metadata: Metadata = {
     apple: '/icons/bc-180.png',
   },
   appleWebApp: { capable: true, title: 'BoatClosers', statusBarStyle: 'black-translucent' },
-  alternates: {
-    canonical: 'https://www.boatclosers.com',
-  },
+  // No sitewide canonical here on purpose: a canonical set in this layout is
+  // inherited by every page that doesn't set its own, which tells Google that
+  // page is just a copy of the homepage. The homepage sets its own in page.tsx.
   openGraph: {
     type: 'website',
     url: 'https://www.boatclosers.com',
     siteName: 'BoatClosers',
-    title: 'BoatClosers: Close a Private Boat Sale Online',
+    title: 'Sell or Buy a Boat Privately, Close It Online | BoatClosers',
     description:
       'Online closing tool for private boat sales. Offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
     locale: 'en_US',
@@ -62,7 +75,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BoatClosers: Close a Private Boat Sale Online',
+    title: 'Sell or Buy a Boat Privately, Close It Online | BoatClosers',
     description:
       'Online closing tool for private boat sales. Offers, escrow, inspections and every state’s paperwork in one deal room. Flat $249. Not a brokerage.',
     images: ['/og-image.png'],
@@ -100,6 +113,8 @@ export default function RootLayout({
         {children}
         {/* Meta Pixel: loads only when NEXT_PUBLIC_META_PIXEL_ID is set in Vercel. */}
         <MetaPixel />
+        {/* Vercel Web Analytics: privacy-friendly visitor counts the weekly sales report reads. */}
+        <Analytics />
         {/* Google Analytics 4. Loaded with afterInteractive so it never blocks
             first paint — the deal flow renders before analytics touches the page. */}
         <Script
@@ -112,6 +127,7 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${GA_ID}');
+            ${GOOGLE_ADS_ID ? `gtag('config', '${GOOGLE_ADS_ID}');` : ''}
           `}
         </Script>
       </body>

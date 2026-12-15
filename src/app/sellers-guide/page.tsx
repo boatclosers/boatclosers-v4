@@ -2,15 +2,18 @@ import type { Metadata } from 'next'
 import RoleGuide, { type GuideStep } from '@/components/RoleGuide'
 
 const URL = 'https://www.boatclosers.com/sellers-guide'
-const TITLE = "Seller's Guide: How to Sell Your Boat Privately, Step by Step"
+const TITLE = "Seller's Checklist: Selling Your Boat From Listing to Closing"
 const DESC =
-  'The cleanest order to sell a boat yourself: get the title and payoff ready, price on sold boats, screen buyers with deposits, use escrow, and close without loose ends.'
+  'A seller’s checklist for a private boat sale: get the title and payoff ready, price on sold boats, screen buyers with deposits, use escrow, and close without loose ends.'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: URL },
-  openGraph: { type: 'article', url: URL, title: TITLE, description: DESC },
+  openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
+    type: 'article', url: URL, title: TITLE, description: DESC,
+  },
 }
 
 const steps: GuideStep[] = [
@@ -22,7 +25,10 @@ const steps: GuideStep[] = [
       'Gather the registration, the HIN, the engine hours and whatever maintenance records you have. A buyer who sees an organized folder trusts the boat more.',
     ],
     inApp: 'The vessel step holds all of this in one place, and every document in the deal fills itself in from it.',
-    links: [{ href: '/guides/seller-due-diligence-boat-sale', label: 'Seller due diligence' }],
+    links: [
+      { href: '/guides/sell-a-boat-without-a-broker', label: 'How to sell a boat privately (full guide)' },
+      { href: '/guides/seller-due-diligence-boat-sale', label: 'Seller due diligence' },
+    ],
   },
   {
     id: 'price-it',
@@ -107,8 +113,8 @@ export default function Page() {
   return (
     <RoleGuide
       role="seller"
-      title="How to sell your boat privately, step by step"
-      intro="The cleanest order to sell a boat yourself, from getting the title ready to filing the notice of sale. Follow these steps and you will filter out tire-kickers, get paid safely, and walk away with no loose ends."
+      title="Your seller’s checklist, from listing to closing"
+      intro="The cleanest order to work through your own boat sale, from getting the title ready to filing the notice of sale. Follow these steps and you will filter out tire-kickers, get paid safely, and walk away with no loose ends."
       steps={steps}
     />
   )

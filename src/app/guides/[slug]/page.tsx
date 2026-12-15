@@ -24,7 +24,10 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: g.title,
     description: g.description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', url, title: g.title, description: g.description },
+    openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
+    type: 'article', url, title: g.title, description: g.description,
+  },
   }
 }
 

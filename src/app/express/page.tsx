@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import InstallApp from '@/components/InstallApp'
-import { organization, myBoatClosingApp, faqPage, jsonLd } from '@/lib/structured-data'
+import { organization, myBoatClosingOrg, myBoatClosingApp, faqPage, jsonLd } from '@/lib/structured-data'
+import WatchVideo from '@/components/WatchVideo'
 
 // My Boat Closing landing page (myboatclosing.com, also /express).
 // The hook is the free HIN check: does the boat match its paperwork? The story
@@ -8,7 +9,7 @@ import { organization, myBoatClosingApp, faqPage, jsonLd } from '@/lib/structure
 // deposit, and now neither of you knows how to close it. We walk you through it.
 
 export const metadata: Metadata = {
-  title: 'My Boat Closing: Check the HIN Free, Then Close the Boat Sale Right',
+  title: { absolute: 'Free Boat HIN Check and Your State’s Bill of Sale | My Boat Closing' },
   description:
     'Shook hands on a boat? Check the HIN free to see the boat matches its paperwork, then get your state’s bill of sale and step-by-step help signing the title. $29.99 for the paperwork, all 50 states.',
   alternates: { canonical: 'https://myboatclosing.com' },
@@ -372,7 +373,7 @@ export default function Page() {
       {/* Invisible structured data for search engines and AI answer engines. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(organization, myBoatClosingApp, faqPage(FAQ)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(organization, myBoatClosingOrg, myBoatClosingApp, faqPage(FAQ)) }}
       />
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
@@ -400,7 +401,7 @@ export default function Page() {
           <div className="hero-cta">
             <div className="cta-row">
               <a href={START} className="btn">Start your purchase free</a>
-              <a href="#how" className="btn ghost">See how it works</a>
+              <WatchVideo video="myBoatClosing" className="btn ghost" label="Watch how it works" />
             </div>
             <p className="reassure">Made for everyday private sales: skiffs, bay boats, pontoons and center consoles. Free to check, $29.99 for the paperwork, all 50 states.</p>
           </div>
@@ -543,6 +544,13 @@ export default function Page() {
             <div className="p">$39.99 a year, 14 days free</div>
             <p className="d">Maintenance, receipts and reminders, and a full history to hand the next buyer.</p>
             <a href="https://myboatlogs.com">Look at My Boat Logs</a>
+          </li>
+          <li>
+            <span className="j-when">Hurricane season</span>
+            <h3>Hurricane Plan</h3>
+            <div className="p">Free</div>
+            <p className="d">A storm plan for your boat, a report for your insurer or lender, and a damage record if the worst happens.</p>
+            <a href="https://www.boatclosers.com/hurricane-plan">Make a free plan</a>
           </li>
           <li>
             <span className="j-when">When it’s time to sell</span>

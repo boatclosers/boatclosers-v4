@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { TopicGuide } from '@/lib/topic-guides'
+import { guideJsonLdGraph } from '@/lib/guide-schema'
 
 const BASE = 'https://www.boatclosers.com/guides'
 const navy = '#0f1b2d'
@@ -25,7 +26,10 @@ export function topicGuideMetadata(g: TopicGuide): Metadata {
     title: g.title,
     description: g.description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', url, title: g.title, description: g.description },
+    openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
+    type: 'article', url, title: g.title, description: g.description,
+  },
   }
 }
 
@@ -34,14 +38,7 @@ export default function TopicGuidePage({ g }: { g: TopicGuide }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Article',
-        headline: g.title,
-        description: g.description,
-        url,
-        dateModified: g.dateModified,
-        publisher: { '@type': 'Organization', name: 'BoatClosers', url: 'https://www.boatclosers.com' },
-      },
+      ...guideJsonLdGraph(g),
       {
         '@type': 'FAQPage',
         mainEntity: g.faq.map((f) => ({
@@ -85,7 +82,7 @@ export default function TopicGuidePage({ g }: { g: TopicGuide }) {
 
       <article style={{ maxWidth: 760, margin: '0 auto', padding: '64px 24px 80px', fontSize: 18, lineHeight: 1.75 }}>
         <p style={{ fontSize: 13, letterSpacing: 2, opacity: 0.6, marginBottom: 12 }}>
-          GUIDE · UPDATED NOVEMBER 14, 2026
+          GUIDE · UPDATED {new Date(`${g.dateModified}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toUpperCase()}
         </p>
         <h1 style={{ fontFamily: 'Georgia, serif', fontSize: 44, lineHeight: 1.15, marginBottom: 20 }}>
           {g.h1} <span style={{ color: gold }}>{g.h1Accent}</span>
@@ -184,6 +181,15 @@ export default function TopicGuidePage({ g }: { g: TopicGuide }) {
               </div>
             </>
           )}
+        </div>
+
+        <div style={{ border: `1px solid ${gold}`, borderRadius: 10, padding: '16px 18px', margin: '0 0 36px', fontSize: 16, lineHeight: 1.6 }}>
+          <strong>Keeping a boat in hurricane country?</strong> Build a free hurricane plan for it in about 10 minutes:
+          timed storm checklists, a report for your insurer, lender or marina, and a damage record if the worst
+          happens.{' '}
+          <a href="https://www.boatclosers.com/hurricane-plan?utm_source=boatclosers&utm_medium=guide" style={link}>
+            Make a free plan
+          </a>
         </div>
 
         <h2 style={{ ...h2, fontSize: 22 }}>Related guides</h2>

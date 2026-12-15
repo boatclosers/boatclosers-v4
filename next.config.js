@@ -19,7 +19,23 @@ const securityHeaders = [
   { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
 ]
 
+// The free BoatClosers Hurricane Plan is its own app, shown inside this site
+// at boatclosers.com/hurricane-plan. Visitors never leave boatclosers.com;
+// these rules quietly fetch the pages from the Hurricane Plan app.
+const HURRICANE_PLAN_APP = 'https://hurricane-plan.vercel.app'
+
 const nextConfig = {
+  // Search engines and AI crawlers get each page's title, description and canonical
+  // tag in the page <head> up front, instead of streamed in later. Next.js leaves
+  // plain Googlebot off its default list, so Google could miss them.
+  htmlLimitedBots:
+    /Googlebot|[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|meta-externalagent|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight|GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|PerplexityBot|Perplexity-User|Amazonbot|CCBot|Bytespider/i,
+  async rewrites() {
+    return [
+      { source: '/hurricane-plan', destination: `${HURRICANE_PLAN_APP}/hurricane-plan` },
+      { source: '/hurricane-plan/:path*', destination: `${HURRICANE_PLAN_APP}/hurricane-plan/:path*` },
+    ]
+  },
   async headers() {
     return [
       {

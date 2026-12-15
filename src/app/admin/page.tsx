@@ -42,7 +42,7 @@ export default function AdminPage() {
   const [error, setError] = useState('')
   const [data, setData] = useState<any>(null)
   const [filter, setFilter] = useState('live')
-  const [view, setView] = useState<'today' | 'full' | 'express' | 'mbi' | 'stats' | 'mbl' | 'mls' | 'pay' | 'tools'>('today')
+  const [view, setView] = useState<'today' | 'full' | 'express' | 'mbi' | 'stats' | 'mbl' | 'mls' | 'hp' | 'pay' | 'tools'>('today')
   const [exFilter, setExFilter] = useState('paid')
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<string | null>(null)
@@ -197,7 +197,7 @@ export default function AdminPage() {
 
       <div style={{ padding: '1.25rem 1.5rem', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ display: 'flex', gap: 6, marginBottom: 14, flexWrap: 'wrap' }}>
-          {([['today', 'Today'], ['full', `BoatClosers · $249${t.needsAttention ? ` (${t.needsAttention} need you)` : ''}`], ['stats', 'Funnel & AI use'], ['express', `My Boat Closing · $29.99 (${t.expressAll ?? 0})`], ['mbi', 'My Boat Inspector'], ['mbl', 'My Boat Logs'], ['mls', 'My Boat Listing'], ['pay', 'Payments & refunds'], ['tools', 'Tools & links']] as const).map(([k, l]) => (
+          {([['today', 'Today'], ['full', `BoatClosers · $249${t.needsAttention ? ` (${t.needsAttention} need you)` : ''}`], ['stats', 'Funnel & AI use'], ['express', `My Boat Closing · $29.99 (${t.expressAll ?? 0})`], ['mbi', 'My Boat Inspector'], ['mbl', 'My Boat Logs'], ['mls', 'My Boat Listing'], ['hp', 'Hurricane Plan · free'], ['pay', 'Payments & refunds'], ['tools', 'Tools & links']] as const).map(([k, l]) => (
             <button key={k} onClick={() => { setView(k); setOpen(null) }}
               style={{ padding: '10px 16px', fontSize: 13.5, fontWeight: 800, borderRadius: 8, cursor: 'pointer',
                 border: `2px solid ${view === k ? BRASS : MIST}`, background: view === k ? '#fff' : '#f8fafc', color: NAVY }}>
@@ -244,6 +244,7 @@ export default function AdminPage() {
         {view === 'stats' && <StatsPanel pw={pw} Stat={Stat} />}
         {view === 'mbl' && <MblPanel pw={pw} Stat={Stat} />}
         {view === 'mls' && <ListingPanel pw={pw} Stat={Stat} />}
+        {view === 'hp' && <HurricanePanel pw={pw} Stat={Stat} />}
         {view === 'pay' && <PaymentsPanel pw={pw} Stat={Stat} />}
 
         {view === 'express' && <ExpressPanel data={data} exFilter={exFilter} setExFilter={setExFilter} open={open} setOpen={setOpen} runAction={runAction} actionBusy={actionBusy} actionMsg={actionMsg} q={q} setQ={setQ} Stat={Stat} />}
@@ -335,6 +336,7 @@ export default function AdminPage() {
                     <button style={ctlBtn} disabled={!!actionBusy} onClick={() => runAction('adminResetDeposit', d.id)}>Reset deposit</button>
                     <button style={ctlBtn} disabled={!!actionBusy} onClick={() => runAction('adminResetRole', d.id, { role: 'buyer' })}>Initiator = buyer</button>
                     <button style={ctlBtn} disabled={!!actionBusy} onClick={() => runAction('adminResetRole', d.id, { role: 'seller' })}>Initiator = seller</button>
+                    {!DONE.includes(d.state) && <button style={{ ...ctlBtn, color: '#0f6e56', borderColor: '#9fd8c4' }} disabled={!!actionBusy} onClick={() => runAction('adminMarkClosed', d.id)}>Mark closed</button>}
                     {DONE.includes(d.state) && <button style={ctlBtn} disabled={!!actionBusy} onClick={() => runAction('adminReopenDeal', d.id)}>Reopen deal</button>}
                     <button style={{ ...ctlBtn, color: '#b91c1c', borderColor: '#f5b5b5' }} disabled={!!actionBusy} onClick={() => runAction('adminDeleteDeal', d.id)}>Delete</button>
                   </div>
@@ -468,17 +470,19 @@ function TodayPanel({ pw, data, Stat, go }: any) {
   const [mbl, setMbl] = useState<any>(null)
   const [lst, setLst] = useState<any>(null)
   const [pays, setPays] = useState<any[] | null>(null)
+  const [hp, setHp] = useState<any>(null)
   const [errs, setErrs] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const [q, setQ] = useState('')
   const load = async () => {
     setBusy(true)
-    const [a, b, c, d] = await Promise.all([adminCall(pw, 'mbiList'), adminCall(pw, 'mblOverview'), adminCall(pw, 'listingOverview'), adminCall(pw, 'payments')])
+    const [a, b, c, d, h] = await Promise.all([adminCall(pw, 'mbiList'), adminCall(pw, 'mblOverview'), adminCall(pw, 'listingOverview'), adminCall(pw, 'payments'), adminCall(pw, 'hurricaneOverview')])
     const e: string[] = []
     if (a.ok) setMbi(a); else e.push('My Boat Inspector: ' + (a.error || 'could not load'))
     if (b.ok) setMbl(b); else e.push('My Boat Logs: ' + (b.error || 'could not load'))
     if (c.ok) setLst(c); else e.push('My Boat Listing: ' + (c.error || 'could not load'))
     if (d.ok) setPays((d.payments || []).filter((x: any) => x.livemode)); else e.push('Stripe: ' + (d.error || 'could not load'))
+    if (h.ok) setHp(h); else e.push('Hurricane Plan: ' + (h.error || 'could not load'))
     setErrs(e); setBusy(false)
   }
   useEffect(() => { load() }, [])
@@ -488,6 +492,7 @@ function TodayPanel({ pw, data, Stat, go }: any) {
   const insp: any[] = mbi?.inspections || []
   const boats: any[] = mbl?.boats || []
   const listings: any[] = lst?.listings || []
+  const plans: any[] = hp?.plans || []
   const daysSince = (iso?: string | null) => iso ? Math.floor((Date.now() - Date.parse(iso)) / 86400000) : null
 
   // 1. Needs you
@@ -522,6 +527,7 @@ function TodayPanel({ pw, data, Stat, go }: any) {
   for (const r of insp) if (!r.test && (r.createdDays ?? 99) <= 7) fresh.push({ app: 'My Boat Inspector', who: r.email || 'guest', what: `${r.role === 'Seller' ? 'Seller' : 'Buyer'} inspection: ${r.boat}`, days: r.createdDays })
   for (const b of boats) { const n = daysSince(b.createdAt); if (n !== null && n <= 7) fresh.push({ app: 'My Boat Logs', who: b.email || 'no email', what: `Added a boat: ${b.name || [b.year, b.make, b.model].filter(Boolean).join(' ')}`, days: n }) }
   for (const x of listings) { const n = daysSince(x.createdAt); if (n !== null && n <= 7) fresh.push({ app: 'My Boat Listing', who: x.email || 'no email yet', what: `Started a listing${x.boat ? `: ${x.boat}` : ''}`, days: n }) }
+  for (const x of plans) { const n = daysSince(x.createdAt); if (n !== null && n <= 7) fresh.push({ app: 'Hurricane Plan (free)', who: x.email || 'no email', what: `Made a hurricane plan: ${x.boat}`, days: n }) }
   fresh.sort((a, b) => a.days - b.days)
   const newToday = fresh.filter(f => f.days === 0).length
 
@@ -543,6 +549,7 @@ function TodayPanel({ pw, data, Stat, go }: any) {
     for (const r of insp) if (has(r.id, r.email, r.boat, r.hin)) hits.push({ app: 'My Boat Inspector', title: r.boat, sub: `${r.stage} · ${r.email || 'guest'}` })
     for (const b of boats) if (has(b.id, b.email, b.name, b.hin, b.make, b.model)) hits.push({ app: 'My Boat Logs', title: b.name || [b.year, b.make, b.model].filter(Boolean).join(' '), sub: `${b.plan} · ${b.email || ''}` })
     for (const x of listings) if (has(x.id, x.email, x.boat)) hits.push({ app: 'My Boat Listing', title: x.boat || 'Listing', sub: `step ${(x.step || 0) + 1} · ${x.email || 'no email'}` })
+    for (const x of plans) if (has(x.id, x.reportId, x.email, x.boat, x.hin)) hits.push({ app: 'Hurricane Plan', title: x.boat, sub: `${x.reportId} · ${x.email || 'no email'}` })
     for (const p of pays || []) if (has(p.id, p.email, p.name)) hits.push({ app: 'Stripe', title: `${p.product} · $${(p.amount / 100).toFixed(2)}${p.refunded ? ` (refunded $${(p.refunded / 100).toFixed(2)})` : ''}`, sub: `${p.email} · ${new Date(p.created).toLocaleDateString()}` })
   }
 
@@ -606,6 +613,7 @@ function TodayPanel({ pw, data, Stat, go }: any) {
                 <AppTag app={f.app} />
                 <div style={{ flex: 1, minWidth: 200, color: NAVY }}><b>{f.who}</b> <span style={{ color: SLATE }}>· {f.what}</span></div>
                 <div style={{ color: SLATE, fontSize: 11.5 }}>{f.days === 0 ? 'today' : f.days === 1 ? 'yesterday' : `${f.days} days ago`}</div>
+                {APP_TAB[f.app] && <button style={ctlBtn} onClick={() => go(APP_TAB[f.app])}>Open</button>}
               </div>
             ))}
           </div>
@@ -1077,7 +1085,72 @@ function ListingAnswers({ data }: { data: Record<string, any> }) {
     </div>
   )
 }
-const LISTING_STEPS = ['HIN', 'The boat', 'Your story', 'Records', 'Direct it', 'Your listings']
+// Builder steps since the November 2026 rebuild (older listings used 6 steps: HIN, boat, story, records, direct, listings).
+const LISTING_STEPS = ['HIN', 'The boat', 'Power', 'Photos', 'Equipment', 'Your story', 'Records & disclosures', 'Write it', 'Publish & share']
+const OLD_STEP = [0, 1, 5, 6, 7, 8]
+const stepOf = (x: any) => Math.min(x.v === '2' ? (x.step || 0) : OLD_STEP[Math.min(x.step || 0, 5)], LISTING_STEPS.length - 1)
+function HurricanePanel({ pw, Stat }: any) {
+  const [d, setD] = useState<any>(null)
+  const [others, setOthers] = useState<Set<string>>(new Set())
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [q, setQ] = useState('')
+  const load = async () => {
+    setBusy(true); setErr('')
+    const [j, b, p] = await Promise.all([adminCall(pw, 'hurricaneOverview'), adminCall(pw, 'mblOverview'), adminCall(pw, 'payments')])
+    if (j.ok) setD(j); else setErr(j.error || 'Could not load the Hurricane Plan.')
+    // Emails that also use a paid app, so you can see the funnel working.
+    const em = new Set<string>()
+    for (const x of b?.boats || []) if (x.email) em.add(String(x.email).toLowerCase())
+    for (const x of p?.payments || []) if (x.email && x.livemode) em.add(String(x.email).toLowerCase())
+    setOthers(em)
+    setBusy(false)
+  }
+  useEffect(() => { load() }, [])
+  const t = d?.totals || {}
+  const all: any[] = d?.plans || []
+  const alsoPaid = (x: any) => x.email && others.has(String(x.email).toLowerCase())
+  const rows = all.filter((x: any) => !q.trim() || `${x.boat || ''} ${x.email || ''} ${x.hin || ''} ${x.reportId || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
+  const when = (iso?: string) => iso ? new Date(iso).toLocaleDateString() : ''
+  return (
+    <>
+      {err && <div style={{ background: '#fdecec', border: '1px solid #f5b5b5', borderRadius: 8, padding: '10px 12px', fontSize: 12.5, color: '#b91c1c', marginBottom: 12 }}>{err}</div>}
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+        <Stat label="Plans made" value={t.plans ?? 0} />
+        <Stat label="New this week" value={t.new7 ?? 0} />
+        <Stat label="Owners (leads)" value={t.owners ?? 0} />
+        <Stat label="Signed / certified" value={t.certified ?? 0} />
+        <Stat label="Shared with insurer etc." value={t.shares ?? 0} />
+        <Stat label="Damage records" value={t.damageRecords ?? 0} />
+        <Stat label="Also in a paid app" value={all.filter(alsoPaid).length} tone="#0f6e56" />
+      </div>
+      <div style={{ fontSize: 12, color: SLATE, marginBottom: 12, lineHeight: 1.6 }}>The Hurricane Plan is free: it&apos;s the front door. &ldquo;Also in a paid app&rdquo; counts plan owners whose email also shows up in My Boat Logs or a live Stripe payment. {t.fromLogs ? `${t.fromLogs} plan${t.fromLogs === 1 ? ' was' : 's were'} imported from My Boat Logs.` : ''}</div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12, alignItems: 'center' }}>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search boat, email, HIN, report ID" style={{ padding: '8px 12px', fontSize: 12.5, borderRadius: 7, border: `1px solid ${MIST}`, minWidth: 220 }} />
+        <a href="https://www.boatclosers.com/hurricane-plan" target="_blank" rel="noopener" style={{ fontSize: 12.5, color: NAVY }}>Open the app</a>
+        <button onClick={load} style={{ ...ctlBtn, marginLeft: 'auto' }} disabled={busy}>{busy ? 'Loading…' : 'Reload'}</button>
+      </div>
+      {d && rows.length === 0 && <div style={{ background: '#fff', border: `1px solid ${MIST}`, borderRadius: 10, padding: '2rem', textAlign: 'center', color: SLATE, fontSize: 13.5 }}>No plans yet.</div>}
+      <div style={{ display: 'grid', gap: 8 }}>
+        {rows.map((x: any) => (
+          <div key={x.id} style={{ background: '#fff', border: `1px solid ${MIST}`, borderRadius: 8, padding: '10px 13px', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontSize: 12.5 }}>
+            <b style={{ color: NAVY, fontSize: 13.5 }}>{x.boat}</b>
+            <span style={{ color: SLATE }}>{x.email || 'no email'}</span>
+            <span style={{ color: SLATE }}>{x.reportId} · v{x.version}</span>
+            {x.certified && <span style={{ color: '#0f6e56', fontWeight: 700 }}>Signed</span>}
+            {x.shares > 0 && <span style={{ color: SLATE }}>{x.shares} share link{x.shares === 1 ? '' : 's'}</span>}
+            {x.damageRecords > 0 && <span style={{ color: '#b45309', fontWeight: 700 }}>{x.damageRecords} damage record{x.damageRecords === 1 ? '' : 's'}</span>}
+            {x.fromLogs && <span style={{ color: SLATE }}>from My Boat Logs</span>}
+            {alsoPaid(x) && <span style={{ color: '#0f6e56', fontWeight: 700 }}>Paid-app customer</span>}
+            <span style={{ marginLeft: 'auto', color: SLATE }}>started {when(x.createdAt)}</span>
+          </div>
+        ))}
+      </div>
+      {all.length >= 300 && <div style={{ fontSize: 11.5, color: SLATE, marginTop: 8 }}>Showing the newest 300 plans.</div>}
+    </>
+  )
+}
+
 function ListingPanel({ pw, Stat }: any) {
   const [d, setD] = useState<any>(null)
   const [pays, setPays] = useState<any[] | null>(null)
@@ -1123,7 +1196,7 @@ function ListingPanel({ pw, Stat }: any) {
   useEffect(() => { load() }, [])
   const t = d?.totals || {}
   const all: any[] = d?.listings || []
-  const done = (x: any) => (x.step || 0) >= LISTING_STEPS.length - 1
+  const done = (x: any) => !!x.published || (x.v !== '2' && (x.step || 0) >= 5)
   const paidEmails = new Set((pays || []).map((x: any) => String(x.email || '').toLowerCase()).filter(Boolean))
   const isPaid = (x: any) => x.paid || (x.email && paidEmails.has(String(x.email).toLowerCase()))
   const revenue = (pays || []).reduce((s: number, x: any) => s + (x.amount - (x.refunded || 0)), 0) / 100
@@ -1143,7 +1216,8 @@ function ListingPanel({ pw, Stat }: any) {
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
         <Stat label="Listings started" value={t.all ?? 0} />
         <Stat label="New this week" value={t.new7 ?? 0} />
-        <Stat label="Finished (reached Your listings)" value={t.finished ?? 0} />
+        <Stat label="Published pages" value={t.published ?? t.finished ?? 0} />
+        <Stat label="Page views" value={t.views ?? 0} />
         <Stat label="Payments" value={pays ? pays.length : '…'} tone="#0f6e56" />
         <Stat label="Revenue (after refunds)" value={pays ? '$' + revenue.toFixed(2) : '…'} tone="#0f6e56" />
       </div>
@@ -1151,7 +1225,7 @@ function ListingPanel({ pw, Stat }: any) {
         <div style={h3}>Where sellers are</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '6px 18px', fontSize: 12.5, color: SLATE, marginTop: 8 }}>
           {LISTING_STEPS.map((s, i) => (
-            <div key={s}>{i + 1}. {s}: <b style={{ color: NAVY }}>{all.filter((x: any) => Math.min(x.step || 0, LISTING_STEPS.length - 1) === i).length}</b></div>
+            <div key={s}>{i + 1}. {s}: <b style={{ color: NAVY }}>{all.filter((x: any) => stepOf(x) === i).length}</b></div>
           ))}
           <div>No email yet: <b style={{ color: NAVY }}>{all.filter((x: any) => !x.email).length}</b></div>
           {Object.keys(byPlan).length > 0 && <div>Paid by plan: <b style={{ color: NAVY }}>{Object.entries(byPlan).map(([k, v]) => `${k} ${v}`).join(' · ')}</b></div>}
@@ -1161,7 +1235,7 @@ function ListingPanel({ pw, Stat }: any) {
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12, alignItems: 'center' }}>
         <Tab id="all" label={`All (${all.length})`} />
         <Tab id="progress" label="In progress" />
-        <Tab id="done" label="Finished" />
+        <Tab id="done" label="Published" />
         <Tab id="paid" label="Paid" />
         <Tab id="noemail" label="No email" />
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search boat, email, plan" style={{ padding: '8px 12px', fontSize: 12.5, borderRadius: 7, border: `1px solid ${MIST}`, minWidth: 180 }} />
@@ -1170,9 +1244,9 @@ function ListingPanel({ pw, Stat }: any) {
       {d && rows.length === 0 && <div style={{ background: '#fff', border: `1px solid ${MIST}`, borderRadius: 10, padding: '2rem', textAlign: 'center', color: SLATE, fontSize: 13.5 }}>Nothing here.</div>}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {rows.map((x: any) => {
-          const st = Math.min(x.step || 0, LISTING_STEPS.length - 1)
+          const st = stepOf(x)
           const paid = isPaid(x)
-          const [label, tone] = paid ? ['Paid', '#0f6e56'] : done(x) ? ['Finished', '#1d4ed8'] : ['In progress', '#64748b']
+          const [label, tone] = paid ? ['Paid', '#0f6e56'] : x.published ? ['Published', '#1d4ed8'] : done(x) ? ['Finished', '#1d4ed8'] : ['In progress', '#64748b']
           return (
             <div key={x.id} style={{ background: '#fff', border: `1px solid ${MIST}`, borderLeft: `4px solid ${tone}`, borderRadius: 8, overflow: 'hidden' }}>
               <div onClick={() => setOpen(open === x.id ? null : x.id)} style={{ padding: '12px 15px', cursor: 'pointer', display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -1188,6 +1262,8 @@ function ListingPanel({ pw, Stat }: any) {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '2px 20px' }}>
                     <div><b>Boat:</b> {x.boat || '—'}</div>
                     <div><b>Plan:</b> {x.plan || '—'}</div>
+                    <div><b>Photos:</b> {x.photos ?? 0}</div>
+                    <div><b>Page:</b> {x.published && x.slug ? <a href={`https://www.myboatlisting.com/b/${x.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: NAVY, fontWeight: 700 }}>open listing page</a> : 'not published'}{x.views ? ` · ${x.views} views` : ''}</div>
                     <div><b>Step:</b> {st + 1} of {LISTING_STEPS.length} ({LISTING_STEPS[st]})</div>
                     <div><b>Email:</b> {x.email || '—'}</div>
                     <div><b>Started:</b> {x.createdAt ? new Date(x.createdAt).toLocaleString() : '—'}</div>

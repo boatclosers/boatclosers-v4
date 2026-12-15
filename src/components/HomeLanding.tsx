@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
+import WatchVideo from '@/components/WatchVideo'
 
 // BoatClosers home page. The hero's deal room is the signature moment: visitors
 // step a sample private sale from first offer to closed, the way buyer and
@@ -152,6 +153,7 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
     ['My Boat Inspector', 'Inspect a used boat yourself before you pay for a survey, with a written report. $59.99.', 'https://myboatinspector.com'],
     ['My Boat Listing', 'Selling? Build a listing that sounds like you, with a buyer page that answers the questions.', 'https://www.myboatlisting.com'],
     ['My Boat Logs', 'Keep every service and record in one place, and hand the history to your buyer.', 'https://myboatlogs.com'],
+    ['Hurricane Plan', 'Free. A hurricane plan for your boat, a report for your insurer or lender, and a storm damage record.', 'https://www.boatclosers.com/hurricane-plan'],
   ]
 
   return (
@@ -212,7 +214,15 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
               <button style={brassBtn} onClick={() => onStart('buyer')}>Start as buyer</button>
               <button style={ghostBtn} onClick={() => onStart('seller')}>Start as seller</button>
             </div>
+            <div style={{ marginTop: 14 }}>
+              <WatchVideo video="boatclosers" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }} />
+            </div>
             <p style={{ fontSize: 14, color: N.sounding, marginTop: 22 }}>Free to start. Pay only when you’re ready to sign. The other party joins free.</p>
+            <p style={{ fontSize: 15, color: '#c9d4e2', marginTop: 10 }}>
+              Still looking at a boat?{' '}
+              <a href="/hin-check" style={{ color: N.brassLt, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4 }}>Run a free HIN check</a>
+              {' '}to see the builder, year, recalls and Coast Guard records. No email needed.
+            </p>
           </div>
           <DealRoom />
         </div>

@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { guideJsonLd } from '@/lib/guide-schema'
+
+const TITLE_FOR_SCHEMA = 'What to Do When a Boat Survey Comes Back Bad'
+const DESC_FOR_SCHEMA = 'Your survey found problems. How to read the findings, decide what matters, renegotiate the price, request repairs, or walk away and get your deposit back.'
 
 export const metadata: Metadata = {
   title: 'What to Do When a Boat Survey Comes Back Bad',
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.boatclosers.com/guides/boat-survey-came-back-bad',
   },
   openGraph: {
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BoatClosers: close a private boat sale online' }],
     type: 'article',
     url: 'https://www.boatclosers.com/guides/boat-survey-came-back-bad',
     title: 'What to Do When a Boat Survey Comes Back Bad',
@@ -24,6 +29,7 @@ const cream = '#f5f1e8'
 export default function Page() {
   return (
     <div style={{ background: navy, minHeight: '100vh', color: cream }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideJsonLd({ slug: 'boat-survey-came-back-bad', title: TITLE_FOR_SCHEMA, description: DESC_FOR_SCHEMA }) }} />
       <header
         style={{
           display: 'flex',
