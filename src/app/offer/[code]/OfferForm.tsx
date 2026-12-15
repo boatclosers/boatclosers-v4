@@ -98,7 +98,7 @@ export default function OfferForm({ code }: { code: string }) {
           cursor: 'pointer',
         }}
       >
-        {busy ? 'Opening your deal room…' : 'Make an offer'}
+        {busy ? 'Opening your offer page…' : 'Start my offer'}
       </button>
       {error && <div style={{ color: '#b42318', fontSize: 14, marginTop: 10 }}>{error}</div>}
       <div style={{ fontSize: 12.5, opacity: 0.7, marginTop: 10 }}>

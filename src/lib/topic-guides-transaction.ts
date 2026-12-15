@@ -823,6 +823,118 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
     ],
   },
 
+  // ─────────────────────────────────────────────────────────────── HIN mismatch
+  {
+    slug: 'boat-hin-does-not-match-title',
+    title: 'Boat HIN Doesn’t Match the Title: What to Do Before You Buy',
+    h1: 'The HIN Doesn’t Match the Title:',
+    h1Accent: 'What to Do Before You Pay',
+    description:
+      'Found a boat whose hull number doesn’t match the title or registration? How to tell a clerical typo from a real problem, how the title gets corrected, what to do about a missing HIN, and when to walk away.',
+    dateModified: '2026-12-13',
+    intro:
+      'You are standing at the stern with the title in one hand, reading the hull number off the transom, and one character is off. Or three. Or the plate is missing altogether. It happens more often than people think, and most of the time it is paperwork, not theft. But it has to be sorted out before money changes hands, because the state will not title the boat to you until the numbers agree.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Stop and don’t pay yet. A one-character typo is usually a clerical error the seller can get corrected by the state that issued the title. A number that is completely different, a plate that looks tampered with, or no number at all is a different conversation. Either way, the fix is the seller’s job, and it should be done, or written into the purchase agreement as a condition, before the boat is paid for.',
+        ],
+      },
+      {
+        h: 'Where to look and what you are reading',
+        paras: [
+          'Boats built since November 1, 1972 carry a 12-character Hull Identification Number. Federal rules put it on the starboard (right) side of the transom, near the top. Pontoons and boats without a usable transom have it near the stern on the starboard side of the hull or on the aft crossbeam. There is also supposed to be a duplicate HIN in a hidden spot inside the boat or under a piece of hardware, so a surveyor or law enforcement can check it against the transom plate.',
+          'The 12 characters break down like this: the first three are the builder’s code, the next five are the builder’s serial number, the ninth and tenth show the month and year it was built or certified, and the last two are the model year. Running the number through a free HIN check tells you whether the builder code and year make sense for the boat in front of you.',
+        ],
+      },
+      {
+        h: 'Mismatches that are usually innocent',
+        list: [
+          'One character off, often a zero typed as the letter O, a 1 as an I, or a B as an 8. The letters I, O and Q are never used in the serial part of a modern HIN, which makes these easy to spot.',
+          'Missing characters. Titles sometimes show 10 or 11 characters because a clerk dropped the dashes, the date code or the model year.',
+          'An older boat built before November 1972, which may have a short, non-standard number that was never meant to match today’s format.',
+          'The title shows the trailer’s VIN or an engine serial number in the hull field. It happens when boat, motor and trailer are sold as a package.',
+          'A state-assigned number. Some states issue their own HIN (Florida’s begin with FLZ, Wisconsin’s with WSZ) when a boat had none or had an invalid one. If the state assigned it, the plate should be on the hull and the title should show the same number.',
+        ],
+      },
+      {
+        h: 'Signs it is not a typo',
+        list: [
+          'The number on the hull and the number on the title share nothing, not even the builder code.',
+          'The transom plate is ground down, riveted over, glued on, re-gelcoated, or replaced with a sticker.',
+          'The hidden duplicate HIN doesn’t match the transom, or someone has cut it out.',
+          'The builder code or model year in the HIN doesn’t fit the make and year the seller advertised.',
+          'The seller gets vague, changes the story, or pushes you to pay now and “sort out the paperwork later.”',
+        ],
+      },
+      {
+        h: 'How a wrong HIN on the title gets fixed',
+        ordered: true,
+        list: [
+          'Photograph the transom plate and the title side by side, with the characters readable.',
+          'Run the HIN on the hull through a free HIN check and note what it says about the builder and year.',
+          'The seller contacts the agency that issued the title (the DMV, tax collector, Secretary of State or wildlife agency, depending on the state) and asks for a corrected title. Some states want a written HIN verification or an inspection by a law enforcement officer or the wildlife agency first.',
+          'If the boat is Coast Guard documented, the seller contacts the National Vessel Documentation Center to correct the record. Look the vessel up first so you know what the federal record shows.',
+          'Close only after the corrected title is in the seller’s hands. Expect it to take a few weeks; corrections are rarely done over the counter.',
+        ],
+      },
+      {
+        h: 'If there is no HIN at all',
+        paras: [
+          'A pre-1972 boat may legitimately have no 12-character number. A homemade boat never had one. In both cases the state can usually assign a HIN when the boat is titled, sometimes after an inspection. In Florida, for example, a homemade vessel is inspected by the Florida Fish and Wildlife Conservation Commission before a number is assigned, and an owner of a pre-1972 boat with no number signs an affidavit saying so.',
+          'A modern fiberglass boat with no plate is the one to worry about. Builders don’t ship boats without HINs, so a missing plate on a 2005 center console means it was removed. Find out why before you go any further.',
+        ],
+      },
+      {
+        h: 'It depends on the state',
+        paras: [
+          'Who corrects a title, whether an inspection is required, and how long it takes all vary. Some states title every boat, some only boats above a certain length or with a motor, and some don’t title boats at all. If the boat is moving to your state, check the rules on both ends. The state where you register it will compare the hull to the paperwork, and that is where an unresolved mismatch will stop you.',
+        ],
+      },
+      {
+        h: 'Put it in the agreement',
+        paras: [
+          'If you still want the boat while the title is being corrected, write it down. The purchase agreement should say the seller will deliver a title showing the HIN on the hull, by a set date, and that your deposit comes back if they can’t. Keep the deposit in escrow, not in the seller’s pocket, until the corrected title exists. Don’t pay the balance on a promise to fix it later; once you have paid, you have no leverage and the problem is yours.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I register a boat if the HIN doesn’t match the title?',
+        a: 'Usually not. Most states compare the number on the hull to the title before issuing a new title or registration, and a mismatch stops the transfer until the issuing state corrects the record.',
+      },
+      {
+        q: 'Who fixes a wrong HIN on a boat title?',
+        a: 'The current owner, through the agency that issued the title. That is why it should be fixed before the sale, while the seller is still the owner and still motivated to help.',
+      },
+      {
+        q: 'Is a boat with a mismatched HIN stolen?',
+        a: 'Not necessarily. Most mismatches are typos or missing characters. A plate that has been altered or removed, or a number that is completely different, is a reason to walk away and, if you suspect theft, give the HIN to local law enforcement.',
+      },
+      {
+        q: 'Where is the HIN on a pontoon boat?',
+        a: 'Pontoons with replaceable logs usually carry it on the aft crossbeam, near where the starboard pontoon attaches. Pontoons with a transom carry it on the starboard side of the transom like other boats.',
+      },
+      {
+        q: 'Does the engine serial number have to match the HIN?',
+        a: 'No. Outboards and inboards have their own serial numbers. They should match any engine paperwork or bill of sale, but they are never the same as the hull number.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'how-to-tell-if-a-boat-is-stolen', title: 'How to tell if a boat is stolen before you buy' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'sell-a-boat-without-a-title', title: 'Selling or buying a boat without a title' },
+    ],
+    sources: [
+      { name: '33 CFR 181.25: Hull identification number format', url: 'https://www.law.cornell.edu/cfr/text/33/181.25' },
+      { name: '33 CFR 181.29: Where the hull identification number is displayed', url: 'https://www.law.cornell.edu/cfr/text/33/181.29' },
+      { name: 'FLHSMV procedure: state-assigned vessel hull identification numbers', url: 'https://www.flhsmv.gov/pdf/proc/ves/vstl/vstl-39.pdf' },
+      { name: 'Wisconsin DNR: hull identification numbers', url: 'https://dnr.wisconsin.gov/permits/registrations/boat/hull.html' },
+    ],
+  },
+
   // ─────────────────────────────────────────────────────────────── lost title (FL)
   {
     slug: 'sell-a-boat-without-a-title',
@@ -1215,6 +1327,131 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
       { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
       { slug: 'how-to-pay-for-a-boat-private-sale', title: 'The safest ways to pay for a boat' },
+    ],
+  },
+
+  // ──────────────────────────────────────────────────────────────── sea trial
+  {
+    slug: 'boat-sea-trial-checklist',
+    title: 'Boat Sea Trial Checklist: What to Check Before You Buy',
+    h1: 'The Boat Sea Trial:',
+    h1Accent: 'What to Check Before You Buy',
+    description:
+      'How to run a sea trial on a used boat in a private sale: when it fits in the deal, cold start, what to check at the dock, underway and after, who drives and pays, and what happens to your deposit if the boat fails.',
+    dateModified: '2026-12-09',
+    intro:
+      'A sea trial is the test drive, but on a used boat it is also one of the conditions your deposit depends on. Most checklists cover the gauges and the steering. This one also covers the part dealers handle for you in a private sale: where the sea trial fits in the deal, who drives, who pays, and what you do in writing afterwards.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Do the sea trial after you have a written offer and the deposit is somewhere safe, ideally on the same day as the marine survey so the surveyor can watch the boat run. Insist on a cold start, run the engines up to full throttle for a few minutes, watch the temperatures and the bilge, and note everything that doesn’t work. Then accept the boat, ask for a lower price or repairs, or reject it, in writing and before the deadline in your agreement.',
+        ],
+      },
+      {
+        h: 'Where the sea trial fits in a private deal',
+        ordered: true,
+        list: [
+          'Agree a price and sign a written offer that is subject to a satisfactory survey and sea trial, with a deadline.',
+          'Put the deposit in escrow, not in the seller’s bank account, so it comes back to you if the boat fails the conditions.',
+          'Book the surveyor, the haul-out and the sea trial. On most boats the surveyor does a short haul to look at the bottom and running gear and rides along on the sea trial.',
+          'Run the sea trial and get the survey report.',
+          'Decide: accept, renegotiate or reject, in writing, before the deadline.',
+        ],
+        paras: [
+          'A quick ride before you make an offer is fine on a small boat, and many sellers will offer one. Treat it as a first look, not the sea trial your deposit depends on.',
+        ],
+      },
+      {
+        h: 'Before you leave the dock',
+        list: [
+          'Ask the seller not to run the engines before you arrive. Put a hand on the engine or the exhaust: a warm engine hides hard starting and smoke on start-up.',
+          'Look in the bilge before the engines start: water, oil or fuel smell, and how often the bilge pump runs.',
+          'Check engine oil and coolant, and look at belts, hoses and the hose clamps.',
+          'Start the engines and watch the exhaust. A little white vapor that clears is normal; heavy blue or black smoke that doesn’t clear is a question for a mechanic.',
+          'On an inboard or sterndrive, check there is cooling water coming out with the exhaust. On an outboard, look for a steady tell-tale stream.',
+          'Turn on everything: navigation lights, pumps, electronics, horn, windlass, generator, air conditioning, and anything listed in the ad.',
+          'Write down the engine hours shown on each engine before you go.',
+        ],
+      },
+      {
+        h: 'Underway: what to check',
+        list: [
+          'Shifting: smooth into forward and reverse, no hard clunks.',
+          'Steering: no play or stiffness, and the boat goes where you point it.',
+          'Acceleration and getting on plane: compare with what the seller says the boat should do.',
+          'Wide-open throttle for a few minutes: the engines should reach the maker’s rated RPM range. A boat that can’t may be overloaded, have the wrong propeller, a fouled bottom or a tired engine. Your surveyor or an engine surveyor can tell you which.',
+          'Temperatures and oil pressure, watched the whole time, especially after the hard run.',
+          'Vibration at different speeds, which can point to a bent prop or shaft.',
+          'Trim tabs, power trim and any bow or stern thruster.',
+          'Handling in a turn and in some chop, if there is any.',
+          'Whether the bilge pump starts working harder underway.',
+        ],
+      },
+      {
+        h: 'Back at the dock',
+        list: [
+          'Open the engine compartment straight away and look for leaks, smoke or steam, and anything that smells hot.',
+          'Look in the bilge again.',
+          'Note the engine hours after the trial.',
+          'Write a short list of everything that didn’t work or that you want a professional to look at. A photo or short video of each item helps when you negotiate.',
+        ],
+      },
+      {
+        h: 'Who drives, who pays, and the insurance question',
+        paras: [
+          'In a private sale the seller usually drives, or a captain the seller trusts, and the boat should go out on the seller’s insurance. If the seller lets you take the helm, it is still their boat and their policy until closing, so ask first and go gently.',
+          'By custom the seller supplies the boat ready to run, and who pays for fuel is agreed between you. A big boat on a long trial can burn a lot of fuel, so write it into the agreement along with who pays the haul-out and survey. Practice varies, and none of this is set by law, so the written agreement is what counts.',
+          'Keep the trial to the buyer, the seller, the surveyor and maybe a mechanic. A crowd on board makes it harder to concentrate on the boat.',
+        ],
+      },
+      {
+        h: 'If the boat fails the sea trial',
+        paras: [
+          'A failed sea trial doesn’t always mean the deal is dead. Some problems are cheap to fix and some change the value of the boat. You normally have three choices: accept the boat as it is, propose a lower price or repairs before closing, or reject the boat and get the deposit back. Whichever you choose, do it in writing and before the deadline in your agreement. Miss the deadline and some agreements treat silence as acceptance.',
+          'If the price changes, sign an addendum so the new price and any repairs are in writing before anyone pays the balance.',
+          NOT_LEGAL,
+        ],
+      },
+      {
+        h: 'Tools for this step',
+        list: [
+          'My Boat Inspector walks you through the boat and the sea trial system by system and gives you a written report. It is a guide, not a marine survey.',
+          'BoatClosers ($249 flat per deal) puts the survey and sea trial into the written offer with deadlines, keeps the deposit in escrow through Escrow.com or another escrow holder, and records your accept, reject or renegotiate decision, with an addendum if the price changes.',
+          'Free HIN check and lien check before you book anything: boatclosers.com/hin-check and boatclosers.com/lien-check.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How long should a sea trial take?',
+        a: 'Long enough to get the engines fully warm and run them hard for a few minutes, and to check everything on board. On a small outboard boat that can be 30 minutes. On a larger boat with a surveyor aboard, plan for an hour or more on the water.',
+      },
+      {
+        q: 'Does the buyer pay for the sea trial?',
+        a: 'By custom the seller supplies the boat ready to run and the buyer pays for the survey and haul-out. Fuel and a captain, if needed, are often negotiated. Write it into the purchase agreement so nobody argues at the dock.',
+      },
+      {
+        q: 'Should I do a sea trial if I am getting a marine survey?',
+        a: 'Yes. Most surveyors want to see the boat run, and some problems only show up under load. Doing both on the same day saves time and a second trip.',
+      },
+      {
+        q: 'Can I get my deposit back if the boat fails the sea trial?',
+        a: 'Usually, if your agreement makes the deal subject to a satisfactory sea trial and you reject the boat in writing before the deadline. That is why the sea trial belongs in the written offer, and why the deposit should sit in escrow rather than with the seller.',
+      },
+      {
+        q: 'What if the seller won’t allow a sea trial?',
+        a: 'For a boat that is in the water and runs, that is a reason to slow down. If the boat can’t be launched, for example in winter, you can make the deal subject to a sea trial by a later date, or price in the risk of buying it untested.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'boat-survey-came-back-bad', title: 'The survey came back bad. Now what?' },
+    ],
+    links: [
+      { name: 'My Boat Inspector', url: 'https://myboatinspector.com', note: 'guided inspection and sea trial walkthrough with a written report' },
     ],
   },
 
