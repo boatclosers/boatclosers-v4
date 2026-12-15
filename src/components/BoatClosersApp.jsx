@@ -6755,11 +6755,16 @@ export default function BoatClosers() {
     return fallbackRole || "buyer";
   };
   const latestState = useRef({});
+  // The last state of the deal we just left, so a save still waiting on it never
+  // picks up another boat's details. The epoch moves on whenever a deal is left.
+  const leftState = useRef({});
+  const dealEpochRef = useRef(0);
 
   // Keep a live ref to current state for debounced saving
   useEffect(() => {
-    latestState.current = { vessel, parties, negotiate, ddData, docsData, step, maxStep };
-  }, [vessel, parties, negotiate, ddData, docsData, step, maxStep]);
+    if ((latestState.current.dealId || null) !== (dealId || null)) leftState.current = latestState.current;
+    latestState.current = { dealId, vessel, parties, negotiate, ddData, docsData, step, maxStep };
+  }, [dealId, vessel, parties, negotiate, ddData, docsData, step, maxStep]);
 
   // On first load, restore session from localStorage and load their deal
   useEffect(() => {
@@ -6915,28 +6920,47 @@ export default function BoatClosers() {
     }
     if (saveTimer.current) clearTimeout(saveTimer.current);
     setSaving(true);
+    setSaveError(false);
     const gen = ++saveGenRef.current;
+    const epoch = dealEpochRef.current;
+    // Always pair a deal's id with that same deal's details. If the person moved
+    // to another deal while we were waiting, send what they left behind, or stop.
+    const pickState = () => {
+      const now = latestState.current;
+      if (!dealId) return epoch === dealEpochRef.current ? now : null;
+      if (now.dealId === dealId) return now;
+      return leftState.current.dealId === dealId ? leftState.current : null;
+    };
     saveTimer.current = setTimeout(async () => {
-      // A weak signal (marina, boat ramp) used to show the red banner after ONE
-      // failed try. Now we quietly retry a few times first, always sending the
+      // A weak signal (marina, boat ramp) used to lose the save after ONE
+      // failed try, with nothing on screen. Now we quietly retry a few times first, always sending the
       // newest version of the deal; a newer change cancels this round.
       const waits = [2000, 5000, 12000];
       for (let attempt = 0; attempt <= waits.length; attempt++) {
         if (gen !== saveGenRef.current) return; // a newer save took over
-        const s = latestState.current;
+        const s = pickState();
+        if (!s) { setSaving(false); return; }
         let res = null;
         try {
           res = await authedFetch("/api/deals", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              dealId, role: myDealRole || user?.role,
+              dealId: dealId || s.dealId || null, role: myDealRole || user?.role,
               vessel: s.vessel, parties: s.parties, negotiate: s.negotiate,
               dd_data: s.ddData, docs_data: s.docsData, step: s.step, max_step: s.maxStep
             })
           });
         } catch (e) { res = null; } // network down: retry below
+        let saved = null;
+        if (res && res.ok) {
+          try { saved = await res.json(); } catch (e) {}
+          // Keep a new deal's id even if the person has typed more since.
+          if (saved?.deal?.id && !dealId && epoch === dealEpochRef.current) setDealId(saved.deal.id);
+        }
         if (gen !== saveGenRef.current) return;
+        // They are looking at another deal now: don't lock or label that one.
+        const stillHere = epoch === dealEpochRef.current;
         if (res) {
           // The server can refuse: a finalized deal cannot spawn another, a
           // lapsed credit cannot, and an offer cannot be accepted before the fee is
@@ -6951,6 +6975,7 @@ export default function BoatClosers() {
           // 423 = the deal was finalized (often by the other party a moment ago).
           // It's a permanent record now: lock the screen instead of a red error.
           if (res.status === 423) {
+            if (!stillHere) { setSaving(false); return; }
             finalizedRef.current = true;
             setNegotiate(prev => ({ ...(prev || {}), dealFinalized: true }));
             setToast({ k: Date.now(), text: "🔒 This deal was just finalized, so it can't be changed anymore." });
@@ -6966,10 +6991,6 @@ export default function BoatClosers() {
             return;
           }
           if (res.ok) {
-            try {
-              const data = await res.json();
-              if (data?.deal?.id && !dealId) setDealId(data.deal.id);
-            } catch (e) {}
             setSaveError(false);
             setSavedOk(true);
             setTimeout(() => setSavedOk(false), 2000);
@@ -6980,7 +7001,7 @@ export default function BoatClosers() {
         if (attempt < waits.length) await new Promise(r => setTimeout(r, waits[attempt]));
       }
       if (gen !== saveGenRef.current) return;
-      setSaveError(true);
+      if (epoch === dealEpochRef.current) setSaveError(true);
       setSaving(false);
     }, 1200);
   };
@@ -7084,7 +7105,16 @@ export default function BoatClosers() {
     } catch (e) {}
   };
 
+  // Called whenever the open deal changes. Also lifts the "finalized" lock, which
+  // used to stay on and stop the NEXT deal from saving until the page was reloaded.
+  const markDealLeft = () => {
+    dealEpochRef.current++;
+    finalizedRef.current = false;
+    setSaveError(false);
+  };
+
   const leaveDeal = () => {
+    markDealLeft();
     setDealId(null);
     setVessel(emptyVessel); setParties(emptyParties); setNegotiate(emptyNeg); setDdData(emptyDD); setDocsData(emptyDocs);
     setStep(0); setMaxStep(0);
@@ -7103,6 +7133,7 @@ export default function BoatClosers() {
   };
   // Reset everything to a clean slate for a brand-new deal (keeps you signed in).
   const startNewDeal = () => {
+    markDealLeft();
     setDealId(null);
     forgetStoredDeal();
     clearOtherParty();
@@ -7118,6 +7149,7 @@ export default function BoatClosers() {
       setToast({ k: Date.now(), text: "Only the person who started this deal can relist it." });
       return;
     }
+    markDealLeft();
     setDealId(null);
     forgetStoredDeal();
     clearOtherParty();
@@ -7363,6 +7395,7 @@ export default function BoatClosers() {
       const data = await res.json();
       const d = data?.deal;
       if (!d) { setToast({ k: Date.now(), text: "That deal could not be opened." }); return; }
+      markDealLeft();
       setDealId(d.id);
       setMyDealRole(computeDealRole(d, user?.userId, user?.role));
       setPartyBJoined(!!(d.other_party_id || d.party_b_user_id));
@@ -7579,6 +7612,11 @@ export default function BoatClosers() {
   const handleSignOut = () => {
     try { localStorage.removeItem("bc_session"); } catch (e) {}
     setSessionExpired(false);
+    // Signed out: drop any save still waiting, so a blank screen is never saved.
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveGenRef.current++;
+    markDealLeft();
+    setSaving(false);
     tokenRef.current = { token: null, refreshToken: null };
     setUser(null); setDealId(null); setStep(0); setMaxStep(0);
     setVessel(emptyVessel); setParties(emptyParties);
@@ -7695,6 +7733,8 @@ export default function BoatClosers() {
             <span style={{ fontSize:10, color:"rgba(255,255,255,0.45)", fontFamily:FONT.sans }}>Saving…</span>
           ) : savedOk ? (
             <span style={{ fontSize:10, color:"#8fd6a6", fontFamily:FONT.sans }}>✓ Saved</span>
+          ) : saveError ? (
+            <button type="button" onClick={scheduleSave} title="Your last change hasn't saved yet. Keep this tab open and try again." style={{ position:"fixed", left:16, bottom:20, zIndex:3800, background:"#fff", color:C.navy, border:`2px solid ${C.brass}`, borderRadius:24, padding:"11px 18px", fontSize:14, fontWeight:700, fontFamily:FONT.sans, cursor:"pointer", boxShadow:"0 4px 16px rgba(8,21,46,0.25)" }}>Not saved yet. Tap to retry</button>
           ) : null}
           {user && <span style={{ fontSize:11, color:"rgba(255,255,255,0.5)", fontFamily:FONT.sans, textTransform:"uppercase", letterSpacing:1 }}>{myDealRole || user.role}</span>}
           {vessel.year && <span className="bc-navvessel" style={{ fontSize:11, color:C.brass, fontFamily:FONT.sans }}>{vessel.year} {vessel.make} {vessel.model}</span>}
