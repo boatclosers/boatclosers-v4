@@ -823,6 +823,118 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
     ],
   },
 
+  // ─────────────────────────────────────────────────────────────── HIN mismatch
+  {
+    slug: 'boat-hin-does-not-match-title',
+    title: 'Boat HIN Doesn’t Match the Title: What to Do Before You Buy',
+    h1: 'The HIN Doesn’t Match the Title:',
+    h1Accent: 'What to Do Before You Pay',
+    description:
+      'Found a boat whose hull number doesn’t match the title or registration? How to tell a clerical typo from a real problem, how the title gets corrected, what to do about a missing HIN, and when to walk away.',
+    dateModified: '2026-12-13',
+    intro:
+      'You are standing at the stern with the title in one hand, reading the hull number off the transom, and one character is off. Or three. Or the plate is missing altogether. It happens more often than people think, and most of the time it is paperwork, not theft. But it has to be sorted out before money changes hands, because the state will not title the boat to you until the numbers agree.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Stop and don’t pay yet. A one-character typo is usually a clerical error the seller can get corrected by the state that issued the title. A number that is completely different, a plate that looks tampered with, or no number at all is a different conversation. Either way, the fix is the seller’s job, and it should be done, or written into the purchase agreement as a condition, before the boat is paid for.',
+        ],
+      },
+      {
+        h: 'Where to look and what you are reading',
+        paras: [
+          'Boats built since November 1, 1972 carry a 12-character Hull Identification Number. Federal rules put it on the starboard (right) side of the transom, near the top. Pontoons and boats without a usable transom have it near the stern on the starboard side of the hull or on the aft crossbeam. There is also supposed to be a duplicate HIN in a hidden spot inside the boat or under a piece of hardware, so a surveyor or law enforcement can check it against the transom plate.',
+          'The 12 characters break down like this: the first three are the builder’s code, the next five are the builder’s serial number, the ninth and tenth show the month and year it was built or certified, and the last two are the model year. Running the number through a free HIN check tells you whether the builder code and year make sense for the boat in front of you.',
+        ],
+      },
+      {
+        h: 'Mismatches that are usually innocent',
+        list: [
+          'One character off, often a zero typed as the letter O, a 1 as an I, or a B as an 8. The letters I, O and Q are never used in the serial part of a modern HIN, which makes these easy to spot.',
+          'Missing characters. Titles sometimes show 10 or 11 characters because a clerk dropped the dashes, the date code or the model year.',
+          'An older boat built before November 1972, which may have a short, non-standard number that was never meant to match today’s format.',
+          'The title shows the trailer’s VIN or an engine serial number in the hull field. It happens when boat, motor and trailer are sold as a package.',
+          'A state-assigned number. Some states issue their own HIN (Florida’s begin with FLZ, Wisconsin’s with WSZ) when a boat had none or had an invalid one. If the state assigned it, the plate should be on the hull and the title should show the same number.',
+        ],
+      },
+      {
+        h: 'Signs it is not a typo',
+        list: [
+          'The number on the hull and the number on the title share nothing, not even the builder code.',
+          'The transom plate is ground down, riveted over, glued on, re-gelcoated, or replaced with a sticker.',
+          'The hidden duplicate HIN doesn’t match the transom, or someone has cut it out.',
+          'The builder code or model year in the HIN doesn’t fit the make and year the seller advertised.',
+          'The seller gets vague, changes the story, or pushes you to pay now and “sort out the paperwork later.”',
+        ],
+      },
+      {
+        h: 'How a wrong HIN on the title gets fixed',
+        ordered: true,
+        list: [
+          'Photograph the transom plate and the title side by side, with the characters readable.',
+          'Run the HIN on the hull through a free HIN check and note what it says about the builder and year.',
+          'The seller contacts the agency that issued the title (the DMV, tax collector, Secretary of State or wildlife agency, depending on the state) and asks for a corrected title. Some states want a written HIN verification or an inspection by a law enforcement officer or the wildlife agency first.',
+          'If the boat is Coast Guard documented, the seller contacts the National Vessel Documentation Center to correct the record. Look the vessel up first so you know what the federal record shows.',
+          'Close only after the corrected title is in the seller’s hands. Expect it to take a few weeks; corrections are rarely done over the counter.',
+        ],
+      },
+      {
+        h: 'If there is no HIN at all',
+        paras: [
+          'A pre-1972 boat may legitimately have no 12-character number. A homemade boat never had one. In both cases the state can usually assign a HIN when the boat is titled, sometimes after an inspection. In Florida, for example, a homemade vessel is inspected by the Florida Fish and Wildlife Conservation Commission before a number is assigned, and an owner of a pre-1972 boat with no number signs an affidavit saying so.',
+          'A modern fiberglass boat with no plate is the one to worry about. Builders don’t ship boats without HINs, so a missing plate on a 2005 center console means it was removed. Find out why before you go any further.',
+        ],
+      },
+      {
+        h: 'It depends on the state',
+        paras: [
+          'Who corrects a title, whether an inspection is required, and how long it takes all vary. Some states title every boat, some only boats above a certain length or with a motor, and some don’t title boats at all. If the boat is moving to your state, check the rules on both ends. The state where you register it will compare the hull to the paperwork, and that is where an unresolved mismatch will stop you.',
+        ],
+      },
+      {
+        h: 'Put it in the agreement',
+        paras: [
+          'If you still want the boat while the title is being corrected, write it down. The purchase agreement should say the seller will deliver a title showing the HIN on the hull, by a set date, and that your deposit comes back if they can’t. Keep the deposit in escrow, not in the seller’s pocket, until the corrected title exists. Don’t pay the balance on a promise to fix it later; once you have paid, you have no leverage and the problem is yours.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I register a boat if the HIN doesn’t match the title?',
+        a: 'Usually not. Most states compare the number on the hull to the title before issuing a new title or registration, and a mismatch stops the transfer until the issuing state corrects the record.',
+      },
+      {
+        q: 'Who fixes a wrong HIN on a boat title?',
+        a: 'The current owner, through the agency that issued the title. That is why it should be fixed before the sale, while the seller is still the owner and still motivated to help.',
+      },
+      {
+        q: 'Is a boat with a mismatched HIN stolen?',
+        a: 'Not necessarily. Most mismatches are typos or missing characters. A plate that has been altered or removed, or a number that is completely different, is a reason to walk away and, if you suspect theft, give the HIN to local law enforcement.',
+      },
+      {
+        q: 'Where is the HIN on a pontoon boat?',
+        a: 'Pontoons with replaceable logs usually carry it on the aft crossbeam, near where the starboard pontoon attaches. Pontoons with a transom carry it on the starboard side of the transom like other boats.',
+      },
+      {
+        q: 'Does the engine serial number have to match the HIN?',
+        a: 'No. Outboards and inboards have their own serial numbers. They should match any engine paperwork or bill of sale, but they are never the same as the hull number.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'how-to-tell-if-a-boat-is-stolen', title: 'How to tell if a boat is stolen before you buy' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'sell-a-boat-without-a-title', title: 'Selling or buying a boat without a title' },
+    ],
+    sources: [
+      { name: '33 CFR 181.25: Hull identification number format', url: 'https://www.law.cornell.edu/cfr/text/33/181.25' },
+      { name: '33 CFR 181.29: Where the hull identification number is displayed', url: 'https://www.law.cornell.edu/cfr/text/33/181.29' },
+      { name: 'FLHSMV procedure: state-assigned vessel hull identification numbers', url: 'https://www.flhsmv.gov/pdf/proc/ves/vstl/vstl-39.pdf' },
+      { name: 'Wisconsin DNR: hull identification numbers', url: 'https://dnr.wisconsin.gov/permits/registrations/boat/hull.html' },
+    ],
+  },
+
   // ─────────────────────────────────────────────────────────────── lost title (FL)
   {
     slug: 'sell-a-boat-without-a-title',
