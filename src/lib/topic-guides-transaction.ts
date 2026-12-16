@@ -177,7 +177,7 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
     h1Accent: 'Your Options, Compared',
     description:
       'Who handles the paperwork in a private boat sale: doing it yourself, a documentation agent, a maritime attorney, a broker, escrow-only services, or a flat-fee online closing platform like BoatClosers.',
-    dateModified: DATE,
+    dateModified: '2026-12-16',
     intro:
       'A broker does two jobs: finding the buyer and closing the deal. In a private sale you already found each other, so the question is who runs the closing: the agreement, the deposit, the deadlines and the paperwork. Here are the real options.',
     sections: [
@@ -200,9 +200,10 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
         ],
       },
       {
-        h: 'A broker, just for the closing',
+        h: 'A broker or closing company, just for the closing',
         paras: [
           'Some brokers will close a deal they did not list, for a fee. Others offer escrow-only services. Ask exactly what the fee covers and who the broker represents.',
+          'Two examples with published prices, checked December 16, 2026: CloseMyBoat, a closing company whose escrow is held by a law firm, and Sea Yachts, a licensed Florida yacht brokerage that closes private sales of boats over 32 feet. Both charge 1.5% of the price, with a $300 minimum and a $3,000 maximum. Sea Yachts has the same owner as BoatClosers, but it is a separate service.',
         ],
       },
       {
@@ -238,6 +239,10 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { slug: 'broker-vs-boatclosers-vs-diy', title: 'Broker vs BoatClosers vs doing it yourself' },
       { slug: 'boat-escrow-for-private-sales', title: 'Boat escrow for private sales' },
       { slug: 'documents-needed-private-boat-sale', title: 'What documents you need to close a private boat sale' },
+    ],
+    links: [
+      { name: 'Sea Yachts closing service', url: 'https://seayachts.net/closing', note: 'a person runs the closing, boats over 32 feet, same owner as BoatClosers' },
+      { name: 'CloseMyBoat pricing', url: 'https://closemyboat.com/pricing' },
     ],
   },
 

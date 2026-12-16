@@ -117,6 +117,11 @@ export const FAQ_GROUPS: FaqGroup[] = [
         a: 'Whoever starts the deal pays the flat fee and controls the vessel details and terms. The other party joins free to review, add their information, and sign.',
       },
       {
+        id: 'person-to-handle-it',
+        q: 'Can a person just handle the closing for me?',
+        a: 'Yes, but that is a different service from BoatClosers. Sea Yachts, a licensed Florida yacht brokerage with the same owner as BoatClosers, closes private sales of boats over 32 feet for 1.5% of the price ($300 minimum, $3,000 maximum). It has its own agreement and you do not need a BoatClosers account: seayachts.net/closing. You can also hire an attorney, another broker or another closing company.',
+      },
+      {
         id: 'use-broker-or-attorney',
         q: 'Can I still use a broker or attorney if I want one?',
         a: "Yes. BoatClosers is built so you don't need one, but nothing stops you from bringing one in — for example, letting a licensed brokerage's trust account hold the escrow deposit, or having an attorney review the agreement before you sign. You run the deal and bring in whatever help you're comfortable with.",

@@ -1,6 +1,6 @@
 # CLAUDE.md: BoatClosers + My Boat Closing
 
-BoatClosers ($249 flat fee): a guided closing platform for private boat sales. Deal room with offers and counters, deposit and escrow (Escrow.com; optional Sea Yachts licensed escrow behind a preview switch), due diligence, 56 documents, e-signing, closing. Not a brokerage, never holds money.
+BoatClosers ($249 flat fee): a guided closing platform for private boat sales. Deal room with offers and counters, deposit and escrow (Escrow.com or another holder they pick), due diligence, 56 documents, e-signing, closing. Not a brokerage, never holds money.
 My Boat Closing ($29.99, myboatclosing.com, lives under /express in this app): simple buyer-run closings for smaller deals (usually under $50k, deposit under $1k). Free HIN check, state bill of sale, title signing help, ink signatures only, all 50 states.
 
 Stack: Next.js 15, React, TypeScript/JS, Supabase, Stripe, Resend email, Vercel crons (vercel.json).
@@ -30,7 +30,7 @@ Garry Chupurdy, solo founder and licensed Florida yacht broker. He's a beginner 
 | My Boat Logs ($39.99/yr ownership log) | boatclosers/MyBoatLogs | myboatlogs.com |
 | My Boat Listing (listing builder) | boatclosers/myboatlisting | myboatlisting.com |
 
-Apps hand a boat to each other with `?fromInspector=` links (see lib/handoff.ts where present). Sea Yachts (Garry's brokerage) is a different business: never mix it in.
+Apps hand a boat to each other with `?fromInspector=` links (see lib/handoff.ts where present). Sea Yachts (Garry's brokerage) is a different business: never mix it in. The one exception (Dec 16 2026) is a plain link to seayachts.net/closing for people who want a person to run the closing, always saying it has the same owner and is a separate service. The in-app Sea Yachts option in `src/lib/seaYachts.js` is shelved: don't switch it on.
 
 ## Hard rules
 
