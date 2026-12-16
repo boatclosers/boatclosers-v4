@@ -11,7 +11,7 @@ import VesselLookup from "./VesselLookup";
 import DocFinder from "./DocFinder";
 import HinInlineCheck from "./HinInlineCheck";
 import { emo, Icon } from "./Icon";
-import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost, seaYachtsBalance, seaYachtsOffered, PREVIEW_KEY } from "../lib/seaYachts";
+import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost, seaYachtsBalance, seaYachtsOffered, PREVIEW_KEY, SEA_YACHTS_CLOSING_URL } from "../lib/seaYachts";
 import GuidedStep from "./GuidedMode"; // GUIDED MODE
 import { DealCtx, useDealCtx, AssistantBar, AssistantDock } from "./DealAssistantAI"; // DEAL ASSISTANT
 import { FAQS } from "../lib/faqs";
@@ -8138,6 +8138,10 @@ export default function BoatClosers() {
                 <div style={{ fontSize:18, fontWeight:800, color:C.navy, fontFamily:FONT.serif, marginBottom:6 }}>Help &amp; Support</div>
                 <div style={{ fontSize:12.5, fontFamily:FONT.sans, color:C.slate, lineHeight:1.65, marginBottom:16 }}>
                   Having trouble, or a disagreement with the other party? Tell us what's going on and the BoatClosers team will help — we can explain the process, help both sides communicate, and review the issue. We're not a party to your deal and don't hold funds, and any refund request is reviewed case by case.
+                </div>
+                <div style={{ background:C.sandDark, border:`1px solid ${C.mist}`, borderRadius:8, padding:"11px 14px", marginBottom:16, fontSize:12.5, fontFamily:FONT.sans, color:C.slate, lineHeight:1.6 }}>
+                  <b style={{ color:C.navy }}>Rather have a person handle it?</b> Sea Yachts, a licensed Florida yacht brokerage with the same owner as BoatClosers, closes private sales of boats over 32 feet. It&rsquo;s a separate service with its own fee and agreement, and you don&rsquo;t have to use it.{" "}
+                  <a href={SEA_YACHTS_CLOSING_URL} target="_blank" rel="noopener" style={{ color:C.navy, fontWeight:700 }}>See how it works</a>
                 </div>
                 <label style={S.label}>What do you need help with?</label>
                 <select style={S.select} value={supportType} onChange={e=>setSupportType(e.target.value)}>

@@ -1,5 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// SEA YACHTS ESCROW & CLOSING — the one place to configure it.
+// SEA YACHTS ESCROW & CLOSING — the in-app version. SHELVED Dec 16 2026.
+// Garry's decision: keep Sea Yachts separate. Customers who want a person to run
+// the closing follow a link to seayachts.net/closing (SEA_YACHTS_CLOSING_URL).
+// Nothing in a BoatClosers deal is shared with Sea Yachts. Don't switch this on.
 // Plan: "Sea Yachts Escrow & Closing Plan" doc (Nov 2026).
 //
 // Sea Yachts LLC (a licensed Florida yacht brokerage owned by BoatClosers'
@@ -15,6 +18,8 @@
 //   3. License, phone, email and prices: done Dec 16 2026.
 //   4. Crime/fidelity insurance in place; confirm every wire by phone.
 // ─────────────────────────────────────────────────────────────────────────────
+
+export const SEA_YACHTS_CLOSING_URL = "https://seayachts.net/closing";
 
 export const SEA_YACHTS = {
   ENABLED: false,
@@ -106,8 +111,8 @@ export function seaYachtsBalance(t, price) {
   return c == null ? null : Math.max(0, c - SEA_YACHTS.creditPlatformFee);
 }
 
-// Owner preview: boatclosers.com/?preview=on shows Sea Yachts (and guided mode)
-// in that one browser while ENABLED is still false for everyone else.
+// Owner preview: boatclosers.com/?preview=on turns on guided mode in that one
+// browser. It no longer shows Sea Yachts.
 export const PREVIEW_KEY = "bc_preview";
 
 // Strict rule (Garry, Dec 2026): Sea Yachts only handles boats OVER 32 feet,
@@ -120,11 +125,10 @@ export function seaYachtsLengthOk(loa) {
   const ft = parseFloat(String(loa ?? "").replace(/[^0-9.]/g, ""));
   return Number.isFinite(ft) && ft > SEA_YACHTS_MIN_LENGTH_FT;
 }
-// Shown to this boat? (switched on or owner preview) AND over 32 ft.
+// Shown to this boat? Switched on AND over 32 ft.
 export function seaYachtsOffered(loa) {
   return seaYachtsVisible() && seaYachtsLengthOk(loa);
 }
 export function seaYachtsVisible() {
-  if (SEA_YACHTS.ENABLED) return true;
-  try { return typeof window !== "undefined" && window.localStorage.getItem(PREVIEW_KEY) === "1"; } catch (e) { return false; }
+  return SEA_YACHTS.ENABLED;
 }
