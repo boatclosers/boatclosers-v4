@@ -26,7 +26,7 @@ export const SEA_YACHTS = {
 
   legalName: "Sea Yachts LLC",
   broker: "Garry Chupurdy Jr.",
-  licenseNumber: "EBK 7119",  // shown beside the Verify link; same number as on seayachts.net
+  licenseNumber: "EBK 7110",  // shown beside the Verify link; same number as on seayachts.net
   // Kept in parts so bots that scrape sites for phone numbers can't read it (same as seayachts.net).
   phone: ["786", "406", "9904"].join("-"),
   email: "Garry@SeaYachts.net",
@@ -63,7 +63,7 @@ export const SEA_YACHTS = {
   // each person's agreement.
   switchVersion: "2026-12-16",
   switchTerms: [
-    "For the money and the closing on this boat, you become a customer of Sea Yachts LLC, a licensed Florida yacht brokerage (License EBK 7119). Your offers, documents and signatures stay on BoatClosers.",
+    "For the money and the closing on this boat, you become a customer of Sea Yachts LLC, a licensed Florida yacht brokerage (License EBK 7110). Your offers, documents and signatures stay on BoatClosers.",
     "Sea Yachts and BoatClosers have the same owner. You don't have to use Sea Yachts. You can pick Escrow.com, an attorney or another licensed broker instead.",
     "Sea Yachts is neutral. It holds the money and runs the closing for both of you. It doesn't represent, negotiate for or advise either side.",
     "The fee is 1.5% of the sale price, $300 minimum and $3,000 maximum. The $249 paid to BoatClosers counts toward it. Taxes, state fees and add-ons are extra.",
