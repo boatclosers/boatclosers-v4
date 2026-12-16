@@ -5659,7 +5659,26 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
           <div style={{ fontSize:15, fontWeight:800, color:C.green, marginBottom:4 }}>{emo("🔒")} Deal Finalized &amp; Closed</div>
           <div style={{ fontSize:12.5, color:C.slate, lineHeight:1.7 }}>This deal is locked. All terms, documents, and signatures are final and can no longer be changed. Keep or print your copies for your records.</div>
         </div>
-      ) : (
+      ) : null}
+      {dealFinalized && isBuyer && (() => {
+        // The buyer just became the owner: offer the free Hurricane Plan with the boat filled in.
+        const q = new URLSearchParams({ utm_source: "boatclosers", utm_medium: "deal-closed" });
+        if (vessel.hin) q.set("hin", vessel.hin);
+        if (vessel.name) q.set("name", vessel.name);
+        if (vessel.year) q.set("year", String(vessel.year));
+        if (vessel.make) q.set("make", vessel.make);
+        if (vessel.model) q.set("model", vessel.model);
+        if (vessel.loa) q.set("length", String(vessel.loa));
+        return (
+          <div style={{ background:"#fff", border:`1px solid ${C.brass}`, borderRadius:8, padding:"16px 18px", marginTop:14, fontFamily:FONT.sans }}>
+            <div style={{ fontSize:10.5, fontWeight:800, letterSpacing:"0.12em", color:C.brass }}>FREE FOR NEW OWNERS</div>
+            <div style={{ fontSize:15, fontWeight:800, color:C.navy, margin:"4px 0 6px" }}>Congratulations on the boat. Now make its hurricane plan.</div>
+            <div style={{ fontSize:12.5, color:C.slate, lineHeight:1.7, marginBottom:12 }}>Many insurers and lenders ask for a written storm plan. The free BoatClosers Hurricane Plan builds one for {vessel.name ? `“${vessel.name}”` : "your new boat"} in about 10 minutes: timed storm checklists, a report for your insurer, lender or marina, and a damage record if the worst happens. Your boat&rsquo;s details carry over.</div>
+            <a href={`https://www.boatclosers.com/hurricane-plan/start?${q.toString()}`} style={{ ...S.btnBrass, display:"inline-block", textDecoration:"none", fontSize:13.5, fontWeight:800, padding:"11px 20px" }}>Make my free hurricane plan</a>
+          </div>
+        );
+      })()}
+      {dealFinalized ? null : (
         <div style={{ marginTop:"1.5rem" }}>
           <div style={{ background:C.sandDark, border:`1px solid ${C.brass}`, borderRadius:8, padding:"14px 16px", marginBottom:14, fontFamily:FONT.sans }}>
             <div style={{ fontSize:13, fontWeight:800, color:C.navy, marginBottom:4 }}>{amInitiator ? "Ready to close this deal?" : "Waiting on the other party to finalize"}</div>

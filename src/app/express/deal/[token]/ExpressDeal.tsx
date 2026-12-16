@@ -1335,6 +1335,15 @@ export default function ExpressDeal({ token }: { token: string }) {
                 cta="Start a 14-day free trial"
                 external
               />
+              <ProductCard
+                label="FREE FOR NEW OWNERS"
+                name="Hurricane Plan"
+                price="Free"
+                text="Many insurers and lenders ask for a written storm plan. Build one for your new boat in about 10 minutes: timed storm checklists, a report for your insurer, lender or marina, and a damage record if the worst happens. Your HIN carries over."
+                href={`https://www.boatclosers.com/hurricane-plan/start?${new URLSearchParams({ utm_source: 'myboatclosing', utm_medium: 'deal-done', ...(deal.items?.boat?.hin ? { hin: String(deal.items.boat.hin) } : {}), ...(deal.items?.boat?.description ? { name: String(deal.items.boat.description) } : {}) }).toString()}`}
+                cta="Make my free hurricane plan"
+                external
+              />
             </>
           ) : (
             <>
