@@ -67,6 +67,7 @@ const BOATCLOSERS = `# BoatClosers
 ## Guides
 
 - [How to Sell a Boat Privately Without a Broker](https://www.boatclosers.com/guides/sell-a-boat-without-a-broker)
+- [How to Buy a Boat Without a Broker: A Step-by-Step Closing Guide](https://www.boatclosers.com/guides/buy-a-boat-without-a-broker)
 - [How to Negotiate a Private Boat Purchase](https://www.boatclosers.com/guides/how-to-negotiate-boat-purchase)
 - [What a Marine Survey Covers and What It Costs](https://www.boatclosers.com/guides/marine-survey-what-it-covers)
 - [What to Do When a Boat Survey Comes Back Bad](https://www.boatclosers.com/guides/boat-survey-came-back-bad)
