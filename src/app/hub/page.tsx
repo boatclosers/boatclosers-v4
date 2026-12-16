@@ -8,11 +8,13 @@ import { INSPECTOR, CHECKS, BOATCLOSERS, CLOSING, LOGS, LISTING, HURRICANE, type
 
 const URL = 'https://www.boatclosers.com/hub'
 const TITLE = 'Buy, Own and Sell a Boat Without a Broker | The BoatClosers Apps'
+// The site layout adds " · BoatClosers" to this one, so it stays short enough for Google.
+const SEARCH_TITLE = 'Buy, Own and Sell a Boat Without a Broker'
 const DESC =
   'Check a used boat before the survey, close the deal for a flat fee, keep the boat’s records, and sell it with a listing that works. The BoatClosers apps, built by a licensed yacht broker.'
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: SEARCH_TITLE,
   description: DESC,
   alternates: { canonical: URL },
   openGraph: {
