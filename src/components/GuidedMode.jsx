@@ -13,7 +13,8 @@ import { useState, useEffect, useRef } from "react";
 import { FONT } from "../lib/theme";
 import HinInlineCheck from "./HinInlineCheck";
 import { useVoice, spokenToNumber } from "./useVoice";
-import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost } from "../lib/seaYachts";
+import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost, seaYachtsBalance } from "../lib/seaYachts";
+import SeaYachtsSwitch from "./SeaYachtsSwitch";
 
 const K = {
   navy: "#08152e", brass: "#b8863a", brassText: "#8a6224", paper: "#fffdf9",
@@ -200,8 +201,9 @@ function offerQuestions(p) {
       why: "Most people pick Escrow.com: it's licensed, online, and charges on the deposit only, not the boat's price. Want a real licensed person you can call? Pick a broker or an attorney. Sending straight to the seller is the least protected.",
       options: opts.map((o) => [o.id, o.label, o.sub]),
       value: n.escrowPath || "", onChange: (val) => set({ escrowPath: val }),
-      required: true, valid: () => !!n.escrowPath && n.escrowPath !== "none", error: "Pick who holds the deposit.",
-      after: holder && holder.sea ? <SeaYachtsPanel price={offer} /> : null },
+      required: true, valid: () => !!n.escrowPath && n.escrowPath !== "none" && (n.escrowPath !== "sea_yachts" || n.seaYachtsOk === SEA_YACHTS.switchVersion),
+      error: n.escrowPath === "sea_yachts" ? "Tick the box to agree to the Sea Yachts terms, or pick someone else." : "Pick who holds the deposit.",
+      after: holder && holder.sea ? <><SeaYachtsPanel price={offer} /><SeaYachtsSwitch price={offer} agreed={n.seaYachtsOk === SEA_YACHTS.switchVersion} onChange={(on) => set({ seaYachtsOk: on ? SEA_YACHTS.switchVersion : "" })} /></> : null },
     { id: "dd", sec: "Your offer", kind: "choice", title: "How many days do you want to inspect the boat?",
       help: "Your window for a survey and sea trial. If something's wrong, you can walk away with your deposit.",
       why: "Broker tip: 10 days is typical. Book your surveyor before you send the offer so the clock doesn't run out on you.",
@@ -250,7 +252,7 @@ function SeaYachtsPanel({ price }) {
           );
         })}
       </div>
-      <div style={{ fontSize: 13, color: K.slate, marginTop: 10, lineHeight: 1.5 }}>Charged by Sea Yachts, on top of the $249 BoatClosers fee. You both sign a short Sea Yachts agreement before any money moves.</div>
+      <div style={{ fontSize: 13, color: K.slate, marginTop: 10, lineHeight: 1.5 }}>Charged by Sea Yachts. The $249 BoatClosers fee counts toward it{Number(price) > 0 ? `, so ${usd(seaYachtsBalance(SEA_YACHTS.tiers[0], price))} would be left to pay` : ""}. You both sign a short Sea Yachts agreement before any money moves.</div>
       <button type="button" onClick={() => setOpen(!open)} style={{ border: 0, background: "transparent", padding: "10px 0 4px", fontSize: 13.5, fontWeight: 600, color: K.brassText, cursor: "pointer", fontFamily: FONT.sans }}>
         {open ? "Hide the details" : "Add-ons, disclaimers and license"}
       </button>

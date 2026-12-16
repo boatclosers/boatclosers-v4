@@ -11,13 +11,14 @@ import VesselLookup from "./VesselLookup";
 import DocFinder from "./DocFinder";
 import HinInlineCheck from "./HinInlineCheck";
 import { emo, Icon } from "./Icon";
-import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost, seaYachtsOffered, PREVIEW_KEY } from "../lib/seaYachts";
+import { SEA_YACHTS, seaYachtsTierPrice, seaYachtsTierCost, seaYachtsBalance, seaYachtsOffered, PREVIEW_KEY } from "../lib/seaYachts";
 import GuidedStep from "./GuidedMode"; // GUIDED MODE
 import { DealCtx, useDealCtx, AssistantBar, AssistantDock } from "./DealAssistantAI"; // DEAL ASSISTANT
 import { FAQS } from "../lib/faqs";
 import HomeLanding from "./HomeLanding";
 import { trackPurchase } from "../lib/track";
 import { trackStep } from "../lib/funnel";
+import SeaYachtsSwitch from "./SeaYachtsSwitch";
 import WatchVideo from "./WatchVideo";
 import { FONT } from "../lib/theme";
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1798,6 +1799,10 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
   // Where the deposit is held is the buyer's call and the seller's to accept —
   // not something to pre-pick. Blank until chosen; the offer won't send without it.
   const [escrowPath, setEscrowPath] = useState(data.escrowPath || "");
+  // Sea Yachts is opt-in: the buyer agrees to the switch terms when picking it, and
+  // each side agrees again before signing (see SeaYachtsSwitch).
+  const seaOk = data?.seaYachtsOk === SEA_YACHTS.switchVersion;
+  const [paSeaOk, setPaSeaOk] = useState(false);
   // Optional: put the unrepresented-buyer request in writing with the offer, so it
   // is on the record rather than a phone call neither side remembers the same way.
   const [askCoBroke, setAskCoBroke] = useState(!!data.askCoBroke);
@@ -1866,8 +1871,11 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
   const needsEscrowPath = !!(inclDepositTerms && escrowPath !== "none" && escrowPct !== "" && escrowPct !== "0" && !escrowPath);
   // Every term the buyer is meant to CHOOSE must actually be chosen before the
   // offer goes out. Nothing here is pre-decided, so nothing can be sent by accident.
+  // A seller counters the price only and agrees at signing, so this is the buyer's.
+  const needsSeaOk = !!(myRole !== "seller" && inclDepositTerms && escrowPath === "sea_yachts" && !seaOk);
   const offerBlocked = !offerAmt
     || needsEscrowPath
+    || needsSeaOk
     || (inclContingencies && localContingencies.length === 0 && !cashWaived)
     || closingTooEarly;
   const [messages, setMessages] = useState(data.messages || [
@@ -1995,6 +2003,7 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
     const fromRole = myRole === "seller" ? "seller" : "buyer";
     if (closingTooEarly) return;
     if (needsEscrowPath) return;
+    if (needsSeaOk) return;
     if (inclContingencies && localContingencies.length === 0 && !cashWaived) return;
     const deposit = Math.round(amt*Number(escrowPct||0)/100);
     // A seller counters the PRICE only. Everything else on the offer is the
@@ -2155,10 +2164,15 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
     // the button is already disabled on a mismatch, but never let a bad sig through.
     const myPartyName = myRole === "buyer" ? parties.buyer?.name : parties.seller?.name;
     if (!sigMatchesName(myName, myPartyName)) return;
+    const _of = offers.find(o => o.id === offerId);
+    const _sea = _of?.escrowPath === "sea_yachts" && Number(_of?.deposit) > 0;
+    if (_sea && !paSeaOk) return;
     const _st = signedStamp();
     const patch = myRole === "buyer"
       ? { paBuyerSig: myName, paBuyerDisc: true, paBuyerDate: today(), paBuyerAt: _st.at, paBuyerWhen: _st.when }
       : { paSellerSig: myName, paSellerDisc: true, paSellerDate: today(), paSellerAt: _st.at, paSellerWhen: _st.when };
+    // Keep a record of who agreed to switch to Sea Yachts, when, and to which wording.
+    if (_sea) patch[myRole === "buyer" ? "seaYachtsBuyer" : "seaYachtsSeller"] = { name: myName, at: _st.at, terms: SEA_YACHTS.switchVersion };
     setOffers(o => {
       const updated = o.map(of => of.id===offerId ? {...of, ...patch} : of);
       setData(d => ({ ...d, offers: updated }));
@@ -2480,6 +2494,8 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
   // ── PURCHASE AGREEMENT MODAL ─────────────────────────────────────────────
   if (paModal) {
     const esc = escLabel(paModal.escrowPath);
+    const paNeedsSea = paModal.escrowPath === "sea_yachts" && Number(paModal.deposit) > 0;
+    const seaSignOk = !paNeedsSea || paSeaOk;
     const live = offers.find(o => o.id===paModal.id) || paModal;
     const buyerSigned = !!(live.paBuyerSig && live.paBuyerDisc);
     const sellerSigned = !!(live.paSellerSig && live.paSellerDisc);
@@ -2591,6 +2607,7 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
                   <div style={{ fontSize:13, fontFamily:FONT.sans, color:C.green, fontWeight:700 }}>✓ Signed — {live.paBuyerSig}{live.paBuyerWhen ? <span style={{ display:"block", fontSize:10.5, fontWeight:400, color:C.slate, marginTop:2 }}>{live.paBuyerWhen}</span> : null}</div>
                 ) : iAmBuyer ? (
                   <>
+                    {paNeedsSea && <div style={{ marginBottom:12 }}><SeaYachtsSwitch price={paModal.amount} agreed={paSeaOk} onChange={setPaSeaOk} /></div>}
                     <label style={{ display:"flex", gap:8, fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:10, cursor:"pointer", alignItems:"flex-start" }}>
                       <input type="checkbox" checked={paBuyerDisc} onChange={e=>setPaBuyerDisc(e.target.checked)} style={{ marginTop:1, accentColor:C.navy, flexShrink:0 }} />
                       I have read and agree to all terms above
@@ -2600,7 +2617,7 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
                     {parties.buyer?.name && paBuyerName.trim() && !sigMatchesName(paBuyerName, parties.buyer.name) && (
                       <div style={{ fontSize:11.5, color:C.red, fontFamily:FONT.sans, fontWeight:700, marginTop:5, lineHeight:1.5 }}>Your signature must match the buyer name on this deal: <b>{parties.buyer.name}</b>. To change it, update the buyer name in the Parties step.</div>
                     )}
-                    <button style={{ ...S.btnBrass, width:"100%", marginTop:10, fontSize:13, padding:"9px", opacity:(paBuyerName.trim()&&paBuyerDisc&&sigMatchesName(paBuyerName, parties.buyer?.name))?1:0.4 }} disabled={!(paBuyerName.trim()&&paBuyerDisc&&sigMatchesName(paBuyerName, parties.buyer?.name))} onClick={()=>signMyLine(paModal.id)}>Sign as buyer</button>
+                    <button style={{ ...S.btnBrass, width:"100%", marginTop:10, fontSize:13, padding:"9px", opacity:(paBuyerName.trim()&&seaSignOk&&paBuyerDisc&&sigMatchesName(paBuyerName, parties.buyer?.name))?1:0.4 }} disabled={!(paBuyerName.trim()&&seaSignOk&&paBuyerDisc&&sigMatchesName(paBuyerName, parties.buyer?.name))} onClick={()=>signMyLine(paModal.id)}>Sign as buyer</button>
                   </>
                 ) : (
                   <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.slate, fontStyle:"italic" }}>⏳ Awaiting the buyer's signature</div>
@@ -2612,6 +2629,7 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
                   <div style={{ fontSize:13, fontFamily:FONT.sans, color:C.green, fontWeight:700 }}>✓ Signed — {live.paSellerSig}{live.paSellerWhen ? <span style={{ display:"block", fontSize:10.5, fontWeight:400, color:C.slate, marginTop:2 }}>{live.paSellerWhen}</span> : null}</div>
                 ) : !iAmBuyer ? (
                   <>
+                    {paNeedsSea && <div style={{ marginBottom:12 }}><SeaYachtsSwitch price={paModal.amount} agreed={paSeaOk} onChange={setPaSeaOk} /></div>}
                     <label style={{ display:"flex", gap:8, fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:10, cursor:"pointer", alignItems:"flex-start" }}>
                       <input type="checkbox" checked={paSellerDisc} onChange={e=>setPaSellerDisc(e.target.checked)} style={{ marginTop:1, accentColor:C.navy, flexShrink:0 }} />
                       I have read and agree to all terms above
@@ -2621,7 +2639,7 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
                     {parties.seller?.name && paSellerName.trim() && !sigMatchesName(paSellerName, parties.seller.name) && (
                       <div style={{ fontSize:11.5, color:C.red, fontFamily:FONT.sans, fontWeight:700, marginTop:5, lineHeight:1.5 }}>Your signature must match the seller name on this deal: <b>{parties.seller.name}</b>. To change it, update the seller name in the Parties step.</div>
                     )}
-                    <button style={{ ...S.btnBrass, width:"100%", marginTop:10, fontSize:13, padding:"9px", opacity:(paSellerName.trim()&&paSellerDisc&&sigMatchesName(paSellerName, parties.seller?.name))?1:0.4 }} disabled={!(paSellerName.trim()&&paSellerDisc&&sigMatchesName(paSellerName, parties.seller?.name))} onClick={()=>signMyLine(paModal.id)}>Sign as seller</button>
+                    <button style={{ ...S.btnBrass, width:"100%", marginTop:10, fontSize:13, padding:"9px", opacity:(paSellerName.trim()&&seaSignOk&&paSellerDisc&&sigMatchesName(paSellerName, parties.seller?.name))?1:0.4 }} disabled={!(paSellerName.trim()&&seaSignOk&&paSellerDisc&&sigMatchesName(paSellerName, parties.seller?.name))} onClick={()=>signMyLine(paModal.id)}>Sign as seller</button>
                   </>
                 ) : (
                   <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.slate, fontStyle:"italic" }}>⏳ Awaiting the seller's signature</div>
@@ -3112,6 +3130,9 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
             Choose this first. Who holds the money affects what it costs to hold &mdash; which is worth knowing before you settle on an amount.
           </div>
           <EscrowSelector price={Number(offerAmt||0)} loa={vessel?.loa} value={escrowPath} onChange={(v)=>{ setEscrowPath(v); if (v === "none") { setEscrowPct("0"); setCustomMode(false); } }} depositAmt={Math.round(Number(offerAmt||0)*Number(escrowPct)/100)} />
+          {escrowPath==="sea_yachts" && myRole !== "seller" && (
+            <SeaYachtsSwitch price={Number(offerAmt||0)} agreed={seaOk} onChange={(on)=>setData(d=>({ ...d, seaYachtsOk: on ? SEA_YACHTS.switchVersion : "" }))} />
+          )}
           {escrowPath==="escrow_com" && (
             <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginTop:6, lineHeight:1.5 }}>Opening Escrow.com launches a new tab. Everything above is already saved, so you can set it up there and come back to send your offer.</div>
           )}
@@ -3229,6 +3250,7 @@ function StepNegotiateTerms({ vessel, parties, data, setData, myRole, amInitiato
             {emo("⚠")} Before you send, please {[
               !offerAmt && "enter your offer price",
               needsEscrowPath && "choose where the deposit will be held",
+              needsSeaOk && "agree to the Sea Yachts terms, or choose another way to hold the deposit",
               (inclContingencies && localContingencies.length===0 && !cashWaived) && "choose your contingencies, or use the cash-offer option to waive them all",
               closingTooEarly && "set a closing date after due diligence ends",
             ].filter(Boolean).join(", and ")}.
@@ -3677,13 +3699,13 @@ function EscrowSelector({ value, onChange, depositAmt, price, loa }) {
                   </div>
                 );
               })}
-              <div style={{ marginTop:8 }}>Separate from the $249 BoatClosers fee. You choose the tier when you both sign the Sea Yachts agreement.</div>
+              <div style={{ marginTop:8 }}>The $249 BoatClosers fee counts toward this{Number(price) > 0 ? <>, so <b style={{ color:C.navy }}>{fmt(seaYachtsBalance(SEA_YACHTS.tiers[0], price))}</b> would be left to pay Sea Yachts on this offer</> : null}. You agree on it when you both sign the Sea Yachts agreement.</div>
               <details style={{ marginTop:8 }}>
                 <summary style={{ cursor:"pointer", fontWeight:600, color:C.navy }}>Optional add-ons</summary>
                 {SEA_YACHTS.addOns.map(([a,b])=>(
                   <div key={a} style={{ display:"flex", justifyContent:"space-between", gap:10, padding:"4px 0" }}><span>{a}</span><span style={{ color:C.navy, whiteSpace:"nowrap" }}>{b}</span></div>
                 ))}
-                <div style={{ marginTop:4 }}>Not included in any tier: sales tax and state fees (passed through exactly), survey and haul-out costs.</div>
+                <div style={{ marginTop:4 }}>Not included: sales tax and state fees (passed through exactly), survey and haul-out costs.</div>
               </details>
               <details style={{ marginTop:6 }}>
                 <summary style={{ cursor:"pointer", fontWeight:600, color:C.navy }}>Please read: how Sea Yachts works</summary>

@@ -12,7 +12,7 @@
 //      release, boats under 32 ft in the trust account, money-transmitter
 //      rules, ownership disclosure, these disclaimers, the Terms.
 //   2. Tax confirmation (collect vs. waiver when holding the full closing).
-//   3. Fill in licenseNumber, phone and email; confirm the prices below.
+//   3. License, phone, email and prices: done Dec 16 2026.
 //   4. Crime/fidelity insurance in place; confirm every wire by phone.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -21,36 +21,26 @@ export const SEA_YACHTS = {
 
   legalName: "Sea Yachts LLC",
   broker: "Garry Chupurdy Jr.",
-  licenseNumber: "",          // e.g. "BK0000000" — shown beside the Verify link
-  phone: "",                  // shown so people can call a real person
-  email: "",
+  licenseNumber: "EBK 7119",  // shown beside the Verify link; same number as on seayachts.net
+  // Kept in parts so bots that scrape sites for phone numbers can't read it (same as seayachts.net).
+  phone: ["786", "406", "9904"].join("-"),
+  email: "Garry@SeaYachts.net",
   replyPromise: "within one business day",
 
   // Florida DBPR public license lookup.
   verifyUrl: "https://www.myfloridalicense.com/portalsearches/VerifyLicensee",
 
-  // Suggested starting prices from the plan — not final until Garry confirms.
+  // Garry, Dec 16 2026: match CloseMyBoat's published price (closemyboat.com/pricing:
+  // 1.5% of the sale price, $300 minimum, $3,000 maximum). The $249 already paid
+  // for BoatClosers counts toward it, so the customer's total is the same.
+  creditPlatformFee: 249,
   tiers: [
     {
-      id: "deposit",
-      name: "Deposit only",
-      flat: 395,
+      id: "closing",
+      name: "Escrow and closing",
+      pct: 1.5, min: 300, cap: 3000,
       covers:
-        "We hold the earnest-money deposit in our trust account and release it under your signed agreement. Best when your lender pays the seller directly.",
-    },
-    {
-      id: "financed",
-      name: "Financed closing",
-      pct: 1, min: 995,
-      covers:
-        "We hold the deposit while your loan is approved, work the lender's checklist (signed agreement, title, survey, insurance naming the lender), coordinate the lender's funds and any payoff of the seller's loan, and run the closing.",
-    },
-    {
-      id: "cash",
-      name: "Cash closing",
-      pct: 1.25, min: 1250, cap: 5000,
-      covers:
-        "We hold the deposit and the full purchase payment, pay off any loan on the boat, handle the sales tax, release the funds at closing and give you both an itemized closing statement.",
+        "We hold the deposit in our trust account, work with your lender if there is one, pay off any loan on the boat, release the funds at closing and give you both an itemized closing statement.",
     },
   ],
 
@@ -63,8 +53,20 @@ export const SEA_YACHTS = {
     ["Deposit held more than 60 days", "$50 per month"],
   ],
 
+  // What a customer agrees to when they switch from BoatClosers to Sea Yachts for
+  // a closing. Change the version whenever the wording changes: it is saved with
+  // each person's agreement.
+  switchVersion: "2026-12-16",
+  switchTerms: [
+    "For the money and the closing on this boat, you become a customer of Sea Yachts LLC, a licensed Florida yacht brokerage (License EBK 7119). Your offers, documents and signatures stay on BoatClosers.",
+    "Sea Yachts and BoatClosers have the same owner. You don't have to use Sea Yachts. You can pick Escrow.com, an attorney or another licensed broker instead.",
+    "Sea Yachts is neutral. It holds the money and runs the closing for both of you. It doesn't represent, negotiate for or advise either side.",
+    "The fee is 1.5% of the sale price, $300 minimum and $3,000 maximum. The $249 paid to BoatClosers counts toward it. Taxes, state fees and add-ons are extra.",
+    "It only happens if the buyer and the seller both agree. No money is sent until you both sign the Sea Yachts escrow and closing agreement and confirm the payment instructions by phone.",
+  ],
+
   disclaimers: [
-    "Sea Yachts LLC is owned by BoatClosers' founder. Its fee is separate from the $249 BoatClosers fee.",
+    "Sea Yachts LLC is owned by BoatClosers' founder. Its fee is separate, and the $249 you paid BoatClosers counts toward it.",
     "Sea Yachts acts as a neutral, limited-scope broker for both of you: it holds the money and runs the closing, and does not negotiate for or advise either side.",
     "Funds are held only under the signed Sea Yachts escrow & closing agreement and released only as it says, or on joint written instructions. If you disagree about the money, it stays put until you both agree in writing or a court decides.",
     "Sales tax is a state tax, not our fee. We either collect and pay it to Florida for you, or you sign a waiver confirming you'll pay it when you title or register the boat with your county tax collector.",
@@ -96,6 +98,12 @@ export function seaYachtsTierCost(t, price) {
   if (t.min != null) c = Math.max(c, t.min);
   if (t.cap != null) c = Math.min(c, t.cap);
   return c;
+}
+
+// What's still owed to Sea Yachts after the $249 BoatClosers fee is counted.
+export function seaYachtsBalance(t, price) {
+  const c = seaYachtsTierCost(t, price);
+  return c == null ? null : Math.max(0, c - SEA_YACHTS.creditPlatformFee);
 }
 
 // Owner preview: boatclosers.com/?preview=on shows Sea Yachts (and guided mode)
