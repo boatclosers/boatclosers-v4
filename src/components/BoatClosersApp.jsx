@@ -17,6 +17,7 @@ import { DealCtx, useDealCtx, AssistantBar, AssistantDock } from "./DealAssistan
 import { FAQS } from "../lib/faqs";
 import HomeLanding from "./HomeLanding";
 import { trackPurchase } from "../lib/track";
+import { trackStep } from "../lib/funnel";
 import WatchVideo from "./WatchVideo";
 import { FONT } from "../lib/theme";
 // ─────────────────────────────────────────────────────────────────────────────
@@ -5884,7 +5885,7 @@ function HandoffWelcome({ info, onSignup, onLogin, onLearnMore }) {
   );
 }
 
-function AuthScreen({ onAuth, prefillEmail, notice, defaultMode, defaultRole, onHome }) {
+function AuthScreen({ onAuth, prefillEmail, notice, defaultMode, defaultRole, onHome, signingIn }) {
   const [mode, setMode] = useState(defaultMode || "signup");
   const [role, setRole] = useState(defaultRole || null);
   const [name, setName] = useState("");
@@ -5892,6 +5893,13 @@ function AuthScreen({ onAuth, prefillEmail, notice, defaultMode, defaultRole, on
   const [pw, setPw] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Count new visitors who reach the Create Account form. People signing in, or
+  // coming back through a deal link (they get a notice), aren't new visitors.
+  useEffect(() => {
+    if (mode === "signup" && !notice && !signingIn) trackStep("signup_viewed", defaultRole);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const canSubmit = mode==="login" ? (email && pw) : (role && name && email && pw);
 
@@ -5915,6 +5923,7 @@ function AuthScreen({ onAuth, prefillEmail, notice, defaultMode, defaultRole, on
         setLoading(false);
         return;
       }
+      if (mode === "signup") trackStep("signup_completed", role);
       onAuth({
         name: result.user.fullName || name || email,
         email: result.user.email,
@@ -6547,6 +6556,7 @@ export default function BoatClosers() {
   const [myDeals, setMyDeals] = useState([]);
   const [myDealsLoading, setMyDealsLoading] = useState(false);
   const [authRole, setAuthRole] = useState(null);
+  const signingInRef = useRef(false); // tapped "Sign in" on the homepage, not a Start button
   const [authMode, setAuthMode] = useState(null); // "login" when they tap "I already have an account"
   const [handoffInfo, setHandoffInfo] = useState(null); // boat coming from My Boat Listing / My Boat Inspector
   const [stripeReturn, setStripeReturn] = useState(null);
@@ -7651,7 +7661,7 @@ export default function BoatClosers() {
   // <html> before paint when a session or link parameters exist, which shows
   // the loading overlay and hides the homepage, so signed-in users never see
   // it flash. Visitors with nothing to restore just see the homepage.
-  const landingEl = <Landing onStart={(r)=>{ if(r==="buyer"||r==="seller") setAuthRole(r); setScreen("auth"); }} onLegal={(p)=>setScreen(p)}/>;
+  const landingEl = <Landing onStart={(r)=>{ signingInRef.current = r==="signin"; if(r!=="signin") trackStep("start_clicked", r); if(r==="buyer"||r==="seller") setAuthRole(r); setScreen("auth"); }} onLegal={(p)=>setScreen(p)}/>;
   if (booting) {
     return (
       <>
@@ -7691,7 +7701,7 @@ export default function BoatClosers() {
   if (screen==="terms") return withFooter(<LegalScreen page="terms" onBack={()=>setScreen("landing")} />);
   if (screen==="privacy") return withFooter(<LegalScreen page="privacy" onBack={()=>setScreen("landing")} />);
   if (screen==="handoff") return withFooter(<HandoffWelcome info={handoffInfo} onSignup={()=>{ setAuthMode("signup"); setScreen("auth"); }} onLogin={()=>{ setAuthMode("login"); setScreen("auth"); }} onLearnMore={()=>setScreen("landing")} />);
-  if (screen==="auth") return withFooter(<AuthScreen onAuth={handleAuth} onHome={()=>setScreen("landing")} prefillEmail={deepLink?.email} notice={deepLink ? (deepLink.expired ? (deepLink.email ? `Your sign-in expired. Sign in as ${deepLink.email} to get back to your deal.` : "Your sign-in expired. Sign in to get back to your deal.") : (deepLink.email ? `Sign in as ${deepLink.email} to review this deal.` : "Sign in to open your deal.")) : null} defaultMode={deepLink ? "login" : (authMode || "signup")} defaultRole={authRole} />);
+  if (screen==="auth") return withFooter(<AuthScreen signingIn={signingInRef.current} onAuth={handleAuth} onHome={()=>setScreen("landing")} prefillEmail={deepLink?.email} notice={deepLink ? (deepLink.expired ? (deepLink.email ? `Your sign-in expired. Sign in as ${deepLink.email} to get back to your deal.` : "Your sign-in expired. Sign in to get back to your deal.") : (deepLink.email ? `Sign in as ${deepLink.email} to review this deal.` : "Sign in to open your deal.")) : null} defaultMode={deepLink ? "login" : (authMode || "signup")} defaultRole={authRole} />);
   if (screen==="deal" && showWelcome) return withFooter(<Welcome name={user?.name} role={myDealRole || user?.role} onStart={()=>{ try { if (user?.userId) localStorage.setItem("bc_intro_seen_" + user.userId, "1"); } catch (e) {} setShowWelcome(false); try { window.scrollTo({ top:0 }); } catch (e) {} }} onSignOut={handleSignOut} />);
 
   return (
