@@ -116,7 +116,7 @@ function DealRoom() {
 }
 
 type Props = {
-  onStart: (role?: 'buyer' | 'seller') => void
+  onStart: (role?: 'buyer' | 'seller' | 'signin') => void
   onDocFinder: () => void
   docCount: number
   faqs: [string, string][]
@@ -196,7 +196,7 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
             <a href="/buyers-guide" className="bc-hide-sm">Buyer’s guide</a>
             <a href="/sellers-guide" className="bc-hide-sm">Seller’s guide</a>
             <a href="/guides">Guides</a>
-            <button onClick={() => onStart()} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', borderRadius: 8, padding: '10px 16px', fontFamily: F.sans, fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>
+            <button onClick={() => onStart('signin')} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', borderRadius: 8, padding: '10px 16px', fontFamily: F.sans, fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>
               Sign in
             </button>
           </div>
