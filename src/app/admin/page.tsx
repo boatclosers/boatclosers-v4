@@ -722,6 +722,7 @@ function MbiPanel({ pw, Stat }: any) {
   const [msg, setMsg] = useState<any>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [f, setF] = useState('all')
+  const [free, setFree] = useState<any>(null)
   const call = async (action: string, boatId = '') => {
     const r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: sessionStorage.getItem('bc_admin') || pw, action, boatId }) })
@@ -741,6 +742,13 @@ function MbiPanel({ pw, Stat }: any) {
     setMsg(j.ok ? { ok: true, text: j.done || 'Done' } : { ok: false, text: j.error || 'Failed' })
     setBusy(''); if (j.ok) load()
   }
+  const makeFree = async () => {
+    setBusy('free'); setFree(null)
+    const j = await call('mbiFreeCode')
+    setFree(j.ok && j.code ? { code: j.code, days: j.days } : { error: j.error || 'Could not make a code. Try again.' })
+    setBusy('')
+  }
+  const freeText = free?.code ? `Here's a free My Boat Inspector walkthrough for your boat. Go to myboatinspector.com, start your boat, tap "Have a code?" and enter ${free.code}. It works once, within ${free.days} days.` : ''
   const t = d?.totals || {}
   const rows: any[] = (d?.inspections || []).filter((r: any) => f === 'paid' ? r.paid : f === 'unpaid' ? !r.unlocked : f === 'test' ? r.test : true)
   const tone = (r: any) => r.report ? '#0f6e56' : r.unlocked ? '#1d4ed8' : '#64748b'
@@ -768,6 +776,20 @@ function MbiPanel({ pw, Stat }: any) {
         <Tab id="test" label={`Test (${t.tests ?? 0})`} />
         <button onClick={load} style={{ ...ctlBtn, marginLeft: 'auto' }} disabled={!!busy}>{busy === 'load' ? 'Loading…' : 'Reload'}</button>
       </div>
+      <div style={{ background: '#fff', border: `1px solid ${MIST}`, borderRadius: 8, padding: '12px 15px', marginBottom: 12, fontSize: 12.5, color: SLATE, lineHeight: 1.6 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+          <span style={{ flex: 1, minWidth: 200 }}><b style={{ color: NAVY }}>Give someone a free inspection.</b> One code unlocks one boat. It never counts as revenue.</span>
+          <button onClick={makeFree} disabled={!!busy} style={{ ...ctlBtn, color: '#fff', background: NAVY, borderColor: NAVY }}>{busy === 'free' ? 'Making…' : 'Make a free code'}</button>
+        </div>
+        {free?.error && <div style={{ marginTop: 8, color: '#b91c1c', fontWeight: 700 }}>{free.error}</div>}
+        {free?.code && (
+          <div style={{ marginTop: 10, paddingTop: 10, borderTop: `1px solid ${MIST}` }}>
+            <div style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 18, color: NAVY, userSelect: 'all' }}>{free.code}</div>
+            <div style={{ margin: '6px 0 8px', userSelect: 'all' }}>{freeText}</div>
+            <button style={ctlBtn} onClick={async () => { try { await navigator.clipboard.writeText(freeText); setFree({ ...free, copied: true }) } catch { setFree({ ...free, copied: false }) } }}>{free.copied ? 'Copied' : 'Copy the message'}</button>
+          </div>
+        )}
+      </div>
       {err && <div style={{ background: '#fdecec', border: '1px solid #f5b5b5', borderRadius: 8, padding: '10px 12px', fontSize: 12.5, color: '#b91c1c', marginBottom: 12 }}>{err}</div>}
       {d && rows.length === 0 && <div style={{ background: '#fff', border: `1px solid ${MIST}`, borderRadius: 10, padding: '2rem', textAlign: 'center', color: SLATE, fontSize: 13.5 }}>Nothing here.</div>}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -786,7 +808,7 @@ function MbiPanel({ pw, Stat }: any) {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: '2px 20px' }}>
                   <div><b>Who:</b> {r.role}</div>
                   <div><b>Asking / price:</b> {r.price || '—'}</div>
-                  <div><b>Paid:</b> {r.test ? 'test unlock (free)' : r.paid ? 'yes' : 'no'}</div>
+                  <div><b>Paid:</b> {r.test ? 'test unlock (free)' : r.free ? 'free code' : r.paid ? 'yes' : 'no'}</div>
                   <div><b>Areas checked:</b> {r.areas}</div>
                   <div><b>Report:</b> {r.report ? 'finished' : 'not yet'}</div>
                   <div><b>Comparable boats:</b> {r.comps ? 'found' : '—'}</div>

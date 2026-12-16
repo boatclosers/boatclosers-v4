@@ -593,11 +593,11 @@ export async function POST(req: Request) {
     // The owner's password is checked above; this server then calls My Boat
     // Inspector's private owner endpoint with a shared key (MBI_ADMIN_KEY, set in
     // both Vercel projects). No My Boat Inspector database keys live here.
-    if (body.action === 'mbiList' || body.action === 'mbiTestUnlock' || body.action === 'mbiDelete') {
+    if (body.action === 'mbiList' || body.action === 'mbiTestUnlock' || body.action === 'mbiDelete' || body.action === 'mbiFreeCode') {
       const key = process.env.MBI_ADMIN_KEY || ''
       const base = process.env.MBI_URL || 'https://myboatinspector.com'
       if (!key) return NextResponse.json({ error: 'MBI_ADMIN_KEY is not set on the BoatClosers server.' }, { status: 500 })
-      const action = body.action === 'mbiTestUnlock' ? 'testUnlock' : body.action === 'mbiDelete' ? 'delete' : 'list'
+      const action = body.action === 'mbiTestUnlock' ? 'testUnlock' : body.action === 'mbiDelete' ? 'delete' : body.action === 'mbiFreeCode' ? 'freeCode' : 'list'
       try {
         const r = await fetch(`${base}/api/admin`, {
           method: 'POST', cache: 'no-store',
