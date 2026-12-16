@@ -32,6 +32,12 @@ const guides = [
       'The full process end to end: pricing against real sold comps, gathering paperwork before you list, filtering serious buyers, and closing in the right order.',
   },
   {
+    slug: 'buy-a-boat-without-a-broker',
+    title: 'How to Buy a Boat Without a Broker: A Step-by-Step Closing Guide',
+    blurb:
+      'The buyer’s path in six steps: verify the HIN, make a deposit-backed offer, sign the agreement, use escrow, survey and renegotiate, and file for title.',
+  },
+  {
     slug: 'how-to-negotiate-boat-purchase',
     title: 'How to Negotiate a Private Boat Purchase',
     blurb:

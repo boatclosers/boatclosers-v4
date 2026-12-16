@@ -7,6 +7,7 @@ const BASE = 'https://www.boatclosers.com'
 
 const guides = [
   'sell-a-boat-without-a-broker',
+  'buy-a-boat-without-a-broker',
   'how-to-negotiate-boat-purchase',
   'marine-survey-what-it-covers',
   'boat-survey-came-back-bad',

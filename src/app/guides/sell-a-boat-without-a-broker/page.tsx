@@ -145,7 +145,11 @@ export default function Page() {
           Selling a boat privately is legal in every state, and on a vessel worth a few
           hundred thousand dollars it keeps a great deal of money in your pocket. What
           a broker actually provides is structure, and structure is something you can
-          put in place yourself.
+          put in place yourself. Buying instead? See{' '}
+          <Link href="/guides/buy-a-boat-without-a-broker" style={{ color: gold }}>
+            how to buy a boat without a broker
+          </Link>
+          .
         </p>
 
         <p>
