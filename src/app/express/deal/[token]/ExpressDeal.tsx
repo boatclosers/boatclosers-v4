@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react'
 import LienCheck from '@/components/LienCheck'
 import { trackPurchase } from '@/lib/track'
+import { trackClosing } from '@/lib/funnel'
 import {
   SELLER_QUESTIONS,
   PAYMENT_TIPS,
@@ -230,7 +231,15 @@ export default function ExpressDeal({ token }: { token: string }) {
         const dl = d.deal
         setDeal(dl)
         // Back from checkout and paid: count the sale once (Google Analytics / Google Ads).
-        if (back && dl.status === 'paid') trackPurchase({ product: 'mbc', value: 29.99, id: token })
+        if (back && dl.status === 'paid') {
+          trackPurchase({ product: 'mbc', value: 29.99, id: token })
+          try {
+            if (!sessionStorage.getItem(`mbc_paid_${token}`)) {
+              sessionStorage.setItem(`mbc_paid_${token}`, '1')
+              trackClosing('mbc_paid')
+            }
+          } catch {}
+        }
         setContact(d.contact || null)
         setBasics({
           buyerName: dl.buyer_name || '',

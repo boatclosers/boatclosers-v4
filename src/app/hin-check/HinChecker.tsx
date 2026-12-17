@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { decodeHin, type HinResult } from '@/lib/hin'
+import { trackClosing } from '@/lib/funnel'
 import LienCheck from '@/components/LienCheck'
 import { useBuilder, BuilderDetails, builderName, RecallsSection, VesselSection } from '@/components/HinBuilder'
 
@@ -52,6 +53,7 @@ export default function HinChecker() {
       const q = new URLSearchParams(window.location.search).get('hin')
       const clean = (q || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16)
       if (clean) {
+        trackClosing('hin_checked')
         setHin(clean)
         setResult(decodeHin(clean))
       }
@@ -62,6 +64,7 @@ export default function HinChecker() {
     // The listing field takes "2015 Carolina Skiff" or just "2015".
     const m = /\b(19|20)\d{2}\b/.exec(year)
     setListing(year.trim())
+    if (hin.trim()) trackClosing('hin_checked')
     setResult(decodeHin(hin, m ? Number(m[0]) : undefined))
   }
 
