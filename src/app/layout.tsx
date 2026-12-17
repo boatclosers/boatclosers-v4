@@ -1,7 +1,7 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import MetaPixel from '@/components/MetaPixel'
+import SiteAnalytics from '@/components/SiteAnalytics'
 import StartLinkTracker from '@/components/StartLinkTracker'
 
 import { GOOGLE_ADS_ID } from '@/lib/track'
@@ -115,7 +115,7 @@ export default function RootLayout({
         {/* Meta Pixel: loads only when NEXT_PUBLIC_META_PIXEL_ID is set in Vercel. */}
         <MetaPixel />
         {/* Vercel Web Analytics: privacy-friendly visitor counts the weekly sales report reads. */}
-        <Analytics />
+        <SiteAnalytics />
         {/* Counts taps on links that start a deal (no personal details). */}
         <StartLinkTracker />
         {/* Google Analytics 4. Loaded with afterInteractive so it never blocks

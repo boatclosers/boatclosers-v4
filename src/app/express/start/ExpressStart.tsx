@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { decodeHandoff, handoffAppName, handoffBoatLine } from '@/lib/handoff'
 import { ALL_STATE_CODES, STATE_NAMES } from '@/lib/express/states'
+import { trackClosing } from '@/lib/funnel'
 import WatchVideo from '@/components/WatchVideo'
 
 // Light theme, matching the landing page.
@@ -151,6 +152,8 @@ export default function ExpressStart() {
         ? 'boat, trailer, and motor'
         : chosen.map((i) => i.label.toLowerCase()).join(' and ')
 
+  useEffect(() => trackClosing('mbc_start_viewed'), [])
+
   async function handleContinue() {
     setError('')
     if (!chosen.length) return setError('Pick at least one item.')
@@ -174,6 +177,7 @@ export default function ExpressStart() {
       })
       const s = await start.json()
       if (!start.ok || !s.token) throw new Error(s.error || 'Could not start your deal.')
+      trackClosing('mbc_started')
       // Free to start: go straight to the buyer's purchase page. Payment comes
       // later, right before the paperwork.
       window.location.href = `/express/deal/${s.token}`
