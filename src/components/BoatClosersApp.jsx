@@ -4028,6 +4028,30 @@ function RejectionNotice({ rejection, escrowPath, viewerRole, vessel, isInitiato
   );
 }
 
+// One file slot on the due diligence step: choose, then view or remove.
+function DdFileBox({ label, file, busy, err, onPick, onRemove, onView }) {
+  const small = { fontSize:11, background:"none", border:`1px solid ${C.mist}`, borderRadius:4, padding:"2px 8px", cursor:"pointer", color:C.slate };
+  return (
+    <div>
+      {busy ? (
+        <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.slate }}>Working…</div>
+      ) : !file ? (
+        <label style={{ display:"inline-flex", alignItems:"center", gap:8, cursor:"pointer", background:C.navy, color:"#fff", borderRadius:5, padding:"8px 16px", fontSize:12, fontFamily:FONT.sans, fontWeight:600 }}>
+          {emo("📎")} {label}
+          <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style={{ display:"none" }} onChange={e=>{ const f=e.target.files[0]; e.target.value=""; onPick(f); }}/>
+        </label>
+      ) : (
+        <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:10 }}>
+          <span style={{ fontSize:12, fontFamily:FONT.sans, color:file.saved?C.green:C.slate, overflowWrap:"anywhere" }}>{file.saved ? "✓ Saved: " : ""}{file.name}</span>
+          {file.saved && <button onClick={onView} style={small}>View</button>}
+          <button onClick={onRemove} style={small}>Remove</button>
+        </div>
+      )}
+      {err && <div role="alert" style={{ marginTop:8, fontSize:12, fontFamily:FONT.sans, color:C.red }}>{err}</div>}
+    </div>
+  );
+}
+
 function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms, negotiate, myRole, amInitiator, dealId, onNext, onBack, authToken }) {
   const set = (k,v) => setData(d => ({...d,[k]:v}));
   const isBuyer = myRole !== "seller";
@@ -4268,52 +4292,121 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
   // Survey upload state. The typed details (who did the survey, dates, results,
   // notes, title and sea trial findings, insurance) are saved with the deal as they
   // are typed; before, they lived only on screen and were gone after a reload.
-  const [surveyFile, setSurveyFile] = useState(null);
   const surveyCompany = data.surveyCompany ?? ""; const setSurveyCompany = (v) => set("surveyCompany", v);
   const surveyorName = data.surveyorName ?? ""; const setSurveyorName = (v) => set("surveyorName", v);
   const surveyDate = data.surveyDate ?? ""; const setSurveyDate = (v) => set("surveyDate", v);
   const surveyNotes = data.surveyNotes ?? ""; const setSurveyNotes = (v) => set("surveyNotes", v);
   const [surveySendEmail, setSurveySendEmail] = useState("");
   const [surveySentLog, setSurveySentLog] = useState([]);
+  // The buyer's own files (survey, insurance binder, oil, compression, title search).
+  // Saved privately through /api/deals/dd-file, so they are still here after a reload.
+  // One entry per kind: { name, size, saved, file? }.
+  const [ddFiles, setDdFiles] = useState({});
+  const [ddFileBusy, setDdFileBusy] = useState({});
+  const [ddFileErr, setDdFileErr] = useState({});
+  const surveyFile = ddFiles.survey || null;
+  const insuranceFile = ddFiles.binder || null;
+  const ddAuth = () => (authToken ? { Authorization: "Bearer " + authToken } : authHeaders());
+  const ddFileUrl = (kind) => `/api/deals/dd-file?dealId=${encodeURIComponent(dealId)}${kind ? `&kind=${kind}` : ""}`;
+  useEffect(() => {
+    if (!dealId || !isBuyer) return;
+    let gone = false;
+    fetch(ddFileUrl(), { headers: ddAuth() })
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(j => {
+        if (gone) return;
+        const found = {};
+        Object.entries(j.files || {}).forEach(([k, f]) => { found[k] = { ...f, saved: true }; });
+        setDdFiles(cur => ({ ...found, ...cur })); // anything picked meanwhile wins
+      })
+      .catch(() => { if (!gone) setDdFileErr(e => ({ ...e, load: "We couldn't check for files you saved earlier. Refresh the page to try again." })); });
+    return () => { gone = true; };
+  }, [dealId, isBuyer]);
+  const pickDdFile = async (kind, file) => {
+    if (!file) return;
+    setDdFileErr(e => ({ ...e, [kind]: "" }));
+    if (file.size > 15 * 1024 * 1024) { setDdFileErr(e => ({ ...e, [kind]: "That file is larger than 15MB. Please choose a smaller copy." })); return; }
+    setDdFileBusy(b => ({ ...b, [kind]: true }));
+    try {
+      const res = await fetch("/api/deals/dd-file", { method: "POST", headers: { "Content-Type": "application/json", ...ddAuth() }, body: JSON.stringify({ dealId, kind, filename: file.name, size: file.size }) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.uploadUrl) throw new Error(j.error || "Please try again.");
+      const up = await fetch(j.uploadUrl, { method: "PUT", headers: { "Content-Type": j.contentType }, body: file });
+      if (!up.ok) throw new Error("The upload didn't finish. Please try again.");
+      setDdFiles(f => ({ ...f, [kind]: { name: file.name, size: file.size, saved: true } }));
+    } catch (err) {
+      // Keep it on screen so it can still be emailed, but say plainly it isn't saved.
+      setDdFiles(f => ({ ...f, [kind]: { name: file.name, size: file.size, saved: false, file } }));
+      setDdFileErr(e => ({ ...e, [kind]: "Not saved: " + (err?.message || "Please try again.") + " This file will be gone if you leave or refresh this page." }));
+    } finally {
+      setDdFileBusy(b => ({ ...b, [kind]: false }));
+    }
+  };
+  const removeDdFile = async (kind) => {
+    setDdFileErr(e => ({ ...e, [kind]: "" }));
+    if (ddFiles[kind]?.saved) {
+      setDdFileBusy(b => ({ ...b, [kind]: true }));
+      const res = await fetch(ddFileUrl(kind), { method: "DELETE", headers: ddAuth() }).catch(() => null);
+      setDdFileBusy(b => ({ ...b, [kind]: false }));
+      if (!res?.ok) { setDdFileErr(e => ({ ...e, [kind]: "We couldn't remove that file. Please try again." })); return; }
+    }
+    setDdFiles(f => { const n = { ...f }; delete n[kind]; return n; });
+  };
+  const viewDdFile = async (kind) => {
+    setDdFileErr(e => ({ ...e, [kind]: "" }));
+    const w = window.open("", "_blank"); // opened now, or phones block it as a pop-up
+    const res = await fetch(ddFileUrl(kind), { headers: ddAuth() }).catch(() => null);
+    const j = res?.ok ? await res.json().catch(() => ({})) : {};
+    if (j.url && w) { w.opener = null; w.location.href = j.url; return; }
+    if (w) w.close();
+    setDdFileErr(e => ({ ...e, [kind]: j.url ? "Please allow pop-ups for this site to view the file." : "We couldn't open that file. Please try again." }));
+  };
+  const ddFileProps = (kind) => ({ file: ddFiles[kind], busy: !!ddFileBusy[kind], err: ddFileErr[kind], onPick: f => pickDdFile(kind, f), onRemove: () => removeDdFile(kind), onView: () => viewDdFile(kind) });
+
   const [fileSending, setFileSending] = useState({}); // which file is being emailed right now
   const [fileSendErr, setFileSendErr] = useState({});
-  // Emails the chosen survey or binder through the same route the Documents step
-  // uses. It is only logged as sent once the server says the email went out.
-  const emailFile = async (key, file, to, docName, onSent) => {
-    if (!file || !to.trim() || fileSending[key]) return;
-    setFileSendErr(e => ({ ...e, [key]: "" }));
-    // The web host refuses requests over about 4.5MB, and encoding adds a third.
-    if (file.size > 3 * 1024 * 1024) {
-      setFileSendErr(e => ({ ...e, [key]: "Not sent: that file is larger than 3MB. Please email it from your own email account instead." }));
+  // Emails the survey or binder through the same route the Documents step uses. It is
+  // only logged as sent once the server says the email went out.
+  const emailFile = async (kind, to, docName, onSent) => {
+    const f = ddFiles[kind];
+    if (!f || !to.trim() || fileSending[kind]) return;
+    setFileSendErr(e => ({ ...e, [kind]: "" }));
+    // Saved files are attached by the server. One that couldn't be saved has to go
+    // with the request, and the web host refuses those over about 3MB.
+    if (!f.saved && f.size > 3 * 1024 * 1024) {
+      setFileSendErr(e => ({ ...e, [kind]: "Not sent: this file hasn't been saved yet. Remove it and choose it again, then send." }));
       return;
     }
-    setFileSending(s => ({ ...s, [key]: true }));
+    setFileSending(s => ({ ...s, [kind]: true }));
     try {
-      const dataURL = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error("We couldn't read that file. Please choose it again."));
-        reader.readAsDataURL(file);
-      });
+      let payload = { ddFile: kind };
+      if (!f.saved) {
+        const dataURL = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(new Error("We couldn't read that file. Please choose it again."));
+          reader.readAsDataURL(f.file);
+        });
+        payload = { attachment: { filename: f.name, content: dataURL.split(",")[1] || "" } };
+      }
       const me = parties?.buyer || {};
       const res = await fetch("/api/deals/send-doc", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(authToken ? { Authorization: "Bearer " + authToken } : authHeaders()) },
-        body: JSON.stringify({ dealId, to: to.trim(), docName, fromName: me.name || "", note: me.email ? `Questions? Contact ${me.name || "the buyer"} at ${me.email}.` : "", attachment: { filename: file.name, content: dataURL.split(",")[1] || "" } }),
+        headers: { "Content-Type": "application/json", ...ddAuth() },
+        body: JSON.stringify({ dealId, to: to.trim(), docName, fromName: me.name || "", note: me.email ? `Questions? Contact ${me.name || "the buyer"} at ${me.email}.` : "", ...payload }),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok || !j.success) throw new Error(j.error || "Please try again.");
       onSent(to.trim());
     } catch (err) {
-      setFileSendErr(e => ({ ...e, [key]: "Not sent: " + (err?.message || "Please try again.") }));
+      setFileSendErr(e => ({ ...e, [kind]: "Not sent: " + (err?.message || "Please try again.") }));
     } finally {
-      setFileSending(s => ({ ...s, [key]: false }));
+      setFileSending(s => ({ ...s, [kind]: false }));
     }
   };
   const [surveyOpen, setSurveyOpen] = useState(false);
 
   // Title search state
-  const [titleFile, setTitleFile] = useState(null);
   const titleSearchCo = data.titleSearchCo ?? ""; const setTitleSearchCo = (v) => set("titleSearchCo", v);
   const titleClear = data.titleClear ?? null; const setTitleClear = (v) => set("titleClear", v);
   const titleNotes = data.titleNotes ?? ""; const setTitleNotes = (v) => set("titleNotes", v);
@@ -4331,11 +4424,9 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
   const [oilDate, setOilDate] = useState(data.oilDate||"");
   const [oilResult, setOilResult] = useState(data.oilResult||"");
   const [oilNotes, setOilNotes] = useState(data.oilNotes||"");
-  const [oilFile, setOilFile] = useState(null);
   const [compDate, setCompDate] = useState(data.compDate||"");
   const [compResult, setCompResult] = useState(data.compResult||"");
   const [compNotes, setCompNotes] = useState(data.compNotes||"");
-  const [compFile, setCompFile] = useState(null);
 
   // Sea trial performance numbers
   const [stWotSpeed, setStWotSpeed] = useState(data.stWotSpeed||"");
@@ -4350,7 +4441,6 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
   const [insuranceOpen, setInsuranceOpen] = useState(false);
   const insuranceCompany = data.insuranceCompany ?? ""; const setInsuranceCompany = (v) => set("insuranceCompany", v);
   const insurancePolicyNum = data.insurancePolicyNum ?? ""; const setInsurancePolicyNum = (v) => set("insurancePolicyNum", v);
-  const [insuranceFile, setInsuranceFile] = useState(null);
   const [insuranceSendEmail, setInsuranceSendEmail] = useState("");
   const [insuranceSentLog, setInsuranceSentLog] = useState([]);
 
@@ -4709,7 +4799,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
       {isBuyer && (<>
       {/* ── MARINE SURVEY ── */}
       <div style={S.card}>
-        <SectionHeader icon="🔍" title="Marine Survey" subtitle={surveyFile ? `Uploaded: ${surveyFile.name}` : "Upload survey, record findings, send to lender/insurer"} open={surveyOpen} onToggle={()=>setSurveyOpen(v=>!v)} done={!!data.survey} />
+        <SectionHeader icon="🔍" title="Marine Survey" subtitle={surveyFile ? `${surveyFile.saved ? "Saved" : "Not saved"}: ${surveyFile.name}` : "Upload survey, record findings, send to lender/insurer"} open={surveyOpen} onToggle={()=>setSurveyOpen(v=>!v)} done={!!data.survey} />
         {surveyOpen && (
           <div style={{ paddingTop:14 }}>
             <Grid2>
@@ -4738,23 +4828,14 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
             {/* Upload survey */}
             <div style={{ background:C.sandDark, borderRadius:5, padding:"12px 14px", marginBottom:12 }}>
               <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.navy, marginBottom:8 }}>Upload Survey Report</div>
-              {!surveyFile ? (
-                <label style={{ display:"inline-flex", alignItems:"center", gap:8, cursor:"pointer", background:C.navy, color:"#fff", borderRadius:5, padding:"8px 16px", fontSize:12, fontFamily:FONT.sans, fontWeight:600 }}>
-                  {emo("📎")} Choose Survey PDF
-                  <input type="file" accept=".pdf,.doc,.docx,.jpg,.png" style={{ display:"none" }} onChange={e=>{ if(e.target.files[0]) setSurveyFile(e.target.files[0]); }}/>
-                </label>
-              ) : (
-                <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-                  <span style={{ fontSize:12, fontFamily:FONT.sans, color:C.green }}>✓ {surveyFile.name}</span>
-                  <button onClick={()=>setSurveyFile(null)} style={{ fontSize:11, background:"none", border:`1px solid ${C.mist}`, borderRadius:4, padding:"2px 8px", cursor:"pointer", color:C.slate }}>Remove</button>
-                </div>
-              )}
+              <DdFileBox label="Choose Survey File" {...ddFileProps("survey")} />
+              {ddFileErr.load && <div role="alert" style={{ marginTop:8, fontSize:12, fontFamily:FONT.sans, color:C.red }}>{ddFileErr.load}</div>}
             </div>
 
             {/* Send survey to lender / insurer */}
             <div style={{ background:C.tealLight, border:`1px solid ${C.teal}`, borderRadius:5, padding:"12px 14px", marginBottom:12 }}>
               <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.teal, marginBottom:6 }}>{emo("📤")} Send Survey to Lender / Insurance Company</div>
-              <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:10 }}>Most marine lenders and insurers require a copy of the survey. Choose the survey file above, then email it from here (up to 3MB).</div>
+              <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:10 }}>Most marine lenders and insurers require a copy of the survey. Choose the survey file above, then email it from here.</div>
               <div style={{ display:"flex", gap:8, marginBottom:6 }}>
                 {[parties.buyer.email, parties.seller.email].filter(Boolean).map(e=>(
                   <button key={e} onClick={()=>setSurveySendEmail(e)} style={{ fontSize:10, fontFamily:FONT.sans, padding:"3px 9px", borderRadius:12, border:`1px solid ${C.teal}`, background:"transparent", color:C.teal, cursor:"pointer" }}>{e}</button>
@@ -4762,7 +4843,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
               </div>
               <div style={{ display:"flex", gap:8 }}>
                 <input style={{...S.input, flex:1, fontSize:12}} type="email" placeholder="lender@bank.com or agent@insurance.com" value={surveySendEmail} onChange={e=>setSurveySendEmail(e.target.value)} />
-                <button style={{...S.btnTeal, opacity:(!surveyFile||!surveySendEmail.trim()||fileSending.survey)?0.5:1}} disabled={!surveyFile || !surveySendEmail.trim() || fileSending.survey} onClick={()=>emailFile("survey", surveyFile, surveySendEmail, "Marine Survey", to=>{ setSurveySentLog(l=>[...l,{to, time:new Date().toLocaleTimeString()}]); setSurveySendEmail(""); })}>{fileSending.survey ? "Sending…" : "Send"}</button>
+                <button style={{...S.btnTeal, opacity:(!surveyFile||!surveySendEmail.trim()||fileSending.survey)?0.5:1}} disabled={!surveyFile || !surveySendEmail.trim() || fileSending.survey} onClick={()=>emailFile("survey", surveySendEmail, "Marine Survey", to=>{ setSurveySentLog(l=>[...l,{to, time:new Date().toLocaleTimeString()}]); setSurveySendEmail(""); })}>{fileSending.survey ? "Sending…" : "Send"}</button>
               </div>
               {fileSendErr.survey && <div role="alert" style={{ marginTop:8, fontSize:12, fontFamily:FONT.sans, color:C.red }}>{fileSendErr.survey}</div>}
               {surveySentLog.length>0 && (
@@ -4799,14 +4880,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
               </select>
             </Field>
             <Field label="Oil Analysis Notes"><textarea style={{...S.textarea, minHeight:56}} value={oilNotes} onChange={e=>{setOilNotes(e.target.value); set("oilNotes",e.target.value);}} placeholder="Wear metals within normal range. No coolant intrusion. Slight fuel dilution on port engine…" /></Field>
-            {!oilFile ? (
-              <label style={{ display:"inline-flex", alignItems:"center", gap:8, cursor:"pointer", background:C.navy, color:"#fff", borderRadius:5, padding:"8px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, marginBottom:12 }}>
-                {emo("📎")} Upload Oil Analysis Report
-                <input type="file" accept=".pdf,.doc,.docx,.jpg,.png" style={{ display:"none" }} onChange={e=>{ if(e.target.files[0]) setOilFile(e.target.files[0]); }}/>
-              </label>
-            ) : (
-              <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.green, marginBottom:12 }}>✓ {oilFile.name} <button onClick={()=>setOilFile(null)} style={{ marginLeft:8, fontSize:10, background:"none", border:`1px solid ${C.mist}`, borderRadius:3, padding:"1px 6px", cursor:"pointer", color:C.slate }}>Remove</button></div>
-            )}
+            <div style={{ marginBottom:12 }}><DdFileBox label="Upload Oil Analysis Report" {...ddFileProps("oil")} /></div>
 
             <hr style={S.divider}/>
 
@@ -4823,14 +4897,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
               </Field>
             </Grid2>
             <Field label="Cylinder Readings / Notes"><textarea style={{...S.textarea, minHeight:56}} value={compNotes} onChange={e=>{setCompNotes(e.target.value); set("compNotes",e.target.value);}} placeholder="Port: 145/148/146/147 psi. Stbd: 150/149/151/148 psi. All within 10% — healthy." /></Field>
-            {!compFile ? (
-              <label style={{ display:"inline-flex", alignItems:"center", gap:8, cursor:"pointer", background:C.navy, color:"#fff", borderRadius:5, padding:"8px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, marginBottom:10 }}>
-                {emo("📎")} Upload Compression Report
-                <input type="file" accept=".pdf,.doc,.docx,.jpg,.png" style={{ display:"none" }} onChange={e=>{ if(e.target.files[0]) setCompFile(e.target.files[0]); }}/>
-              </label>
-            ) : (
-              <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.green, marginBottom:10 }}>✓ {compFile.name} <button onClick={()=>setCompFile(null)} style={{ marginLeft:8, fontSize:10, background:"none", border:`1px solid ${C.mist}`, borderRadius:3, padding:"1px 6px", cursor:"pointer", color:C.slate }}>Remove</button></div>
-            )}
+            <div style={{ marginBottom:12 }}><DdFileBox label="Upload Compression Report" {...ddFileProps("compression")} /></div>
             <label style={{ display:"flex", gap:8, alignItems:"center", fontSize:12, fontFamily:FONT.sans, color:C.slate, cursor:"pointer" }}>
               <input type="checkbox" checked={!!data.engineTests} onChange={e=>set("engineTests",e.target.checked)} style={{ accentColor:C.navy }} />
               Mark engine tests complete
@@ -4856,14 +4923,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
             <Field label="Notes / Lien Details">
               <textarea style={{...S.textarea, minHeight:56}} value={titleNotes} onChange={e=>setTitleNotes(e.target.value)} placeholder="USCG abstract shows vessel free of recorded liens. State title clear." />
             </Field>
-            {!titleFile ? (
-              <label style={{ display:"inline-flex", alignItems:"center", gap:8, cursor:"pointer", background:C.navy, color:"#fff", borderRadius:5, padding:"8px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, marginBottom:10 }}>
-                {emo("📎")} Upload Title Search Report
-                <input type="file" accept=".pdf,.doc,.docx" style={{ display:"none" }} onChange={e=>{ if(e.target.files[0]) setTitleFile(e.target.files[0]); }}/>
-              </label>
-            ) : (
-              <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.green, marginBottom:10 }}>✓ {titleFile.name} <button onClick={()=>setTitleFile(null)} style={{ marginLeft:8, fontSize:10, background:"none", border:`1px solid ${C.mist}`, borderRadius:3, padding:"1px 6px", cursor:"pointer", color:C.slate }}>Remove</button></div>
-            )}
+            <div style={{ marginBottom:12 }}><DdFileBox label="Upload Title Search Report" {...ddFileProps("title")} /></div>
             <label style={{ display:"flex", gap:8, alignItems:"center", fontSize:12, fontFamily:FONT.sans, color:C.slate, cursor:"pointer" }}>
               <input type="checkbox" checked={!!data.title} onChange={e=>set("title",e.target.checked)} style={{ accentColor:C.navy }} />
               Mark title search complete
@@ -4926,7 +4986,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
         {insuranceOpen && (
           <div style={{ paddingTop:14 }}>
             <div style={{ background:C.tealLight, border:`1px solid ${C.teal}`, borderRadius:5, padding:"9px 12px", marginBottom:12, fontSize:11, fontFamily:FONT.sans, color:C.teal, lineHeight:1.6 }}>
-              {emo("💡")} Most marine lenders require an insurance binder before funding. Get coverage effective on or before closing date. Upload the binder below, then email it to your lender from here (up to 3MB).
+              {emo("💡")} Most marine lenders require an insurance binder before funding. Get coverage effective on or before closing date. Upload the binder below, then email it to your lender from here.
             </div>
             <Grid2>
               <Field label="Insurance Company">
@@ -4936,20 +4996,13 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
                 <input style={S.input} value={insurancePolicyNum} onChange={e=>setInsurancePolicyNum(e.target.value)} placeholder="MB-123456" />
               </Field>
             </Grid2>
-            {!insuranceFile ? (
-              <label style={{ display:"inline-flex", alignItems:"center", gap:8, cursor:"pointer", background:C.navy, color:"#fff", borderRadius:5, padding:"8px 14px", fontSize:12, fontFamily:FONT.sans, fontWeight:600, marginBottom:12 }}>
-                {emo("📎")} Upload Insurance Binder
-                <input type="file" accept=".pdf,.jpg,.png" style={{ display:"none" }} onChange={e=>{ if(e.target.files[0]) setInsuranceFile(e.target.files[0]); }}/>
-              </label>
-            ) : (
-              <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.green, marginBottom:12 }}>✓ {insuranceFile.name} <button onClick={()=>setInsuranceFile(null)} style={{ marginLeft:8, fontSize:10, background:"none", border:`1px solid ${C.mist}`, borderRadius:3, padding:"1px 6px", cursor:"pointer", color:C.slate }}>Remove</button></div>
-            )}
+            <div style={{ marginBottom:12 }}><DdFileBox label="Upload Insurance Binder" {...ddFileProps("binder")} /></div>
             {/* Send binder */}
             <div style={{ background:C.sandDark, borderRadius:5, padding:"10px 12px", marginBottom:12 }}>
               <div style={{ fontSize:11, fontWeight:700, fontFamily:FONT.sans, color:C.navy, marginBottom:6 }}>{emo("📤")} Send Binder to Lender</div>
               <div style={{ display:"flex", gap:8 }}>
                 <input style={{...S.input, flex:1, fontSize:12}} type="email" placeholder="lender@bank.com" value={insuranceSendEmail} onChange={e=>setInsuranceSendEmail(e.target.value)} />
-                <button style={{...S.btn, opacity:(!insuranceFile||!insuranceSendEmail.trim()||fileSending.binder)?0.5:1}} disabled={!insuranceFile || !insuranceSendEmail.trim() || fileSending.binder} onClick={()=>emailFile("binder", insuranceFile, insuranceSendEmail, "Insurance Binder", to=>{ setInsuranceSentLog(l=>[...l,{to, time:new Date().toLocaleTimeString()}]); setInsuranceSendEmail(""); })}>{fileSending.binder ? "Sending…" : "Send"}</button>
+                <button style={{...S.btn, opacity:(!insuranceFile||!insuranceSendEmail.trim()||fileSending.binder)?0.5:1}} disabled={!insuranceFile || !insuranceSendEmail.trim() || fileSending.binder} onClick={()=>emailFile("binder", insuranceSendEmail, "Insurance Binder", to=>{ setInsuranceSentLog(l=>[...l,{to, time:new Date().toLocaleTimeString()}]); setInsuranceSendEmail(""); })}>{fileSending.binder ? "Sending…" : "Send"}</button>
               </div>
               {fileSendErr.binder && <div role="alert" style={{ marginTop:8, fontSize:12, fontFamily:FONT.sans, color:C.red }}>{fileSendErr.binder}</div>}
               {insuranceSentLog.length>0 && <div style={{ marginTop:6, fontSize:10, fontFamily:FONT.sans, color:C.slate }}>{insuranceSentLog.map((s,i)=><div key={i}>Sent → {s.to} · {s.time}</div>)}</div>}
