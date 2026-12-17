@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { STATE_GUIDES, getStateGuide } from '@/lib/state-guides'
+import GuideOffer, { closingStartHref } from '@/components/GuideOffer'
 
 // Shared layout for the state-by-state boat bill of sale guides.
 // The facts for each state live in src/lib/state-guides.ts. Hand-built guide
@@ -119,6 +120,8 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
         <h2 style={{ ...h2, marginTop: 44 }}>The short answer</h2>
         <p>{g.shortAnswer}</p>
 
+        <GuideOffer kind="both" state={g.state} />
+
         <h2 style={h2}>{g.state} by the numbers</h2>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 16 }}>
@@ -198,7 +201,7 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
           </p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <a
-              href="https://myboatclosing.com"
+              href={closingStartHref(g.state)}
               style={{
                 display: 'inline-block',
                 background: gold,
@@ -209,7 +212,7 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
                 textDecoration: 'none',
               }}
             >
-              Check the HIN free
+              Start your {g.state} paperwork free
             </a>
             <Link
               href="/"

@@ -126,6 +126,12 @@ export default function ExpressStart() {
 
   const [fromInspector, setFromInspector] = useState('')
 
+  // Coming from a state's bill of sale guide (?state=GA): that state is already picked.
+  useEffect(() => {
+    const code = (new URLSearchParams(window.location.search).get('state') || '').toUpperCase()
+    if (ALL_STATE_CODES.includes(code)) setStateCode(code)
+  }, [])
+
   // Coming over from My Boat Inspector: fill in the boat, HIN, price and trailer.
   useEffect(() => {
     const h = decodeHandoff(new URLSearchParams(window.location.search).get('fromInspector'))

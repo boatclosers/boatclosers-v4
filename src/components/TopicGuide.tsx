@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { TopicGuide } from '@/lib/topic-guides'
 import { guideJsonLdGraph } from '@/lib/guide-schema'
+import GuideOffer from '@/components/GuideOffer'
 
 const BASE = 'https://www.boatclosers.com/guides'
 const navy = '#0f1b2d'
@@ -108,6 +109,7 @@ export default function TopicGuidePage({ g, children }: { g: TopicGuide; childre
               {s.paras?.map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              {i === 0 && <GuideOffer kind={g.cta} />}
             </section>
           )
         })}
@@ -136,7 +138,7 @@ export default function TopicGuidePage({ g, children }: { g: TopicGuide; childre
               </h3>
               <p style={{ marginBottom: 26 }}>
                 Price already agreed? My Boat Closing checks the HIN free, then gives both of you your state’s
-                paperwork, step by step, on your phone. $29.99, no printer needed.
+                paperwork, step by step, ready to print and sign in ink. $29.99.
               </p>
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
                 <a href="https://myboatclosing.com" style={btn}>
