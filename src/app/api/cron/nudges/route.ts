@@ -110,7 +110,7 @@ export async function GET(req: Request) {
         body =
           p(hi(d.buyer_name)) +
           p(`You started closing the deal on <strong>${esc(boat)}</strong> and got most of the way there. Your details are saved, so picking it back up takes about two minutes.`) +
-          p(`Once you're in, the bill of sale and your state's title paperwork fill themselves in, and you both sign on your phones. No printer, no fax machine, no pen that only works upside down.`) +
+          p(`Once you're in, you'll get the bill of sale for your state and step-by-step help with the title. You print the papers and both sign in ink. No printer? The app shows you where to print nearby.`) +
           button(link, 'Pick up where I left off') +
           small(`Changed your mind about the boat? No hard feelings. You can ignore this.`)
       } else if (step?.key === 'e2') {
