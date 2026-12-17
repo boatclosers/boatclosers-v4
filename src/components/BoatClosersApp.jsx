@@ -4275,6 +4275,41 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
   const surveyNotes = data.surveyNotes ?? ""; const setSurveyNotes = (v) => set("surveyNotes", v);
   const [surveySendEmail, setSurveySendEmail] = useState("");
   const [surveySentLog, setSurveySentLog] = useState([]);
+  const [fileSending, setFileSending] = useState({}); // which file is being emailed right now
+  const [fileSendErr, setFileSendErr] = useState({});
+  // Emails the chosen survey or binder through the same route the Documents step
+  // uses. It is only logged as sent once the server says the email went out.
+  const emailFile = async (key, file, to, docName, onSent) => {
+    if (!file || !to.trim() || fileSending[key]) return;
+    setFileSendErr(e => ({ ...e, [key]: "" }));
+    // The web host refuses requests over about 4.5MB, and encoding adds a third.
+    if (file.size > 3 * 1024 * 1024) {
+      setFileSendErr(e => ({ ...e, [key]: "Not sent: that file is larger than 3MB. Please email it from your own email account instead." }));
+      return;
+    }
+    setFileSending(s => ({ ...s, [key]: true }));
+    try {
+      const dataURL = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("We couldn't read that file. Please choose it again."));
+        reader.readAsDataURL(file);
+      });
+      const me = parties?.buyer || {};
+      const res = await fetch("/api/deals/send-doc", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(authToken ? { Authorization: "Bearer " + authToken } : authHeaders()) },
+        body: JSON.stringify({ dealId, to: to.trim(), docName, fromName: me.name || "", note: me.email ? `Questions? Contact ${me.name || "the buyer"} at ${me.email}.` : "", attachment: { filename: file.name, content: dataURL.split(",")[1] || "" } }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.success) throw new Error(j.error || "Please try again.");
+      onSent(to.trim());
+    } catch (err) {
+      setFileSendErr(e => ({ ...e, [key]: "Not sent: " + (err?.message || "Please try again.") }));
+    } finally {
+      setFileSending(s => ({ ...s, [key]: false }));
+    }
+  };
   const [surveyOpen, setSurveyOpen] = useState(false);
 
   // Title search state
@@ -4719,7 +4754,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
             {/* Send survey to lender / insurer */}
             <div style={{ background:C.tealLight, border:`1px solid ${C.teal}`, borderRadius:5, padding:"12px 14px", marginBottom:12 }}>
               <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.teal, marginBottom:6 }}>{emo("📤")} Send Survey to Lender / Insurance Company</div>
-              <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:10 }}>Most marine lenders and insurers require a copy of the survey. Send it directly from here.</div>
+              <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:10 }}>Most marine lenders and insurers require a copy of the survey. Choose the survey file above, then email it from here (up to 3MB).</div>
               <div style={{ display:"flex", gap:8, marginBottom:6 }}>
                 {[parties.buyer.email, parties.seller.email].filter(Boolean).map(e=>(
                   <button key={e} onClick={()=>setSurveySendEmail(e)} style={{ fontSize:10, fontFamily:FONT.sans, padding:"3px 9px", borderRadius:12, border:`1px solid ${C.teal}`, background:"transparent", color:C.teal, cursor:"pointer" }}>{e}</button>
@@ -4727,11 +4762,12 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
               </div>
               <div style={{ display:"flex", gap:8 }}>
                 <input style={{...S.input, flex:1, fontSize:12}} type="email" placeholder="lender@bank.com or agent@insurance.com" value={surveySendEmail} onChange={e=>setSurveySendEmail(e.target.value)} />
-                <button style={S.btnTeal} disabled={!surveySendEmail.trim()} onClick={()=>{ setSurveySentLog(l=>[...l,{to:surveySendEmail, time:new Date().toLocaleTimeString()}]); setSurveySendEmail(""); }}>Send</button>
+                <button style={{...S.btnTeal, opacity:(!surveyFile||!surveySendEmail.trim()||fileSending.survey)?0.5:1}} disabled={!surveyFile || !surveySendEmail.trim() || fileSending.survey} onClick={()=>emailFile("survey", surveyFile, surveySendEmail, "Marine Survey", to=>{ setSurveySentLog(l=>[...l,{to, time:new Date().toLocaleTimeString()}]); setSurveySendEmail(""); })}>{fileSending.survey ? "Sending…" : "Send"}</button>
               </div>
+              {fileSendErr.survey && <div role="alert" style={{ marginTop:8, fontSize:12, fontFamily:FONT.sans, color:C.red }}>{fileSendErr.survey}</div>}
               {surveySentLog.length>0 && (
                 <div style={{ marginTop:8, fontSize:10, fontFamily:FONT.sans, color:C.slate }}>
-                  {surveySentLog.map((s,i)=><div key={i}>→ {s.to} · {s.time}</div>)}
+                  {surveySentLog.map((s,i)=><div key={i}>Sent → {s.to} · {s.time}</div>)}
                 </div>
               )}
             </div>
@@ -4890,7 +4926,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
         {insuranceOpen && (
           <div style={{ paddingTop:14 }}>
             <div style={{ background:C.tealLight, border:`1px solid ${C.teal}`, borderRadius:5, padding:"9px 12px", marginBottom:12, fontSize:11, fontFamily:FONT.sans, color:C.teal, lineHeight:1.6 }}>
-              {emo("💡")} Most marine lenders require an insurance binder before funding. Get coverage effective on or before closing date. Send the binder to your lender directly from here.
+              {emo("💡")} Most marine lenders require an insurance binder before funding. Get coverage effective on or before closing date. Upload the binder below, then email it to your lender from here (up to 3MB).
             </div>
             <Grid2>
               <Field label="Insurance Company">
@@ -4913,9 +4949,10 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
               <div style={{ fontSize:11, fontWeight:700, fontFamily:FONT.sans, color:C.navy, marginBottom:6 }}>{emo("📤")} Send Binder to Lender</div>
               <div style={{ display:"flex", gap:8 }}>
                 <input style={{...S.input, flex:1, fontSize:12}} type="email" placeholder="lender@bank.com" value={insuranceSendEmail} onChange={e=>setInsuranceSendEmail(e.target.value)} />
-                <button style={S.btn} disabled={!insuranceSendEmail.trim()} onClick={()=>{ setInsuranceSentLog(l=>[...l,{to:insuranceSendEmail, time:new Date().toLocaleTimeString()}]); setInsuranceSendEmail(""); }}>Send</button>
+                <button style={{...S.btn, opacity:(!insuranceFile||!insuranceSendEmail.trim()||fileSending.binder)?0.5:1}} disabled={!insuranceFile || !insuranceSendEmail.trim() || fileSending.binder} onClick={()=>emailFile("binder", insuranceFile, insuranceSendEmail, "Insurance Binder", to=>{ setInsuranceSentLog(l=>[...l,{to, time:new Date().toLocaleTimeString()}]); setInsuranceSendEmail(""); })}>{fileSending.binder ? "Sending…" : "Send"}</button>
               </div>
-              {insuranceSentLog.length>0 && <div style={{ marginTop:6, fontSize:10, fontFamily:FONT.sans, color:C.slate }}>{insuranceSentLog.map((s,i)=><div key={i}>→ {s.to} · {s.time}</div>)}</div>}
+              {fileSendErr.binder && <div role="alert" style={{ marginTop:8, fontSize:12, fontFamily:FONT.sans, color:C.red }}>{fileSendErr.binder}</div>}
+              {insuranceSentLog.length>0 && <div style={{ marginTop:6, fontSize:10, fontFamily:FONT.sans, color:C.slate }}>{insuranceSentLog.map((s,i)=><div key={i}>Sent → {s.to} · {s.time}</div>)}</div>}
             </div>
             <label style={{ display:"flex", gap:8, alignItems:"center", fontSize:12, fontFamily:FONT.sans, color:C.slate, cursor:"pointer" }}>
               <input type="checkbox" checked={!!data.insurance} onChange={e=>set("insurance",e.target.checked)} style={{ accentColor:C.navy }} />
