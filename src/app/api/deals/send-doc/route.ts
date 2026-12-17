@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { sendEmail, emailLayout } from '@/lib/sendEmail';
 import { partyOf } from '@/lib/dealAuth';
+import { DD_BUCKET, isDdKind, latestDdFile } from '@/lib/ddFiles';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,12 +12,15 @@ export const dynamic = 'force-dynamic';
 // looks the deal up by id for vessel context, then sends via the Resend wrapper.
 export async function POST(req: Request) {
   try {
-    const { dealId, to, docName, note, fromName, attachment } = await req.json();
+    const body = await req.json();
+    const { dealId, to, docName, note, fromName, ddFile } = body;
+    let attachment = body.attachment;
     if (!dealId || !to) {
       return NextResponse.json({ error: 'Missing dealId or recipient email.' }, { status: 400 });
     }
     // Only a signed-in party to this deal can send its documents from our address.
-    if (!(await partyOf(req, dealId))) {
+    const uid = await partyOf(req, dealId);
+    if (!uid) {
       return NextResponse.json({ error: 'Please sign in again, then send.' }, { status: 401 });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(to))) {
@@ -31,6 +35,18 @@ export async function POST(req: Request) {
 
     if (error || !deal) {
       return NextResponse.json({ error: 'Deal not found.' }, { status: 404 });
+    }
+
+    // A saved due diligence file (survey, binder): attach the sender's own copy from
+    // storage, so large files don't have to travel through the browser again.
+    if (ddFile) {
+      if (!isDdKind(ddFile)) return NextResponse.json({ error: 'Unknown file.' }, { status: 400 });
+      const f = await latestDdFile(dealId, uid, ddFile);
+      const dl = f ? await supabaseAdmin.storage.from(DD_BUCKET).download(f.path) : null;
+      if (!f || !dl?.data) {
+        return NextResponse.json({ error: 'We could not find that file. Please choose it again.' }, { status: 404 });
+      }
+      attachment = { filename: f.name, content: Buffer.from(await dl.data.arrayBuffer()).toString('base64') };
     }
 
     const v: any = deal?.vessel || {};
