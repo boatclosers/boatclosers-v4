@@ -127,8 +127,6 @@ export default function ExpressStart() {
 
   const [fromInspector, setFromInspector] = useState('')
 
-  useEffect(() => trackClosing('mbc_start_viewed'), [])
-
   // Coming over from My Boat Inspector: fill in the boat, HIN, price and trailer.
   useEffect(() => {
     const h = decodeHandoff(new URLSearchParams(window.location.search).get('fromInspector'))
@@ -147,6 +145,8 @@ export default function ExpressStart() {
       : chosen.length === 3
         ? 'boat, trailer, and motor'
         : chosen.map((i) => i.label.toLowerCase()).join(' and ')
+
+  useEffect(() => trackClosing('mbc_start_viewed'), [])
 
   async function handleContinue() {
     setError('')
