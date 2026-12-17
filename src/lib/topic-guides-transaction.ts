@@ -1589,4 +1589,142 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       },
     ],
   },
+  // ──────────────────────────────────────────── boat loan, private seller
+  {
+    slug: 'finance-a-boat-from-a-private-seller',
+    title: 'How to Finance a Boat From a Private Seller',
+    h1: 'How to Finance a Boat',
+    h1Accent: 'From a Private Seller',
+    description:
+      'Yes, you can get a boat loan for a private sale. What the lender will ask for, how to protect your deposit if the loan falls through, who gets the check, and what to do if the seller still owes money.',
+    dateModified: '2026-12-17',
+    intro:
+      'You found the boat, the seller is a regular person and not a dealer, and you don’t have the whole price sitting in cash. That is a normal deal. The difference is that a dealer’s finance office usually chases the paperwork, and in a private sale nobody does that unless you do. Here is how to line up the loan, the paperwork and the closing so they all land on the same day.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Yes, many banks, credit unions and marine lenders will finance a boat bought from a private seller, though some won’t, and some limit the boat’s age, length or loan size. Get pre-approved before you make an offer. Put a financing condition with a date in your written offer so your deposit comes back if the loan is declined. Then expect the lender to want a signed purchase agreement, proof the seller owns the boat, insurance, and often a marine survey before it releases any money.',
+        ],
+      },
+      {
+        h: 'Ask the lender these questions first',
+        paras: [
+          'Lender rules vary more than most buyers expect. Five minutes on the phone can save you paying for a survey on a boat they were never going to finance.',
+        ],
+        list: [
+          'Do you finance private-party sales, and is the rate or down payment different from a dealer purchase?',
+          'Do you have limits on the boat’s age, length, engine hours or minimum loan amount?',
+          'Will you need a marine survey, and how recent must it be?',
+          'What insurance do you need, and what is the highest deductible you allow?',
+          'Does the boat have to be Coast Guard documented, or is a state title fine?',
+          'How do you pay: a check to the seller, a wire, or money sent to escrow? What if the seller still has a loan?',
+          'How long is my approval good for?',
+        ],
+      },
+      {
+        h: 'What the lender will usually want',
+        list: [
+          'A purchase agreement signed by both of you, with the price, the hull identification number (HIN) and a closing date.',
+          'A copy of the title, front and back, or the Coast Guard documentation details. The name should match the seller’s ID.',
+          'The boat, motor and trailer details. If there is a trailer, ask whether the loan covers it, because it often has its own title.',
+          'A marine survey, often on older or larger boats. Tower Federal Credit Union’s checklist, for example, asks for a survey no more than six months old on boats 28 feet and longer, and on smaller boats that are 20 years or older.',
+          'Proof of insurance naming the lender as loss payee, which means the lender is paid first if the boat is destroyed.',
+        ],
+      },
+      {
+        h: 'The order that keeps you out of trouble',
+        ordered: true,
+        list: [
+          'Get pre-approved, and know your real number: price, plus down payment, sales tax, registration, survey, haul-out and insurance.',
+          'Run the HIN and check for liens before you spend money on the boat.',
+          'Make a written offer that depends on financing, survey, sea trial, insurance and clear title. Give each one a date.',
+          'Put the deposit in escrow, not in the seller’s pocket.',
+          'Send the signed agreement and title copies to the lender the same day.',
+          'Book the survey and get an insurance quote in the same week. An older boat or a first-time owner can be hard to cover, and lenders usually won’t pay out without insurance.',
+          'Send the lender the survey and the insurance binder, and get the final approval in writing before your financing deadline passes.',
+          'Close: sign the loan papers, the money goes out, the seller signs the title over, and the lender’s lien gets recorded.',
+        ],
+        paras: [
+          'For timing, the boat finance site Boatzon suggests planning on two to four weeks from accepted offer to funding.',
+        ],
+      },
+      {
+        h: 'Pre-approved is not approved',
+        paras: [
+          'A pre-approval says the lender likes you. It hasn’t looked at the boat yet. The loan can still fall apart if the survey value comes in under the price, the title has a problem or you can’t get insurance.',
+          'That is why the financing condition matters. Spell out the loan amount you need and the date you will know by, and say that the deposit comes back if you are declined and tell the seller in writing by that date. If the lender is running late, ask for an extension in writing before the deadline, not after.',
+          'If the survey value comes in low, you have the same choices as with any survey surprise: ask for a lower price, put more money down, or walk away inside your deadline.',
+        ],
+      },
+      {
+        h: 'Who gets the money',
+        paras: [
+          'It depends on the lender. Some make a check out to the seller, some wire the money, and some will pay through escrow. Ask early and tell the seller.',
+          'If the seller still has a loan on the boat, tell your lender right away. The seller gets a written payoff letter, the seller’s lender is paid first, and the seller gets what is left. Don’t hand the seller the full amount and trust them to pay it off. Ask how long the old lender takes to release its lien, because your lender can’t be listed on a clean title until that happens.',
+          'If the payoff is more than your price, the seller has to bring the difference before the deal can close.',
+        ],
+      },
+      {
+        h: 'State title or Coast Guard documented',
+        paras: [
+          'On smaller boats the lender’s lien normally goes on the state title, and some states also record it other ways. On bigger boats many marine lenders want the boat documented with the Coast Guard so they can record what is called a preferred mortgage. A boat has to measure at least five net tons to be documented, and most boats over about 25 feet do. If yours needs it, ask who files the paperwork and what it costs.',
+          'After closing, find out who is responsible for recording the lien and getting the new title. In a private sale that job may be yours, and the lender will set a deadline.',
+        ],
+      },
+      {
+        h: 'If you’re the seller',
+        paras: [
+          'A buyer with a loan is a perfectly good buyer. Ask to see the pre-approval, agree on a firm financing date, and have your title, ID and any payoff letter ready, because those are what hold things up. Don’t sign over the title or hand over the keys until the money is confirmed by your own bank. If you are handed a cashier’s check, call the issuing bank on a number you looked up yourself.',
+        ],
+      },
+      {
+        h: 'What about a personal loan?',
+        paras: [
+          'On a less expensive boat, some buyers use an unsecured personal loan. The boat isn’t collateral, so there is usually no lender survey and no lien on the title. The trade is often a higher rate, a shorter term and a smaller limit. And if the bank doesn’t ask for a survey, that doesn’t mean you should skip one.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Start with the free HIN check and the free lien check at boatclosers.com, before you apply with that boat.',
+          'BoatClosers ($249 flat) lets you write the offer with a financing deadline, sign the purchase agreement and keep the deposit, deadlines and closing papers in one deal room. BoatClosers doesn’t make loans and never holds your money.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can you get a boat loan for a private sale?',
+        a: 'Yes. Many banks, credit unions and marine lenders finance boats bought from private sellers. Some don’t, and others limit the boat’s age, length or loan size, so ask before you make an offer.',
+      },
+      {
+        q: 'Do I need a survey to finance a used boat?',
+        a: 'Often, especially on older or larger boats. Each lender sets its own rule, and some want a recent one. Your insurance company may ask for a survey as well, so check with both before you book it.',
+      },
+      {
+        q: 'Do I get my deposit back if my boat loan is denied?',
+        a: 'It depends on what you signed. If your offer has a financing condition and you give written notice before the deadline, the deposit should come back. Without that condition, the seller may have a claim to it.',
+      },
+      {
+        q: 'Does the bank pay me or the seller?',
+        a: 'With a loan secured by the boat, the money usually goes to the seller, to the seller’s lender if there is a payoff, or through escrow. With a personal loan, it usually goes to you and you pay the seller.',
+      },
+      {
+        q: 'How much down payment do I need for a used boat?',
+        a: 'LendingTree puts it at roughly 10% to 20%, but it varies with the lender, your credit and the boat.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'boat-offer-contingencies', title: 'What conditions to put in a boat offer' },
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
+    ],
+    sources: [
+      {
+        name: 'Tower Federal Credit Union: Boat Loan Document Checklist',
+        url: 'https://www.towerfcu.org/getmedia/a31ffac9-68c3-4bd4-8987-f3c4af424eff/Boat_Loan_Document_Checklist.pdf',
+      },
+    ],
+  },
 ]
