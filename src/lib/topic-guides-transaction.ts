@@ -1727,4 +1727,132 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       },
     ],
   },
+  {
+    slug: 'does-a-boat-bill-of-sale-need-to-be-notarized',
+    title: 'Does a Boat Bill of Sale Need to Be Notarized?',
+    h1: 'Does a Boat Bill of Sale',
+    h1Accent: 'Need to Be Notarized?',
+    description:
+      'Whether a boat bill of sale or title has to be notarized depends on your state and on whether the boat is Coast Guard documented. Which states ask for it, when to notarize anyway, and how to do it at closing.',
+    dateModified: '2026-12-19',
+    intro:
+      'You have agreed on a price, the cash or the wire is lined up, and somebody asks: does this bill of sale need a notary? It is a fair question, because the wrong answer can mean a second trip to the notary, or a buyer standing at the registration counter with paperwork the agency won’t take. Here is how it really works.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Most states don’t require a notary on a boat bill of sale, but some do, and the agency that registers the boat is the one that decides. North Carolina wants the seller’s signature notarized. Louisiana and Hawaii want a notarized bill of sale. Georgia says it isn’t needed. And if the boat is Coast Guard documented, the seller’s signature on the federal bill of sale has to be acknowledged, which in practice means in front of a notary.',
+          'When in doubt, notarize. It costs a few dollars, takes ten minutes, and no agency will turn away a bill of sale because it was notarized.',
+        ],
+      },
+      {
+        h: 'What a notary actually does (and doesn’t do)',
+        paras: [
+          'A notary checks the signer’s photo ID and watches them sign. That’s it. The notary is confirming who signed, not that the seller owns the boat, that there is no loan on it, or that the price is fair.',
+          'That is still worth something in a private sale. A notarized signature is very hard for a seller to deny later, and it makes it much harder for someone to sell a boat that isn’t theirs using a borrowed name. But it doesn’t replace a HIN check, a lien check, or comparing the seller’s ID to the name on the title.',
+        ],
+      },
+      {
+        h: 'It depends on the state: a few examples',
+        paras: [
+          'Each state sets its own rule, and the rule can be on the title, the bill of sale, the application, or more than one of them. A few examples from the agencies themselves:',
+        ],
+        list: [
+          'North Carolina: the seller’s signature must be notarized, on the title for a titled boat or on the bill of sale for an untitled one.',
+          'Louisiana: the Department of Wildlife and Fisheries requires an original notarized bill of sale for a transfer.',
+          'Hawaii: the state boating division requires a notarized bill of sale to transfer a vessel registration.',
+          'Kentucky: the county clerk wants the boat title application signed and notarized.',
+          'Georgia: the bill of sale doesn’t have to be witnessed or notarized, though a notarized one is accepted.',
+          'South Carolina: original titles don’t have to be notarized. A notarized bill of sale comes into play only when the title has been lost or altered.',
+        ],
+      },
+      {
+        h: 'Documented boats are their own case',
+        paras: [
+          'If the boat is documented with the Coast Guard instead of (or as well as) titled by a state, the federal rules apply. The seller signs a bill of sale, usually Coast Guard Form CG-1340, and the National Vessel Documentation Center requires every instrument it records to contain an acknowledgment. In plain terms: the seller signs in front of a notary. Every owner listed on the documentation has to sign.',
+          'This is the one that catches people out of state, because a buyer from a state with no notary rule assumes the same is true for the documented boat. It isn’t. Get it acknowledged at the closing table, not after the seller has left town.',
+        ],
+      },
+      {
+        h: 'When to notarize even if your state doesn’t ask',
+        list: [
+          'The boat is coming from a state that doesn’t title boats. A bill of sale is then most of your proof of ownership, and some agencies, Florida tax collectors among them, want it notarized in that situation.',
+          'You are buying or selling across state lines. You don’t always know what the buyer’s home state will ask for, so notarize and save a second round of signatures.',
+          'The title is lost, damaged, or being replaced. Lost-title paperwork in many states runs on a notarized bill of sale or affidavit.',
+          'There are two owners, or the seller is signing for an estate or a company. A notary confirms each person who signs.',
+          'You aren’t meeting in person. If the buyer and seller sign in different places, a notarized signature is the best protection either side gets.',
+        ],
+      },
+      {
+        h: 'How to do it at closing',
+        ordered: true,
+        list: [
+          'Check your state agency’s page (or the buyer’s state, if they are taking the boat home) for the title, the bill of sale and the application.',
+          'Fill in everything before the notary: names exactly as they appear on the title, the HIN, the registration or documentation number, the price and the date.',
+          'Don’t sign ahead of time. If a notary is needed, the seller signs in front of the notary, with photo ID.',
+          'Bring every owner whose name is on the title or documentation, or a power of attorney the agency accepts.',
+          'Confirm the money first. The seller signs and hands over the title once the funds are in their account, not before.',
+          'Make copies of everything signed, then the buyer files with the agency inside the state’s deadline.',
+        ],
+        paras: [
+          'Most banks have a notary for their customers, and many UPS Stores and shipping stores offer one too. Plenty of states now also allow online notarization by video. If you want to use one, ask the agency that will receive the paper whether it accepts it before you book it.',
+        ],
+      },
+      {
+        h: 'Common mistakes',
+        list: [
+          'Signing the title or bill of sale at home and bringing it to the notary already signed. Most notaries will make you sign again in front of them, and some forms are ruined by a second signature.',
+          'Cross-outs or white-out on the title. Many states treat an altered title as void, and a notary stamp doesn’t fix that.',
+          'Names that don’t match. “Bob Smith” on the bill of sale and “Robert J. Smith” on the title is the kind of thing that sends a buyer back to find the seller.',
+          'Forgetting the trailer. In many states the trailer has its own title and its own rules, so check those separately.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Start with the free HIN check and lien check at boatclosers.com before anyone signs anything.',
+          'For a smaller, straightforward purchase, My Boat Closing ($29.99) gives the buyer their state’s bill of sale where the state publishes one, adds a notary section where it is needed, and walks both of you through signing the title.',
+          'For a bigger deal, a deposit or a documented boat, BoatClosers ($249 flat) keeps the offer, deposit, deadlines and closing papers in one deal room and flags the documents that must be signed in front of a notary. BoatClosers doesn’t verify notarization and never holds your money.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Does a boat bill of sale have to be notarized?',
+        a: 'Only in some states. North Carolina, Louisiana and Hawaii require a notary on the transfer paperwork, while Georgia and many others don’t. A Coast Guard documented boat always needs the seller’s signature acknowledged, which in practice means notarized.',
+      },
+      {
+        q: 'Does a boat title need to be notarized when I sign it over?',
+        a: 'It depends on the state. Some require the seller’s signature on the title to be notarized and many don’t. Check the titling agency’s page before closing, and don’t sign until you know.',
+      },
+      {
+        q: 'Is a bill of sale legal if it isn’t notarized?',
+        a: 'Usually yes. A signed, dated bill of sale with the names, the HIN and the price is valid between buyer and seller in most states. Notarization matters when the agency registering the boat requires it, and as extra proof if anything is ever disputed.',
+      },
+      {
+        q: 'Can a boat bill of sale be notarized online?',
+        a: 'Many states allow online notarization by video. Whether the agency that registers the boat will accept it is a separate question, so ask that office before you use one.',
+      },
+      {
+        q: 'Who has to sign in front of the notary, the buyer or the seller?',
+        a: 'Usually the seller, since the seller is the one giving up ownership. Some states and forms also ask for the buyer’s signature, and every owner named on the title or documentation has to sign.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'boat-bill-of-sale', title: 'Boat bill of sale: what it must include' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'coast-guard-documented-boat-transfer', title: 'Transferring a Coast Guard documented boat' },
+    ],
+    sources: [
+      { name: 'NC Wildlife Resources Commission, Registration and Titling', url: 'https://www.ncwildlife.gov/boating/registration-and-titling' },
+      { name: 'LDWF, Bill of Sale of Boat/Motor', url: 'https://www.wlf.louisiana.gov/assets/Boating/Files/Title-and-Register-Your-Boat/bill_of_sale_of_boat-motor.pdf' },
+      { name: 'Georgia DNR Wildlife Resources, Register/Renew a Boat', url: 'https://georgiawildlife.com/boating/registration' },
+      { name: 'McCracken County Clerk (Kentucky), Kentucky Boat Transfer', url: 'https://mccrackencountyclerk.ky.gov/motor/boats-kentucky-boat-transfer/' },
+      { name: 'SCDNR, Titling and Registration FAQ', url: 'https://dnr.sc.gov/boating/Titling_and_Registration/Frequently_Asked_Questions.html' },
+      { name: '46 CFR 67.207, Requirement for date and acknowledgment (documented vessels)', url: 'https://www.law.cornell.edu/cfr/text/46/67.207' },
+      { name: '46 CFR 67.220, Bills of sale for documented vessels', url: 'https://www.law.cornell.edu/cfr/text/46/67.220' },
+    ],
+  },
 ]
