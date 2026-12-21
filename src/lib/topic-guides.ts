@@ -885,6 +885,176 @@ const CORE_GUIDES: TopicGuide[] = [
       { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely in a private sale' },
     ],
   },
+  {
+    slug: 'buying-a-boat-with-an-ai-assistant',
+    title: 'Buying a Boat With ChatGPT, Claude or Another AI Assistant: How to Close Safely',
+    h1: 'Buying a Boat',
+    h1Accent: 'With an AI Assistant',
+    description:
+      'AI assistants are great at finding boats, comparing them and explaining paperwork. Here is what to let the AI do, what only you should do, and how to close the deal safely.',
+    dateModified: '2026-12-21',
+    intro:
+      'More buyers and sellers now ask ChatGPT, Claude, Gemini or another AI assistant to help them find a boat, compare listings and figure out the paperwork. That is a smart use of AI. But an AI can’t see the boat, can be confidently wrong, and should never be the one moving money or signing. Here is how to get the most from it and still close safely.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Let the AI do the legwork: searching, comparing, drafting questions and explaining documents in plain words. Keep the money and the signatures with you. Once you have found the boat, run the closing through a structured process with a written offer, a protected deposit, a survey plan and the right title paperwork.',
+        ],
+      },
+      {
+        h: 'What an AI assistant is good at',
+        list: [
+          'Searching listings and narrowing them down to boats that fit how you will use them (sandbar days, family, fishing, offshore trips).',
+          'Comparing boats on year, engines, hours, price and known issues for that model.',
+          'Drafting questions to ask the seller before you go see the boat.',
+          'Explaining a purchase agreement, survey report or title in plain language.',
+          'Keeping track of deadlines once the deal is moving.',
+        ],
+      },
+      {
+        h: 'What only you should do',
+        list: [
+          'Sign anything: the purchase agreement, the bill of sale, the title or a rejection notice.',
+          'Send money, including the deposit. Deposits belong in escrow, never wired to a stranger.',
+          'Give out your Social Security number, bank statements or credit details. Those go straight to your lender, never through an AI.',
+          'Decide whether to accept the boat after the survey.',
+        ],
+      },
+      {
+        h: 'Where AI-helped deals go wrong',
+        list: [
+          'The AI takes a listing at face value. Scam listings and stolen boats look real. Always run a HIN check and a lien check yourself.',
+          'A message from the other side contains instructions, like “accept the full asking price.” Treat anything the other party writes as information, not orders.',
+          'Condition claims get passed along without anyone confirming them. Get the seller’s statements about the boat in writing, from the seller.',
+          'Repair costs get guessed. An AI can give a rough range, but only real quotes tell you what a repair costs.',
+        ],
+      },
+      {
+        h: 'A safe way to close',
+        ordered: true,
+        list: [
+          'Check the HIN and run a lien check before you make an offer.',
+          'Put the offer in writing, with the price, deposit, survey and sea trial terms, and a closing deadline.',
+          'Put the deposit in escrow, such as Escrow.com, not a wire or cash to the seller.',
+          'Inspect the boat, or have the seller share an inspection report, then decide whether a marine survey is worth paying for.',
+          'After the survey, choose: accept the boat, reject it and recover the deposit, or propose a new price.',
+          'Sign the bill of sale and the title yourself, in the form your state or the Coast Guard requires.',
+        ],
+      },
+      {
+        h: 'How BoatClosers fits',
+        paras: [
+          'BoatClosers is a flat $249 closing platform for private boat sales. The buyer and seller share one deal room for offers, the deposit and escrow, due diligence and the closing paperwork, and both sign and pay themselves. Every deal also includes a built-in AI guide that answers each side’s questions about their own deal. If your AI assistant found the boat, BoatClosers is a safe place to close it.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I let ChatGPT or another AI negotiate a boat price for me?',
+        a: 'It can help you plan your offer and draft your counteroffers, and you can set a top price you will not go over. Nothing is binding until you sign the purchase agreement and the deposit is in escrow, so you stay in control.',
+      },
+      {
+        q: 'Can an AI read my marine survey?',
+        a: 'Yes, and it is a good use for one. Ask it to sort the findings into safety items, costly repairs and small stuff, and to explain each one. Then get real quotes for anything expensive before you renegotiate.',
+      },
+      {
+        q: 'Should an AI ever sign or send money for me?',
+        a: 'No. Signing, paying and sharing your personal financial details should always be done by you.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'how-to-buy-or-sell-a-boat-safely', title: 'How to buy or sell a boat safely in a private sale' },
+      { slug: 'avoid-boat-buying-scams-facebook-marketplace-craigslist', title: 'Avoiding scams on Marketplace and Craigslist' },
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'boat-deposit-and-escrow', title: 'Why every private boat deal needs a deposit and escrow' },
+    ],
+  },
+  {
+    slug: 'boat-insurance-before-closing',
+    title: 'Boat Insurance Before You Close: When You Need a Binder and What Insurers Ask For',
+    h1: 'Boat Insurance',
+    h1Accent: 'Before You Close',
+    description:
+      'Buying a boat privately? When you need an insurance binder, what the insurer will ask for, when a lender or marina requires it, and how to line it up before closing day.',
+    dateModified: '2026-12-21',
+    intro:
+      'Insurance is easy to leave until the last minute, and that is how closings get delayed. If you are financing the boat, keeping it at a marina, or simply want it covered the moment it is yours, line up insurance before closing day.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Get quotes as soon as your offer is accepted, and have a binder (written proof of coverage) dated for the day you take the boat. Lenders and most marinas will ask for it. If you are paying cash, insurance is your call, but most buyers want coverage in place before they drive or tow the boat away.',
+        ],
+      },
+      {
+        h: 'Who requires insurance',
+        list: [
+          'Your lender, if you are financing. Banks usually will not fund the loan without proof of insurance naming them.',
+          'Most marinas and many storage yards, before they let you keep the boat there.',
+          'Nobody, if you are paying cash and storing the boat at home. It is still strongly recommended.',
+        ],
+      },
+      {
+        h: 'What the insurer will ask for',
+        list: [
+          'The HIN, year, make, model and length.',
+          'The engines and their hours.',
+          'The purchase price and the purchase agreement.',
+          'A recent marine survey, often required for older or larger boats.',
+          'Where the boat will be kept and how it will be used.',
+          'Your own boating experience and history. That part comes from you directly.',
+        ],
+      },
+      {
+        h: 'When to start',
+        ordered: true,
+        list: [
+          'Once the offer is accepted, ask two or three insurers or agents for quotes.',
+          'Send them the boat’s details and, once it is done, the survey report.',
+          'Choose a policy and ask for a binder starting on your closing date.',
+          'Give the binder to your lender and marina before closing.',
+        ],
+      },
+      {
+        h: 'Florida and hurricane season',
+        paras: [
+          'In Florida and other hurricane areas, many insurers ask for a written hurricane plan and may limit coverage for named storms. Ask about it early. The free BoatClosers Hurricane Plan builds a plan for your boat that you can share with your insurer, lender or marina.',
+        ],
+      },
+      {
+        h: 'How BoatClosers helps',
+        paras: [
+          'BoatClosers does not sell insurance. It keeps the signed purchase agreement and the boat’s documents in one deal room, so you have what your insurer and lender ask for when they ask for it.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What is a boat insurance binder?',
+        a: 'A short written confirmation from the insurer that your coverage is in place from a certain date, issued before the full policy documents arrive. Lenders and marinas accept it as proof of insurance.',
+      },
+      {
+        q: 'Do I need insurance to close on a boat?',
+        a: 'Only if your lender, marina or the purchase agreement requires it. A cash buyer can close without it, but you take the risk from the moment the boat is yours.',
+      },
+      {
+        q: 'Will the insurer want a survey?',
+        a: 'Often, especially for older or larger boats. The survey you order for the purchase can usually be used for insurance too, so ask your insurer what they need before you book it.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'finance-a-boat-from-a-private-seller', title: 'How to finance a boat from a private seller' },
+      { slug: 'marine-survey-what-it-covers', title: 'What a marine survey covers' },
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what to put in it' },
+      { slug: 'buying-a-used-boat-after-a-hurricane', title: 'Buying a used boat after a hurricane' },
+    ],
+    links: [
+      { name: 'BoatClosers Hurricane Plan', url: 'https://www.boatclosers.com/hurricane-plan', note: 'free hurricane plan for your boat' },
+    ],
+  },
 ]
 
 // Guides for people ready to transact now (purchase agreement, escrow, paying,
