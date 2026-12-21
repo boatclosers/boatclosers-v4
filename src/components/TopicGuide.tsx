@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import type { TopicGuide } from '@/lib/topic-guides'
+import { TOPIC_GUIDES, type TopicGuide } from '@/lib/topic-guides'
 import { guideJsonLdGraph } from '@/lib/guide-schema'
 import GuideOffer from '@/components/GuideOffer'
 
@@ -21,6 +21,15 @@ const btn = {
   textDecoration: 'none',
 } as const
 const btnOutline = { ...btn, background: 'transparent', border: `1px solid ${gold}`, color: gold } as const
+
+// The guides this one names, plus any guide that names this one, so links run
+// both ways and no guide is left with only the /guides list pointing to it.
+function relatedGuides(g: TopicGuide) {
+  const back = TOPIC_GUIDES.filter(
+    (o) => o.slug !== g.slug && o.related.some((r) => r.slug === g.slug) && !g.related.some((r) => r.slug === o.slug),
+  )
+  return [...g.related, ...back.map((o) => ({ slug: o.slug, title: o.title }))]
+}
 
 export function topicGuideMetadata(g: TopicGuide): Metadata {
   const url = `${BASE}/${g.slug}`
@@ -198,7 +207,7 @@ export default function TopicGuidePage({ g, children }: { g: TopicGuide; childre
 
         <h2 style={{ ...h2, fontSize: 22 }}>Related guides</h2>
         <ul style={{ fontSize: 16 }}>
-          {g.related.map((r) => (
+          {relatedGuides(g).map((r) => (
             <li key={r.slug}>
               <Link href={`/guides/${r.slug}`} style={link}>
                 {r.title}
