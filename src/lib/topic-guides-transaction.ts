@@ -1896,8 +1896,11 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       {
         h: 'Get your lien recorded (the step people skip)',
         paras: [
-          'A signed security agreement counts between you and the buyer. Recording it is what warns everybody else. If you skip it, the buyer could sell the boat or borrow against it, and the next person may never know about you. How you record it depends on the boat:',
+          'A signed security agreement counts between you and the buyer. Recording it is what warns everybody else. If you skip it, the buyer could sell the boat or borrow against it, and the next person may never know about you.',
         ],
+      },
+      {
+        h: 'How to record it, by type of boat',
         list: [
           'State-titled boat: your lien goes on the title through the state’s titling agency. In Florida, you apply to have your name put on the title as the secured party. Texas Parks and Wildlife has a form for adding a lien to a boat title, and New York’s DMV takes a Notice of Lien that both the owner and the lienholder sign.',
           'Coast Guard documented boat: the lien is a preferred ship mortgage, filed with the National Vessel Documentation Center. It has to cover the whole boat, state the amount owed, give both parties’ names and addresses, and be signed and acknowledged, which in practice means in front of a notary.',
