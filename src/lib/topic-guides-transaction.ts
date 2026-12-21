@@ -1855,4 +1855,149 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { name: '46 CFR 67.220, Bills of sale for documented vessels', url: 'https://www.law.cornell.edu/cfr/text/46/67.220' },
     ],
   },
+  {
+    slug: 'sell-a-boat-on-payments',
+    title: 'Selling a Boat on Payments: How Owner Financing Works',
+    h1: 'Selling a Boat on Payments:',
+    h1Accent: 'How Owner Financing Works',
+    description:
+      'Thinking about letting a buyer pay for your boat over time? The papers you need, how to get your lien on the title, what to charge, insurance, and what happens if the buyer stops paying. Buyers, there is a section for you too.',
+    dateModified: '2026-12-21',
+    intro:
+      'The buyer loves the boat, but the bank said no, or the boat is too old for a lender to touch. So they ask: “Would you take half now and the rest over a year?” It can be a good way to sell a boat. It also makes you the bank, so do the things a bank does before you hand over the keys.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Yes, you can sell a boat on payments. Do it with four things in place: a real down payment, a signed promissory note, a signed security agreement that makes the boat the collateral, and your lien recorded with the state or, for a documented boat, with the Coast Guard. Have the buyer insure the boat with you named on the policy.',
+          'If any of that sounds like more than you want to take on, ask the buyer to get their own loan. You get paid in full at closing and never have to chase a payment.',
+        ],
+      },
+      {
+        h: 'When it makes sense, and when it doesn’t',
+        paras: [
+          'Owner financing fits a boat that is hard to get a loan on, a buyer with steady income and a solid down payment, and a seller who doesn’t need all the money today.',
+          'Say no if you still owe money on the boat. Your lender has first claim to it, and most loan agreements don’t let you sell without paying them off. Say no if the buyer has no down payment, wants to skip the paperwork, or plans to take the boat somewhere you couldn’t easily get it back from.',
+        ],
+      },
+      {
+        h: 'The papers you need',
+        list: [
+          'Purchase agreement: the price, the down payment and that the seller is financing the rest.',
+          'Promissory note: the buyer’s written promise to pay. It covers the amount, interest rate, due dates, late terms and what counts as a default.',
+          'Security agreement: this ties the debt to the boat. Without it you have a promise to pay, but no claim on the boat itself.',
+          'Bill of sale and title: signed over like any other sale, with you listed as the lienholder on the new title.',
+          'If a company is buying, a personal guarantee, so a real person is on the hook too.',
+        ],
+        paras: [
+          'Have a lawyer look over the note and the security agreement. States cap interest and set rules on taking property back.',
+        ],
+      },
+      {
+        h: 'Get your lien recorded (the step people skip)',
+        paras: [
+          'A signed security agreement counts between you and the buyer. Recording it is what warns everybody else. If you skip it, the buyer could sell the boat or borrow against it, and the next person may never know about you.',
+        ],
+      },
+      {
+        h: 'How to record it, by type of boat',
+        list: [
+          'State-titled boat: your lien goes on the title through the state’s titling agency. In Florida, you apply to have your name put on the title as the secured party. Texas Parks and Wildlife has a form for adding a lien to a boat title, and New York’s DMV takes a Notice of Lien that both the owner and the lienholder sign.',
+          'Coast Guard documented boat: the lien is a preferred ship mortgage, filed with the National Vessel Documentation Center. It has to cover the whole boat, state the amount owed, give both parties’ names and addresses, and be signed and acknowledged, which in practice means in front of a notary.',
+          'Boat in a state that doesn’t title it: ask a lawyer about a UCC-1, a public notice of your claim filed with the state.',
+          'Trailer and outboard: these may have their own titles, so they may need their own liens.',
+        ],
+      },
+      {
+        h: 'How to set the terms',
+        list: [
+          'Down payment: ask for enough that walking away would hurt. It should also cover the value the boat could lose, plus the cost of getting it back.',
+          'Length: keep it short. An older boat can lose value faster than a small payment pays it down.',
+          'Interest: check your state’s limit first. Charging nothing isn’t as simple as it sounds, because the IRS can treat part of the payments as interest when the contract charges little or none. Interest you collect is taxable income, so ask your tax person.',
+          'Payment method: automatic bank transfer, same day each month, with a shared record of the balance.',
+        ],
+      },
+      {
+        h: 'Closing day, step by step',
+        ordered: true,
+        list: [
+          'Check the buyer the way a lender would: photo ID, proof of income, and a credit report they pull and share with you.',
+          'Let the buyer do the survey and sea trial first.',
+          'Ask the state titling agency what it needs to list a private person as lienholder.',
+          'Get the buyer’s insurance in place before the boat moves, with proof that names you as loss payee, so you get paid if the boat is lost.',
+          'Sign the purchase agreement, note, security agreement and bill of sale. Confirm the down payment with your own bank.',
+          'File the title and lien paperwork together, in person if you can.',
+          'Hand over the keys once the lien paperwork is filed, and keep copies of everything.',
+        ],
+      },
+      {
+        h: 'Should you just keep the title until it’s paid off?',
+        paras: [
+          'Plenty of people do this, and it causes trouble for both sides. If the boat stays in your name, you may still be the owner on record when somebody gets hurt on it. And the buyer is paying for a boat they can’t prove is theirs. Moving the title to the buyer with your lien on it is the cleaner way. Who holds the paper title during the loan depends on the state.',
+        ],
+      },
+      {
+        h: 'If the buyer stops paying',
+        paras: [
+          'Call first. A missed payment is often a bad month, and a short written extension beats a fight. If that doesn’t work, send a written notice that follows the terms of your note.',
+          'After that, talk to a lawyer before you go get the boat. In general you can’t threaten anyone, break a lock or cause a scene, and there are rules about the notice you give and how you sell the boat afterward. On a documented boat, a court foreclosure is possible too, but one maritime attorney has put the typical legal cost well above $30,000.',
+        ],
+      },
+      {
+        h: 'If you’re the buyer',
+        list: [
+          'Run the HIN and check for liens before you pay anything. If the seller still has a loan, your payments might never reach their bank.',
+          'Get the boat titled in your name with the seller as lienholder.',
+          'Get a survey. No bank is going to insist on one, so you have to.',
+          'Pay in a way that leaves a record.',
+          'When you make the last payment, get a signed lien release and file it. You can’t cleanly sell the boat without it.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Both sides can start with the free HIN check and the free lien check at boatclosers.com.',
+          'BoatClosers ($249 flat) has a promissory note and a security agreement for seller financing, along with the purchase agreement, bill of sale and e-signing, all in one deal room. You fill in the loan terms. BoatClosers doesn’t check credit, collect the monthly payments, record your lien or hold your money.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Can I sell my boat and let the buyer make payments?',
+        a: 'Yes. Use a down payment, a signed promissory note and a security agreement, and record your lien on the title or with the Coast Guard before you hand over the boat.',
+      },
+      {
+        q: 'Can a private person be the lienholder on a boat title?',
+        a: 'In many states, yes. You don’t have to be a bank. The form, the fee and any limits depend on the state, so call the titling agency before closing day.',
+      },
+      {
+        q: 'Is a promissory note enough when I finance a boat?',
+        a: 'No. The note is only the promise to pay. The security agreement makes the boat the collateral, and recording the lien is what protects you if the buyer sells the boat, borrows against it or goes bankrupt.',
+      },
+      {
+        q: 'Do I have to charge interest on a boat I finance?',
+        a: 'Nothing forces you to write interest into the deal, but the IRS may treat part of the payments as interest if you charge little or none. States also cap how much you can charge. Ask a tax professional before you pick a number.',
+      },
+      {
+        q: 'Can I take the boat back if the buyer stops paying?',
+        a: 'Usually, if you have a signed security agreement and follow your state’s rules on default, notice and repossession. Without that agreement you may have to sue for the money instead. Talk to a lawyer before you go get the boat.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'finance-a-boat-from-a-private-seller', title: 'How to finance a boat from a private seller' },
+      { slug: 'sell-a-boat-with-a-lien', title: 'Selling a boat you still owe money on' },
+      { slug: 'boat-purchase-agreement', title: 'Boat purchase agreement: what it must include' },
+    ],
+    sources: [
+      { name: 'Florida Statutes 328.12, Security interests in vessels', url: 'https://www.flsenate.gov/Laws/Statutes/2024/328.12' },
+      { name: 'Texas Parks and Wildlife, Request to Release, Add or Correct a Lien (PWD 403)', url: 'https://tpwd.texas.gov/publications/pwdforms/media/pwd_0403_a0900_request_to_release_a_lien_add_new_lien_or_correct_lien.pdf' },
+      { name: 'New York DMV, Add or Remove a Lienholder', url: 'https://dmv.ny.gov/titles/add-or-remove-a-lienholder' },
+      { name: '46 U.S.C. 31321, Filing and recording vessel mortgages', url: 'https://www.govinfo.gov/link/uscode/46/31321' },
+      { name: '46 U.S.C. 31322, Preferred mortgages', url: 'https://www.govinfo.gov/link/uscode/46/31322' },
+      { name: 'IRS Publication 537, Installment Sales', url: 'https://irs.gov/publications/p537' },
+      { name: 'The Log, Ask the Attorney: buyer is not making payments', url: 'https://www.thelog.com/ask-the-attorney/my-boat-s-buyer-is-not-making-payments-what-do-i-do-now' },
+    ],
+  },
 ]
