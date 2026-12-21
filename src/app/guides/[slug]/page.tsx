@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { STATE_GUIDES, getStateGuide } from '@/lib/state-guides'
+import StateGuideLinks from '@/components/StateGuideLinks'
 import GuideOffer, { closingStartHref } from '@/components/GuideOffer'
 
 // Shared layout for the state-by-state boat bill of sale guides.
@@ -230,6 +231,8 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
             </Link>
           </div>
         </div>
+
+        <StateGuideLinks current={g.slug} />
 
         <h2 style={{ ...h2, fontSize: 22 }}>Official sources</h2>
         <ul style={{ fontSize: 16 }}>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import StateGuideLinks from '@/components/StateGuideLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
 const TITLE_FOR_SCHEMA = 'Boat Bill of Sale: What It Must Include to Hold Up'
@@ -249,6 +250,8 @@ export default function Page() {
             Start Your Deal
           </Link>
         </div>
+
+        <StateGuideLinks title="Boat bill of sale guides by state" />
       </article>
 
       <footer

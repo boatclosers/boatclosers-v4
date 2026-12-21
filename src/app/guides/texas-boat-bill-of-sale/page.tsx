@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import StateGuideLinks from '@/components/StateGuideLinks'
 
 // Texas boat bill of sale and title transfer guide.
 // Facts checked November 14, 2026 against Texas Parks and Wildlife (TPWD) and
@@ -326,6 +327,8 @@ export default function Page() {
             </Link>
           </div>
         </div>
+
+        <StateGuideLinks current="texas-boat-bill-of-sale" />
 
         <p style={{ fontSize: 13, opacity: 0.55, marginTop: 40 }}>
           This guide is general information, not legal or tax advice. Rules and fees change; confirm with{' '}
