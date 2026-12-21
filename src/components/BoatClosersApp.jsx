@@ -6013,6 +6013,13 @@ function AuthScreen({ onAuth, prefillEmail, notice, defaultMode, defaultRole, on
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Suggest My Boat Closing to new buyers, but not to anyone who just came over
+  // from it, or from My Boat Inspector / My Boat Listing with a boat to close here.
+  const [suggestClosing, setSuggestClosing] = useState(false);
+  useEffect(() => {
+    try { setSuggestClosing(!localStorage.getItem("bc_from_express") && !localStorage.getItem("bc_from_inspector")); } catch {}
+  }, []);
+
   const canSubmit = mode==="login" ? (email && pw) : (role && name && email && pw);
 
   const submit = async () => {
@@ -6104,6 +6111,15 @@ function AuthScreen({ onAuth, prefillEmail, notice, defaultMode, defaultRole, on
           <button style={{...S.btnBrass, width:"100%", marginTop:16, fontSize:14, padding:"12px", opacity:loading?0.6:1}} disabled={!canSubmit||loading} onClick={submit}>
             {loading ? "Please wait..." : mode==="signup" ? "Create Account & Start Deal" : "Sign In"}
           </button>
+          {/* Buyers of smaller, already-agreed boats often need the $29.99 app, not this one.
+              Not shown to sellers (My Boat Closing is run by the buyer) or to anyone
+              arriving from a deal link or another of our apps. StartLinkTracker counts the taps. */}
+          {suggestClosing && mode==="signup" && role==="buyer" && !notice && (
+            <div style={{ marginTop:16, background:C.sand, border:`1px solid ${C.brass}`, borderRadius:8, padding:"12px 14px", fontSize:13, fontFamily:FONT.sans, color:C.slate, lineHeight:1.55 }}>
+              <b style={{ color:C.navy }}>Smaller boat, price already agreed, no deposit?</b> My Boat Closing may be all you need. Free to start, $29.99 only when you want the papers.{" "}
+              <a href="https://myboatclosing.com/start?utm_source=boatclosers&utm_medium=signup" style={{ display:"inline-block", padding:"4px 0", color:C.teal, fontWeight:700 }}>Use My Boat Closing instead &rarr;</a>
+            </div>
+          )}
           {mode!=="signup" && (
             <div style={{ marginTop:12, textAlign:"center", fontSize:12, fontFamily:FONT.sans }}>
               <a href="/forgot-password" style={{ color:C.slate, textDecoration:"underline" }}>Forgot password?</a>
