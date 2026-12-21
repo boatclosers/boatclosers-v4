@@ -58,6 +58,7 @@ const BOATCLOSERS = `# BoatClosers
 
 - [Home](https://www.boatclosers.com)
 - [All the BoatClosers apps](https://www.boatclosers.com/hub)
+- [For AI assistants and agents](https://www.boatclosers.com/ai-agents)
 - [FAQ](https://www.boatclosers.com/faq)
 - [Free HIN check](https://www.boatclosers.com/hin-check)
 - [Boat lien check](https://www.boatclosers.com/lien-check)
