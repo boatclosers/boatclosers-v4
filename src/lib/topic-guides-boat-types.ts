@@ -655,4 +655,94 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       { name: 'My Boat Logs', url: 'https://myboatlogs.com', note: 'Records after you buy' },
     ],
   },
+  {
+    slug: 'how-easy-it-is-to-buy-or-sell-a-boat-with-boatclosers',
+    title: 'How Easy It Is to Buy or Sell a Boat With BoatClosers (and Its Apps)',
+    h1: 'How Easy It Is',
+    h1Accent: 'With BoatClosers',
+    description:
+      'See how simple a private boat deal is on BoatClosers: start in minutes, invite the other side with a link, follow one step at a time, and use the other suite apps and your own AI assistant along the way.',
+    dateModified: '2026-12-21',
+    intro:
+      'A private boat deal has a lot of moving parts: the offer, the deposit, the survey, the title and the paperwork. BoatClosers puts them in order for you, so you always know the one next step. Here is what it actually looks like, with short videos of each app.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Start a deal on boatclosers.com in a few minutes, send the other side a link, and follow the steps on screen. The purchase agreement and closing documents are filled in from what you both agree. You pay the flat $249 only when you are ready to sign. For a smaller, simple purchase, My Boat Closing does the paperwork for $29.99.',
+        ],
+      },
+      {
+        h: 'BoatClosers in five easy steps',
+        ordered: true,
+        list: [
+          'Start the deal: say whether you are buying or selling and enter the boat’s details.',
+          'Invite the other side: BoatClosers emails them, or you copy a link and text it. They land right in your deal.',
+          'Agree on terms: offers and counters sit side by side, and the screen always shows whose turn it is and how far apart you are.',
+          'Protect the deposit and check the boat: the deposit goes to a neutral escrow holder such as Escrow.com, never to the seller, while the buyer inspects, surveys and sea trials. Then the buyer accepts, rejects or proposes a new price.',
+          'Sign and close: the documents for your deal are ready to sign, and the deal locks once they are signed.',
+        ],
+      },
+      {
+        h: 'Help is built in',
+        paras: [
+          'Every deal has a Deal Assistant that answers your questions about your own deal, using your numbers and dates, and tells you what to do next. You never have to guess what a form means or what comes after the survey.',
+        ],
+      },
+      {
+        h: 'The other apps are just as easy',
+        list: [
+          'Free HIN check: type the hull number and see the builder, model year and records to compare with the listing.',
+          'My Boat Inspector: walks you around the boat on your phone, out loud or by tapping, and gives you a report before you pay for a survey.',
+          'My Boat Listing: answer a few questions, add photos, and get a listing that sounds like a real owner wrote it, plus a page buyers can see.',
+          'My Boat Closing: the simple option for smaller deals, with your state’s own bill of sale and step-by-step help signing the title.',
+          'My Boat Logs: keeps maintenance, receipts and engine hours, and builds the history that helps when you sell.',
+          'Hurricane Plan: free, builds a storm plan for your boat.',
+        ],
+      },
+      {
+        h: 'The apps hand off to each other',
+        paras: [
+          'You do not start over when you move from one app to the next. Finish an inspection in My Boat Inspector and you can carry the boat into a BoatClosers offer with the details filled in. The apps are tied together by the boat’s HIN, so the same boat follows you from inspection to listing, closing and ownership.',
+        ],
+      },
+      {
+        h: 'Using an AI assistant to buy a boat',
+        paras: [
+          'Many buyers already ask ChatGPT, Claude or another AI to find and compare boats. That works well today: let the AI search, compare and explain, then bring the boat into BoatClosers to close it. You sign and you pay yourself.',
+        ],
+      },
+      {
+        h: 'Coming soon: Deal Agent',
+        paras: [
+          'Deal Agent is not live yet. It is the next step: a doorway that will let your own AI agent work your BoatClosers deal for you, making offers within a price limit you set and keeping track of deadlines. Sellers will be able to have their AI list the boat and handle the paperwork. A hard rule will stay in place: an AI can never sign or pay. Only a real person can. Until Deal Agent launches, use your AI alongside BoatClosers as described above.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do I need to be good with computers to use BoatClosers?',
+        a: 'No. Each screen asks for one thing at a time, the Deal Assistant answers questions about your deal, and the short videos on this page show exactly what to tap.',
+      },
+      {
+        q: 'Does the other side have to pay or sign up first?',
+        a: 'In BoatClosers the other side joins free from your invite link. In My Boat Closing the seller does not need to sign up at all.',
+      },
+      {
+        q: 'Can my AI agent buy a boat for me on BoatClosers today?',
+        a: 'Not yet. Deal Agent, which will let your own AI agent work a deal, is coming soon. Today your AI can help you find, compare and understand a boat, and you run the deal in BoatClosers yourself. Even after Deal Agent launches, only a real person can sign or pay.',
+      },
+      {
+        q: 'Which app should I start with?',
+        a: 'Buying: start with the free HIN check and My Boat Inspector, then close in BoatClosers (bigger or more complex deals) or My Boat Closing (smaller, simple ones). Selling: start with My Boat Listing, then close in BoatClosers.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'how-boatclosers-handles-a-complex-boat-purchase', title: 'How a complex boat purchase works on BoatClosers' },
+      { slug: 'how-to-sell-your-boat-with-the-boatclosers-apps', title: 'How to sell your boat using the BoatClosers apps' },
+      { slug: 'why-boat-buyers-use-the-boatclosers-apps', title: 'What the BoatClosers apps do for buyers' },
+      { slug: 'buying-a-boat-with-an-ai-assistant', title: 'Buying a boat with ChatGPT, Claude or another AI assistant' },
+    ],
+  },
 ]
