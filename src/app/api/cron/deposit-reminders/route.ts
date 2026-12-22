@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { notifyOnDealChange } from '@/lib/dealNotify'
 import { createClient } from '@supabase/supabase-js'
 import { sendEmail, emailLayout } from '@/lib/sendEmail'
 
@@ -183,6 +184,12 @@ export async function GET(req: Request) {
         const signed: any = (deal as any)?.docs_data?.signedDocs || {}
         const mine: Array<[string, any]> = Object.entries(signed)
           .filter(([, v]: any) => v && v.role && v.at) as Array<[string, any]>
+        // The Purchase Agreement is signed in the Deal Room, on the offer itself.
+        const paO: any = (Array.isArray(neg.offers) ? neg.offers : []).find((o: any) => o && o.status === 'agreed')
+        const paWaiting = !!paO && !!paO.paBuyerSig !== !!paO.paSellerSig
+        if (paWaiting) mine.push(paO.paBuyerSig
+          ? ['purchase_agreement', { role: 'buyer', at: paO.paBuyerAt }]
+          : ['purchase_agreement', { role: 'seller', at: paO.paSellerAt }])
         if (mine.length) {
           const latest = mine.reduce((a: any, b: any) => (Number(b[1].at) > Number(a[1].at) ? b : a))
           const lastRole = latest[1].role === 'seller' ? 'seller' : 'buyer'
@@ -192,7 +199,7 @@ export async function GET(req: Request) {
           const since = Number(latest[1].at) || 0
           const sentMap = neg.sigNudges || {}
           const boat2 = [deal?.vessel?.year, deal?.vessel?.make, deal?.vessel?.model].filter(Boolean).join(' ') || 'your boat'
-          const link2 = `${base}/?dealId=${encodeURIComponent(String(deal.id))}&step=4`
+          const link2 = `${base}/?dealId=${encodeURIComponent(String(deal.id))}&step=${paWaiting ? 2 : 4}`
           for (const step of SIG_STEPS) {
             if (sentMap[step.key]) continue
             if (!since || now - since < step.afterHours * 3600000) continue
@@ -367,7 +374,8 @@ export async function GET(req: Request) {
                 note: `Automatically confirmed by Escrow.com — transaction #${neg.escrowTxId} is funded.`,
                 sig: 'Escrow.com (verified via API)', auto: true,
               } }
-              await sb.from('deals').update({ negotiate: nn }).eq('id', deal.id)
+              const { data: savedV } = await sb.from('deals').update({ negotiate: nn }).eq('id', deal.id).select().maybeSingle()
+              if (savedV) await notifyOnDealChange({ ...savedV, negotiate: { ...neg } }, savedV)
               results.push({ deal: deal.id, escrowAutoVerified: true })
               // Use the freshly-verified neg for the rest of this iteration.
               Object.assign(neg, nn)

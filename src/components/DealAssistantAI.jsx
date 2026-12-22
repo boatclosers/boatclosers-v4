@@ -200,6 +200,9 @@ function ConnectAI({ token }) {
     setBusy(false);
   };
   const box = { background: K.white, border: `1px solid ${K.line}`, borderRadius: 14, padding: "12px 14px", marginBottom: 12 };
+  // The connector needs its own table. Until that is switched on, say so plainly
+  // instead of offering a button that can only fail.
+  if (state.unavailable) return <div style={box}><b>Connecting your own AI isn't available yet.</b><div style={{ color: K.slate, marginTop: 4 }}>The Ask tab answers questions about this deal, and its ChatGPT and Claude buttons open your own AI with the details filled in.</div></div>;
   const primary = { width: "100%", minHeight: 46, border: 0, borderRadius: 12, background: K.navy, color: K.white, fontWeight: 600, fontSize: 14.5, cursor: "pointer", fontFamily: FONT.sans };
   return (
     <div style={{ fontSize: 14, lineHeight: 1.55 }}>

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { notifyOnDealChange } from '@/lib/dealNotify'
 import { createClient } from '@supabase/supabase-js'
 import { partyOf } from '@/lib/dealAuth'
 
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
     const sb = admin()
     const { data: deal, error } = await sb
       .from('deals')
-      .select('id, negotiate')
+      .select('*')
       .eq('id', dealId)
       .single()
 
@@ -135,8 +136,8 @@ export async function POST(req: Request) {
           auto: true,
         },
       }
-      const { error: upErr } = await sb.from('deals').update({ negotiate: updatedNeg }).eq('id', dealId)
-      if (!upErr) autoVerified = true
+      const { data: saved, error: upErr } = await sb.from('deals').update({ negotiate: updatedNeg }).eq('id', dealId).select().maybeSingle()
+      if (!upErr) { autoVerified = true; if (saved) await notifyOnDealChange(deal, saved) }
     }
 
     return NextResponse.json({

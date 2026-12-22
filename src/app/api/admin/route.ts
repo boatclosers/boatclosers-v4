@@ -691,7 +691,7 @@ export async function POST(req: Request) {
       }
       else if (body.action === 'adminReopenDeal') {
         // Undo a finalize / cancel so the deal can move again.
-        delete neg.dealFinalized; delete neg.canceled; delete neg.depositEnded
+        delete neg.dealFinalized; delete neg.canceled; delete neg.depositEnded; delete neg.closeSign
         negPatch = { ...neg }
         patch.status = 'active'
         patch.finalized_at = null

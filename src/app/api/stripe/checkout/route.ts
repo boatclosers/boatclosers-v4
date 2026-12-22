@@ -77,6 +77,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'This deal is closed.' }, { status: 409 })
     }
 
+    // Nobody pays for an agreement that isn't signed by both people yet.
+    const agreedOffer = (Array.isArray(neg.offers) ? neg.offers : []).find((o: any) => o?.status === 'agreed' || o?.status === 'accepted')
+    if (!agreedOffer || !agreedOffer.paBuyerSig || !agreedOffer.paSellerSig) {
+      return NextResponse.json({ error: 'You both need to sign the Purchase Agreement first. Then this payment locks it in.' }, { status: 409 })
+    }
+
     // The fee is ours to set. A split is only honoured when the deal itself says so.
     const split = neg.payPlan === 'split'
     const baseAmount = split ? FEE_HALF_CENTS : FEE_FULL_CENTS
