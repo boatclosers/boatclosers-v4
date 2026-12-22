@@ -277,7 +277,7 @@ export default function Page() {
             BoatClosers turns the back and forth into a structured record: written
             offers and counters, deposit-backed and time-stamped, with contingencies
             in the agreement and the deposit in escrow. 56 professional documents,
-            flat $249, paid only when you are ready to sign.
+            flat $249, paid only after you both sign.
           </p>
           <Link
             href="/"

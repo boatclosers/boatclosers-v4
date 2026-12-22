@@ -375,7 +375,7 @@ export default function Page() {
             BoatClosers guides a private buyer and seller through every step above:
             deposit-backed offers, organized negotiation, secure escrow, and 56
             professional documents generated and ready to sign. Flat $249, paid only
-            when you are ready to sign.
+            after you both sign.
           </p>
           <Link
             href="/"

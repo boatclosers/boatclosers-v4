@@ -184,7 +184,7 @@ export default function Page() {
             BoatClosers is an online platform for private vessel transactions:
             offers, escrow, inspections and paperwork in one deal room both sides
             share. Look inside a sample deal before you sign up. Flat $249, paid
-            only when you are ready to sign.
+            only after you both sign.
           </p>
           <Link
             href="/#preview"

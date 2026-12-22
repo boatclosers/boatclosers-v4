@@ -235,7 +235,7 @@ export default function RoleGuide({
             Ready to run your deal this way?
           </h2>
           <p style={{ fontFamily: sans, fontSize: 15.5, lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', margin: '0 auto 22px', maxWidth: 480 }}>
-            Open a free deal room, invite the other side, and follow these steps in order. Pay $249 only when you are ready to sign.
+            Open a free deal room, invite the other side, and follow these steps in order. Pay $249 only after you both sign.
           </p>
           {cta(true)}
           <div style={{ marginTop: 16 }}>

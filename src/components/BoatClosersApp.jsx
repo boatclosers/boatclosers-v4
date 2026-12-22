@@ -2699,7 +2699,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
             <h1 style={S.h1}>{myRole==="seller" ? "Review the Offer" : compact ? "Your offer is ready" : "Build Your Offer"}</h1>
             <p style={{ fontSize:13, fontFamily:FONT.sans, color:C.slate }}>{compact ? "Read it over, then send. Nothing is binding until you have both signed." : myRole==="seller"
               ? "Set your asking price, then review the buyer\u2019s offer when it arrives. You can accept it, counter on price, or flag a conflict on the terms. Free until you lock the deal."
-              : "Set your price and deposit \u2014 plus contingencies and dates if your deal needs them \u2014 and send it. The seller can accept, counter, or flag a conflict. It stays free until a full offer is accepted and you\u2019re ready to sign."}</p>
+              : "Set your price and deposit \u2014 plus contingencies and dates if your deal needs them \u2014 and send it. The seller can accept, counter, or flag a conflict. It stays free until you have both signed."}</p>
           </>
         )}
       </div>
@@ -6459,7 +6459,7 @@ function ProductPreview({ F, X, isMobile, onStart }) {
 
         <div style={{ textAlign:"center", marginTop:22 }}>
           <button onClick={()=>onStart()} style={{ background:C.brass, color:C.navy, border:"none", borderRadius:3, padding:"13px 30px", fontSize:15, fontWeight:600, fontFamily:sans, cursor:"pointer" }}>{idx === last ? "Start your own deal — free" : "Open your own deal room — free"}</button>
-          <div style={{ fontFamily:sans, fontSize:11, color:"rgba(255,255,255,0.4)", marginTop:10 }}>Sample data for illustration · pay $249 only when you're ready to sign</div>
+          <div style={{ fontFamily:sans, fontSize:11, color:"rgba(255,255,255,0.4)", marginTop:10 }}>Sample data for illustration · pay $249 only after you both sign</div>
         </div>
       </div>
     </div>

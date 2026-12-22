@@ -99,7 +99,7 @@ export default function Page() {
       <div style={ctaBoxStyle}>
         <h3 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 24, marginTop: 0 }}>Already have a buyer?</h3>
         <p style={{ ...pStyle, marginBottom: 26 }}>
-          Open a deal room and send your buyer the link. Flat $249, paid only when you&apos;re ready to sign.
+          Open a deal room and send your buyer the link. Flat $249, paid only after you both sign.
         </p>
         <Link href="/?start=seller" style={buttonStyle}>
           Start Your Private Sale

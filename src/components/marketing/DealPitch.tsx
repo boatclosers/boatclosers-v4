@@ -10,7 +10,7 @@ export type Role = 'buyer' | 'seller'
 
 export const startHref = (role: Role) => `/?start=${role}`
 
-const TRUST = ['Flat $249 per deal', 'Pay only when you’re ready to sign', 'The other party joins free', 'We never hold your money']
+const TRUST = ['Flat $249 per deal', 'Pay only after you both sign', 'The other party joins free', 'We never hold your money']
 
 /** A row of short facts that answer "what's the catch?" at a glance. */
 export function TrustStrip() {
