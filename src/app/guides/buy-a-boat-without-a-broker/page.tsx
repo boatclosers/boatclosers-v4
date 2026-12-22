@@ -343,7 +343,7 @@ export default function Page() {
             have software keep track of it, BoatClosers handles the offer, the purchase
             agreement, the escrow steps, the survey deadline and the closing documents,
             including Florida&rsquo;s vessel title application. Flat $249, whatever the
-            boat costs, paid only when you are ready to sign. Escrow fees are separate.
+            boat costs, paid only after you both sign. Escrow fees are separate.
           </p>
           <Link
             href="/"

@@ -273,8 +273,7 @@ export default function Page() {
             BoatClosers does not survey boats. It makes sure the survey happens at the
             right point in the deal, with the contingency in writing and the deposit
             held in escrow until the findings are in. Deposit-backed offers, organized
-            negotiation, and 56 professional documents. Flat $249, paid only when you
-            are ready to sign.
+            negotiation, and 56 professional documents. Flat $249, paid only after you both sign.
           </p>
           <Link
             href="/"

@@ -66,7 +66,7 @@ export default function GuideOffer({ kind, state }: { kind: 'mbc' | 'bc' | 'both
           </div>
           <p style={{ margin: '0 0 18px', fontSize: 16, lineHeight: 1.6 }}>
             BoatClosers puts the offer, the escrow deposit terms, the survey dates and the closing papers in one place you
-            both can see. Free to start. $249 flat, paid only when you’re ready to sign.
+            both can see. Free to start. $249 flat, paid only after you both sign.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <a href="/?start=buyer" style={btn}>

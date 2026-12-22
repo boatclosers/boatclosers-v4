@@ -233,7 +233,7 @@ export default function Page() {
             BoatClosers generates the bill of sale and 55 other professional documents
             from your deal details, with the right variant for your vessel type and
             state. Deposit-backed offers and secure escrow included. Flat $249, paid
-            only when you are ready to sign.
+            only after you both sign.
           </p>
           <Link
             href="/"

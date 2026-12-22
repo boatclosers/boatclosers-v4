@@ -329,7 +329,7 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
     faq: [
       {
         q: 'Who pays the $249?',
-        a: 'Whoever opens the deal pays it, when the deal is ready to sign. The other party joins free. Escrow fees, if you use Escrow.com, are separate.',
+        a: 'Whoever opens the deal pays it, after both sides sign the agreement. The other party joins free. Escrow fees, if you use Escrow.com, are separate.',
       },
       {
         q: 'What if the survey finds problems?',
@@ -557,7 +557,7 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       },
       {
         q: 'Who pays for BoatClosers when I sell?',
-        a: 'Whoever opens the deal pays the $249 when it is ready to sign; the other party joins free.',
+        a: 'Whoever opens the deal pays the $249 after both sides sign the agreement; the other party joins free.',
       },
     ],
     cta: 'bc',

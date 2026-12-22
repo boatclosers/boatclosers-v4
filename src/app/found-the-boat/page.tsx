@@ -191,7 +191,7 @@ export default async function Page({
         <p style={{ ...pStyle, marginBottom: 26 }}>
           Don&apos;t do the most important part of the deal over text. Open a BoatClosers deal room: a written offer the
           seller can accept or counter, the deposit held by a neutral escrow company, guided survey steps, and every
-          document filled in and signed. Flat $249, paid only when you&apos;re ready to sign.
+          document filled in and signed. Flat $249, paid only after you both sign.
         </p>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
           <Link href={startHref('buyer')} style={buttonStyle}>

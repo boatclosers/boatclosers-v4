@@ -280,7 +280,7 @@ export default function Page() {
             BoatClosers puts the survey contingency in the purchase agreement, holds
             the deposit in escrow until the window closes, and keeps the renegotiation
             organized and documented. Deposit-backed offers and 56 professional
-            documents. Flat $249, paid only when you are ready to sign.
+            documents. Flat $249, paid only after you both sign.
           </p>
           <Link
             href="/"

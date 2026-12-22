@@ -258,7 +258,7 @@ export default function Page() {
             BoatClosers turns a private conversation into a structured transaction:
             deposit-backed offers, organized negotiation, secure escrow, and 56
             professional documents generated and ready to sign. No broker, no
-            commission. Flat $249, paid only when you are ready to sign.
+            commission. Flat $249, paid only after you both sign.
           </p>
           <Link
             href="/"

@@ -50,7 +50,7 @@ const BOATCLOSERS = `# BoatClosers
 
 ## Pricing
 
-- Free to start. $249 flat per transaction, paid when the deal is ready to sign, whatever the boat costs.
+- Free to start. $249 flat per transaction, paid after both sides sign the agreement, whatever the boat costs.
 - Whoever starts the deal pays; the other party joins free.
 - Escrow.com fees, if used, are separate.
 

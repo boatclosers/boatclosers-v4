@@ -76,7 +76,7 @@ export const boatClosersApp = {
     '@type': 'Offer',
     price: '249',
     priceCurrency: 'USD',
-    description: 'Flat fee per boat sale. Free to start; paid when the deal is ready to sign. Escrow.com fees, if used, are separate.',
+    description: 'Flat fee per boat sale. Free to start; paid after both sides sign the agreement. Escrow.com fees, if used, are separate.',
   },
   featureList: [
     'Shared deal room for buyer and seller',

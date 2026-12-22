@@ -91,7 +91,7 @@ export default function Page() {
         </div>
         <p style={{ fontSize: 16, lineHeight: 1.6, margin: '0 0 16px' }}>
           A BoatClosers deal room walks buyer and seller through every one: written offers, the deposit in escrow, the
-          survey window, and every document filled in and signed. Flat $249, paid only when you&apos;re ready to sign. The
+          survey window, and every document filled in and signed. Flat $249, paid only after you both sign. The
           other party joins free.
         </p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

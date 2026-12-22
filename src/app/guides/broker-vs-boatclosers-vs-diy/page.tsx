@@ -212,8 +212,7 @@ export default function Page() {
             <h3 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 24, marginTop: 0 }}>Found your buyer?</h3>
             <p style={{ marginBottom: 26 }}>
               Open a deal room and run the sale the way a broker would close it: offers, a deposit held by a neutral
-              party, guided survey steps, and every document filled in and signed. Flat $249, paid only when you’re
-              ready to sign.
+              party, guided survey steps, and every document filled in and signed. Flat $249, paid only after you both sign.
             </p>
             <Link
               href="/"
