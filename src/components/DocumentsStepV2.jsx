@@ -12,6 +12,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { stateInfo, STATES } from "@/lib/express/states";
 import { DOCUMENTS, fillDocument } from "../data/documents";
+import { purchaseAgreementHtml, amendmentHtml, amendmentSigned } from "../lib/purchaseAgreement";
 import { FONT } from "../lib/theme";
 import { emo } from "./Icon";
 
@@ -213,7 +214,7 @@ function FillInForm({ doc, blanks, initial, C, onKeep, onSave, onCancel }) {
 function DocsAssistant({ C, myRole, seen, onSeen }) {
   // Open on the first visit so the reasoning is read once, collapsed after so it
   // stops being a wall of text between the heading and the work.
-  const [open, setOpen] = useState(!seen);
+  const [open, setOpen] = useState(false);
   useEffect(() => { if (!seen) onSeen(); }, []); // eslint-disable-line
   const isBuyer = myRole !== "seller";
   return (
@@ -400,8 +401,8 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
     ...((_va && _va.sig)
       ? { acceptance: { name: _va.sig, date: _va.date || today(), prefilled: true } }
       : {}),
-    ...((_ad && (_ad.newPrice || _ad.buyer))
-      ? { renegotiation: { name: _ad.buyer || parties.buyer.name || "Buyer", date: _ad.date || today(), prefilled: true } }
+    ...(amendmentSigned(_ad)
+      ? { renegotiation: { name: `${_ad.buyerSig} & ${_ad.sellerSig}`, date: _ad.sellerDate || _ad.buyerDate || today(), prefilled: true } }
       : {}),
     // The Earnest Money Deposit Receipt is signed back in the deposit step (it lives
     // on negotiate.depositProof / depositVerification). Without this, the Documents
@@ -494,7 +495,10 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
     .replace(/(href|src)\s*=\s*(["']?)\s*javascript:[^"'>]*\2/gi, '$1="#"');
   const [activeDoc, setActiveDoc] = useState(null); // the one document currently opened for work
   // Collapsible groups — required group open by default, the rest collapsed.
-  const [openGroups, setOpenGroups] = useState({ "Closing Instruments": true });
+  const [openGroups, setOpenGroups] = useState({});
+  // The full library is for the unusual sale. Most people only ever need the list
+  // at the top, so it stays folded, and opening one document shows just that one.
+  const [showAll, setShowAll] = useState(false);
   // ── Florida detection ──────────────────────────────────────────────────────
   // Look for Florida in the buyer, seller, or vessel location. If found, the
   // official FL state forms are surfaced automatically. If not found, the user can
@@ -518,7 +522,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   const [docOptIn, setDocOptIn] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizMore, setQuizMore] = useState(false);
-  const [quiz, setQuiz] = useState({ pay:"", trailer:false, documented:false, florida:false, lien:false, estate:false, coowner:false, entity:false, poa:false, tradein:false, gift:false, sellerfin:false, losttitle:false, lostreg:false, survey:false, defects:false });
+  const [quiz, setQuiz] = useState({ pay: negotiate?.paymentType === "finance" ? "finance" : "", trailer: vessel?.trailerIncluded === "yes", documented:false, florida:false, lien: negotiate?.sellerHasLien === "yes", estate:false, coowner:false, entity:false, poa:false, tradein:false, gift:false, sellerfin:false, losttitle:false, lostreg:false, survey:false, defects:false });
   // documentedActive / floridaActive computed after quiz so the quiz answers count.
   const documentedActive = docDetected || docOptIn || !!quiz.documented;
   const floridaActive = flDetected || flOptIn || !!quiz.florida;
@@ -602,7 +606,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   const saveFields = (docId, draft) => {
     const clean = {};
     Object.keys(draft || {}).forEach(k => {
-      clean[k] = sanitizeHtml(String(draft[k] || "")).replace(/<[^>]*>/g, "").slice(0, 300);
+      clean[k] = sanitizeHtml(String(draft[k] || "")).replace(/<[^>]*>/g, "").slice(0, 1000);
     });
     const next = { ...fieldState, [docId]: { ...(fieldState[docId] || {}), ...clean } };
     LOCAL_FILLS.fields[docId] = { ...(LOCAL_FILLS.fields[docId] || {}), ...clean };
@@ -612,7 +616,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   const setField = (docId, key, val) => {
     // Typed values are plain text only — scrub anything markup-like before it is
     // stored, printed, or emailed to the other party.
-    const clean = sanitizeHtml(String(val || "")).replace(/<[^>]*>/g, "").slice(0, 300);
+    const clean = sanitizeHtml(String(val || "")).replace(/<[^>]*>/g, "").slice(0, 1000);
     const next = { ...fieldState, [docId]: { ...(fieldState[docId]||{}), [key]: clean } };
     LOCAL_FILLS.fields[docId] = { ...(LOCAL_FILLS.fields[docId] || {}), [key]: clean };
     saveFills(dealId);
@@ -625,7 +629,10 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   // locked deal look editable. Viewing, printing and sending stay open — that record
   // of the sale is exactly what the parties paid for.
   const frozen = !!(negotiate && negotiate.dealFinalized);
-  const canEditDoc = (doc) => !frozen && (!doc.editRole || doc.editRole === myRole);
+  // Once anyone has signed a document its blanks are closed: nobody edits the
+  // page someone already put their name to.
+  const canEditDoc = (doc) => !frozen && !signed[doc.id] && (!doc.editRole || doc.editRole === myRole);
+  const DEFECTS_FK = "as_is_acknowledgment:0";
   // Turn the "____" blanks in a document (outside the signature block) into
   // fillable spans the right party can type into.
   const prepHtml = (rawHtml, docId) => {
@@ -644,6 +651,10 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
 
   // Open one document into focused view: mark it active, show its filled body,
   // and make sure its group is expanded.
+  const closeDoc = () => {
+    setActiveDoc(null);
+    setTimeout(() => { const el = document.getElementById("bc-required"); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+  };
   const openDoc = (docId) => {
     // Some documents are hidden by showIf until the deal calls for them — the USCG
     // transfer needs a documentation number, the lien release needs a lien. When
@@ -720,7 +731,9 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   }, []); // eslint-disable-line
   const deal = {
     dealRef,
-    effectiveDate: longDate(today()),
+    // Every other document points back to the agreement by the date it was signed.
+    effectiveDate: _accOffer?.paTerms?.effectiveDate || longDate(_accOffer?.paDate || today()),
+    noLien: negotiate.sellerHasLien === "no",
     sellerName: parties.seller.name || _accOffer?.paSellerSig || BLANK,
     sellerAddress: `${parties.seller.address||""} ${parties.seller.city||""} ${parties.seller.stateZip||""}`.trim() || BLANK,
     buyerName: parties.buyer.name || _accOffer?.paBuyerSig || BLANK,
@@ -744,7 +757,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
     vesselState: vessel.regState || vessel.location || BLANK,
     engineDesc: engineParts ? `${vessel.engineCount||"1"} × ${engineParts}` : BLANK,
     salePrice: fmt(agreed), salePriceWords: priceToWords(agreed),
-    depositAmount: fmt(dep), depositPct: (_acc?.escrowPct ?? negotiate.escrowPct ?? 0)+"%",
+    depositAmount: fmt(dep), depositPct: agreed ? `${Math.round((dep / agreed) * 1000) / 10}%` : "0%",
     balanceDue: fmt(Math.max(0, agreed-dep)),
     reducedPrice: "", reduction: "",
     closingDate: longDate(terms.closingDate || negotiate.closingDate || _accOffer?.closingDate || BLANK),
@@ -761,19 +774,20 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
     paymentType: negotiate.paymentType || "",
     docStatus: signed,
     // Title & Government pack signals + fillable fields
-    hasLien: !!(negotiate.sellerHasLien || data.hasLien),
+    hasLien: negotiate.sellerHasLien === "yes" || !!data.hasLien,
   };
 
   // ── Map curated docs onto app IDs so the Closing step stays in sync ──
   const ID_MAP = { psa:"purchase_agreement", bos:"bill_of_sale", dep:"deposit_receipt", asis:"as_is_acknowledgment", stmt:"closing_statement", accept:"acceptance", amend:"renegotiation", term:"rejection" };
   const REQUIRED = new Set(["purchase_agreement","bill_of_sale","deposit_receipt","as_is_acknowledgment","closing_statement","acceptance"]);
-  const hasAddendum = !!(negotiate?.addendum && (negotiate.addendum.newPrice || negotiate.addendum.buyer));
+  const hasAddendum = amendmentSigned(negotiate?.addendum);
+  const hasDeposit = dep > 0;
   const DOC_SET = DOCUMENTS
     .filter(d => typeof d.showIf !== "function" || d.showIf(deal) || forcedDocs.includes(ID_MAP[d.id] || d.id))
     // State and federal forms are always available. They used to be hidden behind an
     // "Add" box, which meant a customer who needed one had to know it existed before
     // they could find it. Detection now decides what we RECOMMEND, not what exists.
-    .map(d => { const mid = ID_MAP[d.id]||d.id; return { ...d, id: mid, required: REQUIRED.has(mid) || (mid==="renegotiation" && hasAddendum) }; });
+    .map(d => { const mid = ID_MAP[d.id]||d.id; return { ...d, id: mid, required: (REQUIRED.has(mid) && (mid !== "deposit_receipt" || hasDeposit)) || (mid==="renegotiation" && hasAddendum) }; });
   const GROUPS = [...new Set(DOC_SET.map(d=>d.group))];
 
   // Bill of Sale gets its own dedicated box — it's the document that actually
@@ -1026,10 +1040,15 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   const setAction = (id, action) => setDocAction(d => ({ ...d, [id]: d[id] === action ? null : action }));
   // Turn a filled in-app document into a self-contained HTML file so it can be
   const getDocHtml = (docObj) => {
-    const key = JSON.stringify(deal);
+    const key = JSON.stringify([deal, _acc?.paTerms, _acc?.paBuyerSig, _acc?.paSellerSig, negotiate?.addendum]);
     if (htmlCache.current.key !== key) htmlCache.current = { key, map: {} };
     const m = htmlCache.current.map;
-    if (!m[docObj.id]) m[docObj.id] = prepHtml(fillDocument(docObj, deal), docObj.id);
+    // The agreement and a price change are signed records: show exactly what was
+    // signed, never a fresh copy built from today's deal details.
+    if (!m[docObj.id]) m[docObj.id] =
+      docObj.id === "purchase_agreement" && _acc ? purchaseAgreementHtml(_acc, vessel, parties, today()).replace(/\u2591MISSING\u2591/g, '<span class="bc-missing">________</span>')
+      : docObj.id === "renegotiation" && negotiate?.addendum?.buyerSig ? amendmentHtml(_acc, vessel, parties, negotiate.addendum)
+      : prepHtml(fillDocument(docObj, deal), docObj.id);
     return m[docObj.id];
   };
 
@@ -1044,7 +1063,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
     const sig = signed[docId];
     if (!sig || !sig.date) return html;
     const stamp = niceDate(sig.date);
-    // Signing offline or uploading a notarised copy covers both sides at once.
+    // Signing offline or uploading a notarized copy covers both sides at once.
     const bothSides = !!(sig.manual || sig.uploaded || sig.notarizedOffline);
     const who = sig.role === "seller" ? "seller" : sig.role === "buyer" ? "buyer" : null;
     const lines = (html.match(/Date:\s*_{4,}/g) || []).length;
@@ -1400,19 +1419,10 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
         </div>
       )}
 
-      <div style={{ background:C.tealLight, border:`1px solid ${C.teal}`, borderRadius:6, padding:"10px 14px", marginBottom:16, fontSize:11, fontFamily:FONT.sans, color:C.teal, lineHeight:1.8 }}>
-        <strong>Each document has five options:</strong> &nbsp;
-        {emo("✏")} <strong>E-Sign</strong> — type your name to sign in-app &nbsp;·&nbsp;
-        {emo("✍")} <strong>Manual Sign</strong> — record wet ink signatures &nbsp;·&nbsp;
-        {emo("📤")} <strong>Send</strong> — email the document &nbsp;·&nbsp;
-        {emo("📎")} <strong>Upload</strong> — attach a signed PDF &nbsp;·&nbsp;
-        {emo("🖨")} <strong>Print</strong> — open print dialog
-      </div>
-
       {/* ── OPTIONAL: which documents does your deal need? (skippable) ── */}
 
       {/* ── REQUIRED DOCUMENTS TRACKER ── */}
-      <div style={{ border:`2px solid ${allRequiredSigned ? C.green : C.brass}`, borderRadius:8, padding:"13px 16px", marginBottom:22, background: allRequiredSigned ? C.greenLight : "#fff9ee" }}>
+      <div id="bc-required" style={{ scrollMarginTop:20, border:`2px solid ${allRequiredSigned ? C.green : C.brass}`, borderRadius:8, padding:"13px 16px", marginBottom:22, background: allRequiredSigned ? C.greenLight : "#fff9ee" }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8 }}>
           <div style={{ fontSize:13, fontFamily:FONT.sans, fontWeight:700, color:C.navy }}>
             {allRequiredSigned ? "✓ All required documents signed" : "Required documents to sign"}
@@ -1422,7 +1432,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
           </span>
         </div>
         <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:10, lineHeight:1.5 }}>
-          The core documents a sale needs. Tap any one to open it. Documents that require a notary must be printed, notarized, and uploaded — the app can't verify notarization, so those are completed offline.
+          These are the only documents this deal needs. Tap one to read it and sign.
         </div>
         <div style={{ display:"flex", flexDirection:"column", gap:1 }}>
           {requiredDocs.map(doc => {
@@ -1458,6 +1468,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                 <span style={{ fontSize:11, color: done ? C.green : notMine ? C.slate : C.brass, fontWeight:600, whiteSpace:"nowrap" }}>{
                   done ? "Done"
                   : waitingOnThem ? `Signed \u2014 waiting on the ${mine === "seller" ? "buyer" : "seller"}`
+                  : doc.id === "as_is_acknowledgment" && !sg && mine === "buyer" && !(fieldState[doc.id]||{})[DEFECTS_FK] ? "Seller goes first"
                   : needsMySignature ? "Review & sign →"
                   : notMine ? (rowSigner === "seller" ? "Seller \u2014 action required" : "Buyer \u2014 action required")
                   : rowNotary ? (wetInk ? "Complete & attest" : "Notarize offline")
@@ -1579,7 +1590,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                 <div style={{ background:"#fffaf0", border:`1px solid ${C.brass}`, borderRadius:7, padding:"11px 13px", marginTop:10 }}>
                   <div style={{ fontSize:12, fontFamily:FONT.sans, fontWeight:800, color:"#8a5a12", marginBottom:4 }}>What to check when you sign</div>
                   <div style={{ fontSize:11.5, fontFamily:FONT.sans, color:C.slate, lineHeight:1.7 }}>
-                    The names on the bill of sale match the names on the title <b>exactly</b>{h.mode === "distance" ? <>, and that it has been <b>notarised</b> &mdash; that matters more when you aren&rsquo;t meeting</> : null}. If something looks wrong, message the seller before you sign.
+                    The names on the bill of sale match the names on the title <b>exactly</b>{h.mode === "distance" ? <>, and that it has been <b>notarized</b> &mdash; that matters more when you aren&rsquo;t meeting</> : null}. If something looks wrong, message the seller before you sign.
                   </div>
                 </div>
                 {h.mode && !h.done && (
@@ -1683,8 +1694,8 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
               add("fl_bos_itemized", "also", "Sign this as well if you are pricing the hull and motors separately. Florida titles outboards apart from the hull, so the allocation belongs on a document \u2014 not just in conversation.");
             add("bill_of_sale", "also", "Optional. The state form is brief; ours adds warranty of title, as-is language, and lien disclosure. Use both, not one instead of the other.");
           } else if (st === "other") {
-            add("bill_of_sale", "use", "Our notarised version, accepted in most states. Check first whether your state publishes its own form \u2014 if it does, that one takes priority and ours goes alongside it.");
-            add("bos_plain", "also", "A shorter version with no notary block. Only if your state does not require notarisation \u2014 confirm before relying on it.");
+            add("bill_of_sale", "use", "Our notarized version, accepted in most states. Check first whether your state publishes its own form \u2014 if it does, that one takes priority and ours goes alongside it.");
+            add("bos_plain", "also", "A shorter version with no notary block. Only if your state does not require notarization \u2014 confirm before relying on it.");
           }
           if (documented !== "yes" && String(vessel?.trailerIncluded||"").toLowerCase() === "yes")
             add("trailer_bos", "also-need", "A trailer has its own title and transfers separately. Sign this as well as, not instead of, the above.");
@@ -1799,14 +1810,19 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
           searching would have already given up scrolling through. */}
       <FindDocument C={C} DOC_SET={DOC_SET} onOpenDoc={jumpToDoc} signed={signed} />
 
-      {GROUPS.map(g=>{
+      {!activeDoc && (
+        <button onClick={()=>setShowAll(v=>!v)} style={{ width:"100%", background:C.white, border:`1px solid ${C.mist}`, borderRadius:8, padding:"14px 16px", marginBottom:14, cursor:"pointer", fontFamily:FONT.sans, fontSize:14, fontWeight:600, color:C.navy, textAlign:"left", display:"flex", justifyContent:"space-between", gap:10 }}>
+          <span>{showAll ? "Hide the full document library" : `Browse all ${DOC_SET.length} documents`}</span><span aria-hidden="true">{showAll ? "▲" : "▼"}</span>
+        </button>
+      )}
+      {(showAll || activeDoc) && GROUPS.filter(g => showAll ? true : DOC_SET.some(d => d.id === activeDoc && d.group === g)).map(g=>{
         const groupDocs = DOC_SET.filter(d=>d.group===g);
         const groupSigned = groupDocs.filter(d=>signed[d.id]).length;
         const hasRequired = groupDocs.some(d=>d.required);
         const open = openGroups[g];
         return (<React.Fragment key={g}>
         <div style={{ marginBottom:10 }}>
-          <button onClick={()=>toggleGroup(g)} style={{ display:"flex", width:"100%", alignItems:"flex-start", gap:12, textAlign:"left", cursor:"pointer", background: open ? C.white : "#faf7f0", border:`1px solid ${hasRequired ? C.brass : C.mist}`, borderRadius: open ? "8px 8px 0 0" : 8, padding:"13px 16px" }}>
+          <button onClick={()=>toggleGroup(g)} style={{ display: showAll ? "flex" : "none", width:"100%", alignItems:"flex-start", gap:12, textAlign:"left", cursor:"pointer", background: open ? C.white : "#faf7f0", border:`1px solid ${hasRequired ? C.brass : C.mist}`, borderRadius: open ? "8px 8px 0 0" : 8, padding:"13px 16px" }}>
             <span style={{ fontSize:14, color:C.slate, marginTop:1, flexShrink:0, transform: open?"rotate(90deg)":"none", transition:"transform .15s" }}>▶</span>
             <div style={{ flex:1, minWidth:0 }}>
               <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
@@ -1821,7 +1837,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
           </button>
           {open && (
           <div style={{ ...S.card, borderRadius:"0 0 8px 8px", borderTop:"none", marginBottom:0 }}>
-            {DOC_SET.filter(d=>d.group===g).map((doc,i,arr)=>{
+            {DOC_SET.filter(d=>d.group===g && (showAll || d.id === activeDoc)).map((doc,i,arr)=>{
               const needsNotary = doc.kind !== "upload" && (doc.body||"").includes("Notary Acknowledgment");
               return (
               <div key={doc.id} id={"bcdoc-"+doc.id}>
@@ -1834,7 +1850,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                         <div style={{ display:"flex", gap:5, marginTop:2, flexWrap:"wrap" }}>
                           {doc.required && <span style={{...S.tag, background:"#fff3cd", color:"#7a5500"}}>Required</span>}
                           {needsNotary && <span style={{...S.tag, background:"#fbf4e3", color:"#8a6d1a"}}>Notary</span>}
-                          {signed[doc.id] && <span style={{...S.tag, background:C.greenLight, color:C.green}}>✓ Signed</span>}
+                          {signed[doc.id] && (_signerOf(doc) !== "both" || !signed[doc.id].role || signed[doc.id].bothSigned ? <span style={{...S.tag, background:C.greenLight, color:C.green}}>✓ Signed</span> : <span style={{...S.tag, background:"#fff3cd", color:"#7a5500"}}>Waiting on the {signed[doc.id].role === "seller" ? "buyer" : "seller"}</span>)}
                           {sentLog[doc.id]?.length > 0 && <span style={{...S.tag, background:C.tealLight, color:C.teal}}>Sent</span>}
                         </div>
                       </div>
@@ -1845,7 +1861,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                 <div style={{ background:"#fcfaf4", borderRadius:8, border:`1px solid ${C.mist}`, padding:"12px 14px" }}>
                   {/* Plain grey text was too easy to miss with a long document
                       filling the screen — people closed the tab instead. */}
-                  <button onClick={()=>setActiveDoc(null)} style={{ fontSize:12.5, fontFamily:FONT.sans, color:C.navy, background:C.white, border:`1.5px solid ${C.mist}`, borderRadius:16, cursor:"pointer", padding:"7px 15px", marginBottom:10, fontWeight:700 }}>&larr; Back to all documents</button>
+                  <button onClick={()=>closeDoc()} style={{ fontSize:12.5, fontFamily:FONT.sans, color:C.navy, background:C.white, border:`1.5px solid ${C.mist}`, borderRadius:16, cursor:"pointer", padding:"7px 15px", marginBottom:10, fontWeight:700 }}>&larr; Back to my documents</button>
                   <div className="bc-docrow">
                     <div style={{ display:"flex", alignItems:"center", gap:10, minWidth:0 }}>
                       <div style={{ width:30, height:30, borderRadius:5, flexShrink:0, background: signed[doc.id] ? C.greenLight : C.sandDark, display:"flex", alignItems:"center", justifyContent:"center", fontSize:14 }}>
@@ -2027,6 +2043,16 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                   {docAction[doc.id]==="esign" && (
                     <div style={{ marginTop:12, background:C.greenLight, border:`1px solid #a8d8b8`, borderRadius:6, padding:"14px" }}>
                       <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.green, marginBottom:10 }}>{emo("✏")} Electronic Signature — {doc.title}</div>
+                      {doc.id === "as_is_acknowledgment" && !signed[doc.id] && (myRole === "seller" ? (
+                        <div style={{ background:C.white, border:`1.5px solid ${(fieldState[doc.id]||{})[DEFECTS_FK] ? C.green : C.brass}`, borderRadius:8, padding:"14px", marginBottom:14, fontFamily:FONT.sans }}>
+                          <div style={{ fontSize:15, fontWeight:700, color:C.navy, marginBottom:4 }}>Any known problems with the boat?</div>
+                          <div style={{ fontSize:13, color:C.slate, lineHeight:1.55, marginBottom:10 }}>Be honest here. A written list protects you after the sale.</div>
+                          <textarea style={{ ...S.input, minHeight:80, fontSize:16, resize:"vertical" }} value={(fieldState[doc.id]||{})[DEFECTS_FK] || ""} onChange={e=>setField(doc.id, DEFECTS_FK, e.target.value)} placeholder="Port bilge pump float switch sticks. Small gel coat crack at the swim platform." />
+                          {!(fieldState[doc.id]||{})[DEFECTS_FK] && <button type="button" onClick={()=>setField(doc.id, DEFECTS_FK, "None known")} style={{ ...S.btnOutline, marginTop:10, fontSize:14, padding:"10px 16px" }}>None that I know of</button>}
+                        </div>
+                      ) : !(fieldState[doc.id]||{})[DEFECTS_FK] ? (
+                        <div style={{ background:"#fff9ee", border:`1px solid ${C.brass}`, borderRadius:8, padding:"13px 14px", marginBottom:14, fontFamily:FONT.sans, fontSize:14, color:C.navy, lineHeight:1.55 }}><b>The seller goes first on this one.</b> They list any known problems, then you sign. We&rsquo;ll email you when it&rsquo;s ready.</div>
+                      ) : null)}
                       {(() => {
                         const _sg = signed[doc.id];
                         const _me = myRole === "seller" ? "seller" : "buyer";
@@ -2058,7 +2084,8 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                             const myName = myRole === "seller" ? parties.seller?.name : parties.buyer?.name;
                             const typed = (sigName[doc.id]||"").trim();
                             const nameOk = sigMatchesName(typed, myName);
-                            const canSign = !!typed && !!esignConsent[doc.id] && nameOk;
+                            const canSign = !!typed && !!esignConsent[doc.id] && nameOk
+                              && (doc.id !== "as_is_acknowledgment" || !!String((fieldState[doc.id]||{})[DEFECTS_FK] || "").trim());
                             return (
                               <>
                                 <div style={{ display:"flex", gap:10, alignItems:"flex-end" }}>
@@ -2164,9 +2191,9 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                   )}
                   {/* A long document fills the screen and the only way back was at
                       the very top, scrolled out of sight — people closed the tab. */}
-                  <button onClick={()=>setActiveDoc(null)}
+                  <button onClick={()=>closeDoc()}
                     style={{ fontSize:12.5, fontFamily:FONT.sans, color:C.navy, background:C.white, border:`1.5px solid ${C.mist}`, borderRadius:16, cursor:"pointer", padding:"8px 16px", marginTop:14, fontWeight:700 }}>
-                    &larr; Back to all documents
+                    &larr; Back to my documents
                   </button>
                 </div>
                 )}
@@ -2192,7 +2219,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
               <div style={{ background:"#f7fbfd", border:`1px solid ${C.teal}`, borderRadius:7, padding:"11px 13px", marginBottom:10, fontFamily:FONT.sans }}>
                 <div style={{ fontSize:12, fontWeight:800, color:C.navy, marginBottom:4 }}>{emo("📜")} The Bill of Sale is signed at the handover, not here</div>
                 <div style={{ fontSize:11.5, color:C.slate, lineHeight:1.7 }}>
-                  This is normal &mdash; the title and the bill of sale are signed by hand, together, when the money changes hands. <b>Open the version you need in the Bill of Sale box above, print it, and take it with you</b> (or post it, if you are not meeting). If it has to be notarised, do that before the day. Nothing is missing from your deal.
+                  This is normal &mdash; the title and the bill of sale are signed by hand, together, when the money changes hands. <b>Open the version you need in the Bill of Sale box above, print it, and take it with you</b> (or post it, if you are not meeting). If it has to be notarized, do that before the day. Nothing is missing from your deal.
                 </div>
               </div>
             )}

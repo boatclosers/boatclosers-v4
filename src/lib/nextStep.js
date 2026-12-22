@@ -1,5 +1,6 @@
 // What should this person do next? Worked out from the deal itself (no AI).
 // Plain module: used by the Deal Assistant bar in the app and by the AI connector on the server.
+import { closingStepsLeft, amendmentSigned } from "./purchaseAgreement";
 const usd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
 const digits = (v) => Number(String(v ?? "").replace(/[^0-9.]/g, "")) || 0;
 const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "").trim());
@@ -12,7 +13,7 @@ export function nextStepFor(step, d) {
   const me = p[role] || {};
   const offers = Array.isArray(n.offers) ? n.offers.filter(Boolean) : [];
   const last = offers[offers.length - 1];
-  if (n.dealFinalized) return { text: "This deal is finalized. Everything is saved as a permanent record you can view, print or email.", tone: "done" };
+  if (n.dealFinalized) return { text: "This deal is closed. Everything is saved as a permanent record you can view, print or email.", tone: "done" };
 
   if (step === "vessel") {
     if (role === "seller" && !d.amInitiator) return { text: "Check the details the buyer entered for your boat and fix anything that's wrong. The documents depend on it." };
@@ -33,8 +34,14 @@ export function nextStepFor(step, d) {
     const from = last.from || last.by;
     const amt = last.amount ? usd(last.amount) : "an offer";
     if (last.status === "accepted" || last.status === "agreed" || d.dealPaid) {
-      if (!d.dealPaid) return d.amInitiator ? { text: `${amt} is agreed. Pay the $249 to unlock the purchase agreement and signing.` } : { text: `${amt} is agreed. Waiting on the other side to unlock signing.` };
-      return { text: "Price agreed and signed. Next: due diligence, the survey and sea trial window.", tone: "ok" };
+      if (!d.dealPaid) {
+        const mine = role === "buyer" ? last.paBuyerSig : last.paSellerSig;
+        const theirs = role === "buyer" ? last.paSellerSig : last.paBuyerSig;
+        if (!mine) return { text: `${amt} is agreed. Read the Purchase Agreement and sign it.${theirs ? ` The ${other} already has.` : ""}`, tone: "action" };
+        if (!theirs) return { text: `You signed. Waiting on the ${other} to sign the Purchase Agreement. We'll email you.` };
+        return d.amInitiator ? { text: "You both signed. Pay the $249 to lock the deal and start the inspection.", tone: "action" } : { text: `You both signed. The ${other} pays the $249 to lock the deal. You pay nothing.` };
+      }
+      return { text: "Signed and locked. Next: Due Diligence, for the deposit, survey and sea trial.", tone: "ok" };
     }
     if (last.status === "declined" || last.status === "withdrawn") return { text: "The last offer is off the table. Send a new one or message the other side." };
     if (last.expiresAt && Date.now() > last.expiresAt) return { text: `The ${amt} offer expired. ${from === role ? "Send it again or revise it." : "Ask them to resend, or make your own."}` };
@@ -42,8 +49,21 @@ export function nextStepFor(step, d) {
     return { text: `The ${other} sent ${amt}. Your move: accept, counter, or ask a question.`, tone: "action" };
   }
   if (step === "diligence") {
-    if (dd.outcome === "accepted" || dd.outcome === "accept") return { text: "Inspection done and accepted. Next: sign the documents.", tone: "ok" };
-    if (dd.outcome === "rejected" || dd.outcome === "reject") return { text: "The boat was rejected in due diligence. The Rejection Notice records why and the deposit goes back." };
+    if (n.vesselRejection || dd.outcome === "rejected") return { text: "The buyer turned the boat down. The Rejection Notice records why and what happens to the deposit." };
+    if (n.vesselAcceptance?.sig) return { text: "The buyer accepted the boat and signed. Next: Documents.", tone: "ok" };
+    const add = n.addendum;
+    if (add?.buyerSig && !add.status) return role === "seller"
+      ? { text: `The buyer asks to change the price to ${usd(add.newPrice)}. Sign to agree, or decline.`, tone: "action" }
+      : { text: `You signed a price change to ${usd(add.newPrice)}. Waiting on the seller to sign or decline.` };
+    const deal = offers.find((o) => o.status === "accepted") || last || {};
+    if (Number(deal.deposit) > 0 && !n.depositTimerWaived && n.depositVerification?.status !== "confirmed") {
+      const dep = usd(deal.deposit), viaEscrow = deal.escrowPath === "escrow_com";
+      if (n.depositVerification?.status === "disputed") return { text: role === "buyer" ? `The seller says the ${dep} deposit hasn't arrived. Check with your bank or escrow holder, then send new proof.` : `You reported the ${dep} deposit hasn't arrived. Give the buyer more time or end the deal.`, tone: "action" };
+      if (!n.depositProof?.ref && !n.escrowTxId) return { text: role === "buyer" ? `Send the ${dep} deposit${viaEscrow ? " through Escrow.com" : ""}. It holds the boat for you while you inspect.` : `Waiting on the buyer's ${dep} deposit. Get your title and records ready meanwhile.`, tone: role === "buyer" ? "action" : undefined };
+      if (viaEscrow && n.escrowTxId) return { text: role === "buyer" ? `Finish paying the ${dep} deposit at Escrow.com. We'll confirm it here by ourselves once it arrives.` : `The ${dep} deposit is set up at Escrow.com. We'll confirm it here by ourselves once it arrives.` };
+      return role === "seller" ? { text: `The buyer says the ${dep} deposit was sent. Check that it arrived, then confirm it.`, tone: "action" } : { text: `Waiting on the seller to confirm the ${dep} deposit arrived. Keep going with the survey.` };
+    }
+    if (amendmentSigned(add)) return role === "buyer" ? { text: `You both signed the new price, ${usd(add.newPrice)}. Now accept the boat and sign.`, tone: "action" } : { text: `You both signed the new price, ${usd(add.newPrice)}. Waiting on the buyer to accept the boat.` };
     const start = n.ddStartDate || (last && last.ddStart);
     const days = Number(n.dueDiligenceDays || (last && last.ddDays) || 0);
     if (start && days) {
@@ -55,8 +75,23 @@ export function nextStepFor(step, d) {
     }
     return { text: role === "buyer" ? "Book the survey and sea trial, then record your decision before the window closes." : "Make the boat available for the buyer's survey and sea trial." };
   }
-  if (step === "documents") return { text: "Sign the documents marked for you. Each one opens with a short summary first." };
-  if (step === "closing") return { text: role === "buyer" ? "Send the balance, take the boat, file the title, then finalize." : "Confirm the money arrived, hand over the boat and keys, sign the title, then finalize." };
+  if (step === "documents") {
+    const docs = d.docsData || {}, req = Array.isArray(docs.requiredList) ? docs.requiredList : [], sd = docs.signedDocs || {};
+    const mineLeft = req.filter((q) => {
+      const s = sd[q.id];
+      if (q.signer && q.signer !== "both") return q.signer === role && !s;
+      return !s || (!s.bothSigned && s.role && s.role !== role);
+    });
+    if (req.length && !mineLeft.length) return { text: `Your documents are signed. ${req.some((q) => !sd[q.id] || (sd[q.id].role && !sd[q.id].bothSigned && q.signer === "both")) ? `Waiting on the ${other}'s signatures.` : "Next: Closing."}`, tone: "ok" };
+    return { text: "Open each document below, read it and sign your line. Each one starts with a short summary." };
+  }
+  if (step === "closing") {
+    if (n.vesselRejection) return { text: "Settle the deposit. Then the person who started the deal closes the record." };
+    const left = closingStepsLeft(n), mine = left.filter((s) => s.owner === role);
+    if (n.closeSign?.[role]?.sig) return { text: `You signed. Waiting on the ${other} to confirm and sign.` };
+    if (mine.length) return { text: role === "buyer" ? "Pay the balance, take the boat and keys, then tick your part and sign." : "Wait for the money to clear, then tick your part and sign." };
+    return { text: `Your part is confirmed. Type your name to sign that the sale is complete.${n.closeSign?.[other]?.sig ? ` The ${other} already signed.` : ""}`, tone: "action" };
+  }
   return null;
 }
 

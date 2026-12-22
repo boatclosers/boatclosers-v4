@@ -99,11 +99,14 @@ export const DOCUMENTS = [
 <div class="field"><span class="k">State Registration No.</span><span class="v">{{regNo}}</span></div>
 <div class="field"><span class="k">USCG Documentation No.</span><span class="v">{{uscgOfficialNo}}</span></div>
 <div class="field"><span class="k">Engine(s)</span><span class="v">{{engineDesc}}</span></div>
+{{TRAILER_ROW}}
 <p>The Vessel includes the engines, equipment, electronics, accessories, and other items the Parties identify as included. Where the Parties wish to itemize what conveys, they may complete and sign the <b>Inventory Schedule</b>, which forms part of this Agreement when signed by both Parties. Seller\u2019s personal property, and any item identified in writing as excluded, is not included in the sale.</p>
 
 <h3>2. Purchase Price</h3>
-<p>The total purchase price is {{salePrice}} ({{salePriceWords}} U.S. Dollars), payable as follows: {{depositAmount}} ({{depositPct}}) as an earnest money deposit and the remaining {{balanceDue}} in good funds at Closing.</p>
+<p>The total purchase price is {{salePrice}} ({{salePriceWords}} U.S. Dollars), payable {{PAYABLE_AS}}</p>
 {{DEPOSIT_HOLDER}}
+{{DEPOSIT_DEADLINE}}
+{{DEPOSIT_OUTCOME}}
 
 <h3>3. Buyer Contingencies</h3>
 <p>Buyer shall have only the contingencies selected below. Any contingency not selected is waived.</p>
@@ -185,6 +188,7 @@ export const DOCUMENTS = [
 <h3>22. Survival</h3>
 <p>Any provision that by its nature is intended to survive Closing or termination \u2014 including obligations relating to title, liens, confidentiality, indemnification, or unresolved claims \u2014 shall survive Closing or termination as applicable.</p>
 
+{{ADDITIONAL_TERMS}}
 <h3>23. Acknowledgment of the Parties</h3>
 <p>Buyer and Seller acknowledge that they have read this Agreement; they understand its terms; they have had the opportunity to ask questions and obtain independent professional advice; they are voluntarily entering into this Agreement; they understand that BoatClosers is facilitating the transaction and is not a party to the sale; and they are responsible for determining whether the Vessel and transaction are suitable for their respective purposes.</p>
 
@@ -567,8 +571,6 @@ export const DOCUMENTS = [
 <p>To the best of Seller\u2019s knowledge, Seller discloses the following (if none, state \u201cNone known\u201d):</p>
 <ol>
   <li>____________________________________________________________</li>
-  <li>____________________________________________________________</li>
-  <li>____________________________________________________________</li>
 </ol>
 <p>Seller affirms this disclosure is true and complete to the best of Seller\u2019s knowledge and that no material defect has been knowingly concealed.</p>
 
@@ -715,14 +717,12 @@ export const DOCUMENTS = [
   <tr class="tot"><td>Balance Due From Buyer at Closing</td><td class="r">{{balanceDue}}</td></tr>
   <tr><td class="sec" colspan="2">Seller\u2019s Side</td></tr>
   <tr><td>Gross Sale Proceeds</td><td class="r">{{salePrice}}</td></tr>
-  <tr><td>Less: Outstanding Lien Payoff (if any)</td><td class="r">\u2013 $ ______________</td></tr>
-  <tr><td>Less: Other Seller Costs (if any)</td><td class="r">\u2013 $ ______________</td></tr>
-  <tr class="tot"><td>Net Proceeds to Seller</td><td class="r">$ ______________</td></tr>
+  {{SELLER_PROCEEDS}}
   <tr><td class="sec" colspan="2">Platform</td></tr>
-  <tr><td>BoatClosers Flat Fee (paid at signup)</td><td class="r">{{brokerFee}}</td></tr>
+  <tr><td>BoatClosers Flat Fee (paid when the deal was locked)</td><td class="r">{{brokerFee}}</td></tr>
 </table>
 
-<div class="note"><b>Seller\u2019s side:</b> enter any loan payoff and other seller costs, then the net proceeds \u2014 gross sale proceeds less those amounts. The payoff figure should come from the lender in writing, good through the closing date. BoatClosers does not calculate or verify these numbers.</div>
+{{SELLER_PROCEEDS_NOTE}}
 
 <div class="note">Title transfer and registration fees payable to the state are the responsibility of the Buyer and are paid directly to the state agency; they are not collected by BoatClosers.</div>
 
@@ -2384,6 +2384,38 @@ export function assembleDepositTerms(deal) {
     stalemate;
 }
 
+// ── Terms the buyer chooses in the offer that the agreement used to leave out ──
+const noDepositOn = (d) => !d?.depositAmount || /^\$?0(\.00)?$/.test(String(d.depositAmount).replace(/[,\s]/g, ""));
+const trailerRow = (d) => (d?.trailer ? `<div class="field"><span class="k">Trailer</span><span class="v">${escapeHtml(d.trailer)}</span></div>` : "");
+const payableAs = (d) => (noDepositOn(d)
+  ? `in full, in good funds, at Closing.`
+  : `as follows: {{depositAmount}} ({{depositPct}}) as an earnest money deposit and the remaining {{balanceDue}} in good funds at Closing.`);
+const lines = (v) => escapeHtml(String(v || "").trim()).replace(/\{\{/g, "{ {").replace(/\r?\n/g, "<br>");
+
+export function assembleDepositDeadline(deal) {
+  if (noDepositOn(deal)) return `<p>The Vessel is not held off the market, and Seller may continue to show and offer the Vessel to other buyers until Closing.</p>`;
+  const h = Number(deal.depositHours) || 24;
+  return `<p>Buyer shall deliver the earnest money deposit within <b>${h} hours</b> after this Agreement is locked in BoatClosers, which happens once both Parties have signed and the BoatClosers fee is paid. If Buyer does not deliver the deposit in that time, Seller may, by written notice to Buyer, either extend the time or terminate this Agreement. If Seller terminates for that reason, neither Party has any further obligation to the other and Seller may offer the Vessel to other buyers.</p>`;
+}
+
+const DEPOSIT_RULES = {
+  fully_returnable: "If Buyer rejects the Vessel in writing during the due diligence period, the earnest money deposit shall be returned to Buyer in full.",
+  returnable_cause: "If Buyer rejects the Vessel in writing during the due diligence period, the earnest money deposit shall be returned to Buyer only if the rejection is based on the marine survey, the condition of title, or the denial of Buyer\u2019s financing. If Buyer rejects the Vessel for any other reason, the deposit shall be released to Seller.",
+  nonrefundable_after_dd: "If Buyer rejects the Vessel in writing during the due diligence period, the earnest money deposit shall be returned to Buyer in full. After the due diligence period ends, the deposit is non-refundable if Buyer does not close, unless Seller defaults or the Vessel is lost or materially damaged before Closing.",
+  split: "If Buyer backs out of the purchase for a reason not permitted by a contingency selected in Section 3, the earnest money deposit shall be divided equally between Buyer and Seller.",
+  seller_default: "If Seller fails or refuses to complete the sale when required under this Agreement, the earnest money deposit shall be returned to Buyer in full and Seller shall also pay Buyer an amount equal to the deposit.",
+};
+export function assembleDepositOutcome(deal) {
+  if (noDepositOn(deal)) return "";
+  const rule = deal?.depositRule === "custom" ? lines(deal?.depositRuleCustom) : DEPOSIT_RULES[deal?.depositRule];
+  if (!rule) return "";
+  return `<p><b>If the sale does not close.</b> The Parties chose the following rule for the earnest money deposit. Where it differs from Sections 3, 4, 11 or 12, this rule controls: ${rule}</p>`;
+}
+export function assembleAdditionalTerms(deal) {
+  const t = lines(deal?.additionalTerms);
+  return t ? `<h3>Additional Terms Agreed by the Parties</h3>\n<p>${t}</p>\n` : "";
+}
+
 export function fillDocument(doc, deal) {
   let body = doc.body || "";
   // Citizenship is only stated where it means something — a documented vessel may
@@ -2396,6 +2428,19 @@ export function fillDocument(doc, deal) {
   body = body.replace("{{BUYER_CITIZEN_PHRASE}}",
     _isDoc && deal?.buyerCitizen ? `, a citizen of ${deal.buyerCitizen}` : "");
   body = body.replace("{{DEPOSIT_HOLDER}}", assembleDepositHolder(deal));
+  // Replacer functions, not strings: a "$&" typed into a custom term must stay text.
+  // With no loan on the boat there is nothing for the seller to work out.
+  body = body.replace("{{SELLER_PROCEEDS}}", () => (deal?.noLien
+    ? `<tr><td>Less: Outstanding Lien Payoff</td><td class="r">None</td></tr>\n  <tr class="tot"><td>Net Proceeds to Seller</td><td class="r">{{salePrice}}</td></tr>`
+    : `<tr><td>Less: Outstanding Lien Payoff (if any)</td><td class="r">\u2013 $ ______________</td></tr>\n  <tr><td>Less: Other Seller Costs (if any)</td><td class="r">\u2013 $ ______________</td></tr>\n  <tr class="tot"><td>Net Proceeds to Seller</td><td class="r">$ ______________</td></tr>`));
+  body = body.replace("{{SELLER_PROCEEDS_NOTE}}", () => (deal?.noLien
+    ? `<div class="note">The seller stated there is no loan or lien on the boat. BoatClosers does not verify these numbers.</div>`
+    : `<div class="note"><b>Seller\u2019s side:</b> enter any loan payoff and other seller costs, then the net proceeds \u2014 gross sale proceeds less those amounts. The payoff figure should come from the lender in writing, good through the closing date. BoatClosers does not calculate or verify these numbers.</div>`));
+  body = body.replace("{{TRAILER_ROW}}", () => trailerRow(deal));
+  body = body.replace("{{PAYABLE_AS}}", () => payableAs(deal));
+  body = body.replace("{{DEPOSIT_DEADLINE}}", () => assembleDepositDeadline(deal));
+  body = body.replace("{{DEPOSIT_OUTCOME}}", () => assembleDepositOutcome(deal));
+  body = body.replace("{{ADDITIONAL_TERMS}}", () => assembleAdditionalTerms(deal));
   body = body.replace(/\{\{DISPUTED_DEPOSIT\}\}/g, assembleDisputedDeposit(deal));
   body = body.replace("{{DEPOSIT_TERMS}}", assembleDepositTerms(deal));
   body = body.replace("{{CONTINGENCY_CLAUSES}}", assembleContingencyClauses(deal));

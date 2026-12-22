@@ -20,7 +20,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'sell-without-broker',
         q: 'How do I sell a boat without a broker?',
-        a: 'Enter your vessel and both parties, negotiate the price and terms, complete due diligence, then pay $249 to unlock and sign every document the sale needs. BoatClosers gives you the same professional paperwork and closing process a yacht broker uses — you simply run it yourself.',
+        a: 'Enter your vessel and both parties, negotiate the price and terms, and both sign the purchase agreement. The person who started the deal then pays $249 to lock it, which opens due diligence, the documents and closing. BoatClosers gives you the same professional paperwork and closing process a yacht broker uses — you simply run it yourself.',
         guide: { slug: 'sell-a-boat-without-a-broker', title: 'How to Sell a Boat Privately Without a Broker' },
       },
       {

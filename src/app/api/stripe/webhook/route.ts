@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server'
+import { lockedNegotiate } from '@/lib/dealLock'
+import { notifyOnDealChange } from '@/lib/dealNotify'
 import { createClient } from '@supabase/supabase-js'
 import crypto from 'crypto'
 import { claimExpressCredit } from '@/lib/expressCredit'
@@ -104,7 +106,7 @@ export async function POST(req: Request) {
     const sb = admin()
     const { data: deal, error } = await sb
       .from('deals')
-      .select('id, negotiate')
+      .select('*')
       .eq('id', dealId)
       .single()
 
@@ -124,50 +126,21 @@ export async function POST(req: Request) {
       return NextResponse.json({ received: true, note: 'already recorded' }, { status: 200 })
     }
 
-    // Same agreed-offer resolution the redirect path uses, so both converge.
-    const agreed =
-      offers.find((o: any) => o && (o.status === 'agreed' || o.status === 'accepted')) ||
-      offers.find((o: any) => o && o.paBuyerSig && o.paSellerSig) ||
-      [...offers].reverse().find((o: any) => o && o.status !== 'rejected' && o.status !== 'countered' && o.status !== 'expired')
-
-    const plan = neg.payPlan || agreed?.feePayer || 'full'
-    const paidInitiator = who === 'initiator' ? true : !!neg.paidInitiator
-    const paidOther = who === 'other' ? true : !!neg.paidOther
-    const complete = plan === 'split' ? (paidInitiator && paidOther) : plan === 'other' ? paidOther : paidInitiator
-    // The lock date is a calendar day in US Eastern time (where most customers
-    // are). The server runs on London time, so after 7 pm Eastern this used to
-    // stamp the next day's date on a just-locked deal.
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
-
-    let updated: any = { ...neg, paidInitiator, paidOther, payPlan: plan }
-
-    if (complete) {
-      const lockedOffers = agreed
-        ? offers.map((o: any) => o && o.id === agreed.id ? { ...o, status: 'accepted', paDate: o.paDate || today } : o)
-        : offers
-      updated = {
-        ...updated,
-        offers: lockedOffers,
-        paid: true,
-        dealLocked: true,
-        dealStatus: 'locked',
-        ...(agreed ? {
-          agreedPrice: agreed.amount, escrowPct: agreed.escrowPct, escrowPath: agreed.escrowPath,
-          deposit: agreed.deposit, selectedContingencies: agreed.contingencies || neg.selectedContingencies || [],
-          dueDiligenceDays: agreed.ddDays || neg.dueDiligenceDays,
-        } : {}),
-      }
-    }
+    // Same lock step the redirect path uses, so both converge.
+    const { next, complete, agreed } = lockedNegotiate(neg, who)
+    const updated: any = { ...next }
 
     updated.paidVia = 'stripe_webhook'
     updated.paidAt = updated.paidAt || Date.now()
 
-    const { error: upErr } = await sb.from('deals').update({ negotiate: updated }).eq('id', dealId)
+    const { data: saved, error: upErr } = await sb.from('deals').update({ negotiate: updated }).eq('id', dealId).select().maybeSingle()
     if (upErr) {
       // Still 200: Stripe shouldn't retry forever on our DB hiccup, and the
       // redirect path remains a backstop.
       return NextResponse.json({ received: true, note: 'update failed', detail: upErr.message }, { status: 200 })
     }
+
+    if (saved && complete && !neg.dealLocked) await notifyOnDealChange(deal, saved)
 
     return NextResponse.json({ received: true, locked: !!complete, accepted: !!agreed, dealId }, { status: 200 })
   } catch (e: any) {

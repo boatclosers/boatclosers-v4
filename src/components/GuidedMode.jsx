@@ -22,6 +22,7 @@ const K = {
   sel: "#fbf5ea", white: "#ffffff", red: "#9b2c2c",
 };
 
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const digits = (v) => String(v ?? "").replace(/[^0-9.]/g, "");
 const moneyText = (v) => { const d = String(v ?? "").replace(/[^0-9]/g, ""); return d ? Number(d).toLocaleString("en-US") : ""; };
 const usd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
@@ -48,16 +49,12 @@ function vesselQuestions(p) {
   const boat = [v.year, v.make, v.model].filter(Boolean).join(" ");
   const ask = Number(digits(v.askingPrice));
   return [
-    { id: "year", sec: "The boat", kind: "text", inputMode: "numeric",
-      title: seller ? "What year is your boat?" : "What year is the boat?",
-      help: seller ? "Check what the buyer entered and fix anything that's off." : "From the listing is fine. The seller confirms everything when they join.",
-      placeholder: "e.g. 2019", value: v.year || "", onChange: (t) => set("year", digits(t).slice(0, 4)),
-      required: true, valid: () => validYear(v.year), error: "Enter a 4-digit year, like 2019." },
-    { id: "make", sec: "The boat", kind: "text", title: "Who makes it?", placeholder: "e.g. Grady-White",
-      chips: ["Boston Whaler", "Grady-White", "Sea Ray", "Yellowfin", "Intrepid", "Regulator"],
-      value: v.make || "", onChange: (t) => set("make", capFirst(t)), required: true, valid: () => !!String(v.make || "").trim(), error: "Add the make to continue." },
-    { id: "model", sec: "The boat", kind: "text", title: "What model is it?", placeholder: "e.g. Freedom 285",
-      value: v.model || "", onChange: (t) => set("model", capFirst(t)), required: true, valid: () => !!String(v.model || "").trim(), error: "Add the model to continue." },
+    { id: "year", sec: "The boat", kind: "address", title: seller ? "What boat are you selling?" : "What boat is it?",
+      help: seller ? "Check what's here and fix anything that's off." : "From the ad is fine. The seller confirms it when they join.",
+      fields: [["year", "Year", v.year, { mode: "numeric", ph: "2019" }], ["make", "Make", v.make, { ph: "Grady-White" }], ["model", "Model", v.model, { ph: "Freedom 285" }]],
+      onField: (k, t) => set(k, k === "year" ? digits(t).slice(0, 4) : capFirst(t)),
+      required: true, valid: () => validYear(v.year) && !!String(v.make || "").trim() && !!String(v.model || "").trim(),
+      error: !validYear(v.year) ? "Enter a 4-digit year, like 2019." : !String(v.make || "").trim() ? "Add who makes it." : "Add the model." },
     { id: "askingPrice", sec: "The boat", kind: "money",
       title: seller ? "What's your asking price?" : "What is the seller asking?",
       help: seller ? "The buyer's offer will be compared against this." : "Just for reference. Your actual offer comes later.",
@@ -107,22 +104,15 @@ function partiesQuestions(p, invite) {
   const them = (p.parties && p.parties[other]) || {};
   const setSide = (side, k, val) => p.setParties((d) => ({ ...d, [side]: { ...d[side], [k]: val } }));
   const documented = p.vessel?.isDocumented === "yes" || (p.vessel?.isDocumented !== "no" && !!String(p.vessel?.uscgNumber || "").trim());
-  const addr = [me.address, me.city, me.stateZip].filter(Boolean).join(", ");
   return [
-    { id: "myName", sec: "You", kind: "text", title: "What's your full legal name?",
-      help: "Exactly as it should appear on the bill of sale.", placeholder: "First and last name",
-      value: me.name || "", onChange: (t) => setSide(role, "name", t), required: true, valid: () => !!String(me.name || "").trim(), error: "Add your name to continue." },
-    { id: "myEmail", sec: "You", kind: "text", inputMode: "email", title: "And your email?",
-      help: "Where we send offers, signatures and deadlines.", placeholder: "you@example.com",
-      value: me.email || "", onChange: (t) => setSide(role, "email", t.trim()), required: true, valid: () => validEmail(me.email), error: "Enter a valid email address." },
-    { id: "myPhone", sec: "You", kind: "text", inputMode: "tel", title: "Best phone number?", help: "Optional. Handy for the other side on closing day.",
-      placeholder: "(561) 555-0123", value: me.phone || "", onChange: (t) => setSide(role, "phone", t), skipLabel: "Skip for now" },
+    { id: "myName", sec: "You", kind: "address", title: "Is this you?",
+      help: "Your name as it should print on the bill of sale, and where we send offers and signatures.",
+      fields: [["name", "Full legal name", me.name, { ac: "name", ph: "First and last name" }], ["email", "Email", me.email, { ac: "email", mode: "email", ph: "you@example.com" }], ["phone", "Phone (optional)", me.phone, { ac: "tel", mode: "tel", ph: "(561) 555-0123" }]],
+      onField: (k, t) => setSide(role, k, k === "email" ? t.trim() : t),
+      required: true, valid: () => !!String(me.name || "").trim() && validEmail(me.email),
+      error: !String(me.name || "").trim() ? "Add your name to continue." : "Enter a valid email address." },
     { id: "updates", sec: "You", kind: "custom", title: "How should we send you deal updates?",
-      help: "Email, text, or both. You can change this any time.", render: () => p.contactPrefsEl || null, show: () => !!p.contactPrefsEl },
-    { id: "myAddress", sec: "You", kind: "address", title: "What's your mailing address?",
-      help: "It goes on the purchase agreement and bill of sale. You can add it later, before signing.",
-      fields: [["address", "Street address", me.address], ["city", "City", me.city], ["stateZip", "State and ZIP", me.stateZip]],
-      onField: (k, t) => setSide(role, k, t), skipLabel: "Add it later" },
+      help: "Email, text, or both. You can change this any time.", render: () => p.contactPrefsEl || null, show: () => !!p.contactPrefsEl && String(me.phone || "").replace(/\D/g, "").length >= 10 },
     { id: "citizen", sec: "You", kind: "text", show: () => documented, title: "What's your citizenship?",
       help: "Only a U.S. citizen can own a Coast Guard documented boat, so the purchase agreement states each side's citizenship.",
       placeholder: "e.g. United States", chips: ["United States"], value: me.citizen || "", onChange: (t) => setSide(role, "citizen", t), skipLabel: "Add it later" },
@@ -140,13 +130,11 @@ function partiesQuestions(p, invite) {
     { id: "preview", sec: "Review", kind: "review", title: "Here's who's on the deal",
       rows: [
         ["You (" + role + ")", [me.name, me.email].filter(Boolean).join(" · ") || "Not added yet", "myName"],
-        ["Phone", me.phone || "Not added", "myPhone"],
-        ["Mailing address", addr || "Add before signing", "myAddress"],
         ...(documented ? [["Citizenship", me.citizen || "Add before signing", "citizen"]] : []),
         [capFirst(other), p.partyBJoined ? (them.name || "Joined") : (invite.sent ? "Invited" + (them.email ? " · " + them.email : "") : invite.link ? "Invite link created" : "Not invited yet"), p.partyBJoined ? null : "inviteEmail"],
       ],
       note: p.partyBJoined ? `The ${other} has joined and fills in their own details.` : `The ${other} fills in their own details when they join.`,
-      moreLabel: "Open the full form",
+      moreLabel: "Add my address and other details",
       finishLabel: role === "buyer" ? "Continue to my offer" : "Continue to the Deal Room",
       onFinish: () => p.onNext(),
       finishBlocked: !(String(me.name || "").trim() && validEmail(me.email)),
@@ -209,11 +197,19 @@ function offerQuestions(p) {
       why: "Broker tip: 10 days is typical. Book your surveyor before you send the offer so the clock doesn't run out on you.",
       options: [["7", "7 days"], ["10", "10 days"], ["14", "14 days"], ["21", "21 days"]], grid: true,
       value: String(n.dueDiligenceDays || ""), onChange: (val) => set({ dueDiligenceDays: val }) },
+    { id: "closing", sec: "Your offer", kind: "choice", title: "When do you want to close by?",
+      help: "The last day to pay the balance and take the boat. You can both agree to finish sooner.",
+      why: "Leave room for the survey, any repairs and, if you're borrowing, the lender. 30 to 45 days is common.",
+      options: [30, 45, 60].map((d) => { const x = new Date(); x.setDate(x.getDate() + d); const v = ymd(x); return [v, `In ${d} days`, x.toLocaleDateString("en-US", { month: "long", day: "numeric" })]; }),
+      grid: true, value: n.closingDate || "", onChange: (val) => set({ closingDate: val }),
+      required: true, valid: () => !!n.closingDate, error: "Pick a date to continue.",
+      after: <label style={{ display: "block", marginTop: 14, fontSize: 14, color: K.slate, fontFamily: FONT.sans }}>Or pick your own date
+        <input type="date" min={ymd(new Date(Date.now() + (Number(n.dueDiligenceDays) || 7) * 86400000))} value={n.closingDate || ""} onChange={(e) => set({ closingDate: e.target.value })} style={{ ...inputStyle(false), fontSize: 17, minHeight: 54, marginTop: 6 }} /></label> },
     { id: "contingencies", sec: "Your offer", kind: "multi", title: "What does your offer depend on?",
       help: "Tap all that apply. Each one goes into the purchase agreement as a reason you can cancel and get your deposit back.",
       why: "Broker tip: most serious offers include at least a survey. Financing only if you're getting a loan.",
       options: CONTINGENCIES.map(([k, l, s]) => [k, l, s]), values: n.cashWaived ? [] : conts,
-      onToggle: (k) => { const on = conts.indexOf(k) >= 0; set({ cashWaived: false, selectedContingencies: on ? conts.filter((x) => x !== k) : conts.concat([k]) }); },
+      onToggle: (k) => { const on = conts.indexOf(k) >= 0; set({ cashWaived: false, selectedContingencies: on ? conts.filter((x) => x !== k) : conts.concat([k]), ...(k === "financing" ? { paymentType: on ? "cash" : "finance" } : {}) }); },
       none: { label: "None, I'm buying it as-is", on: !!n.cashWaived, toggle: () => set(n.cashWaived ? { cashWaived: false } : { cashWaived: true, selectedContingencies: [] }) },
       required: true, valid: () => conts.length > 0 || !!n.cashWaived, error: "Pick at least one, or choose as-is." },
     { id: "lien", sec: "Your offer", kind: "choice", title: "Does the seller still owe money on the boat?",
@@ -226,12 +222,13 @@ function offerQuestions(p) {
         ["Deposit", hasDeposit ? (pct + "%" + (deposit ? " · " + usd(deposit) : "")) : "No deposit", "deposit"],
         ...(hasDeposit ? [["Held by", holder ? holder.label : "Not chosen yet", "holder"]] : []),
         ["Inspection window", n.dueDiligenceDays ? n.dueDiligenceDays + " days" : "Not chosen", "dd"],
+        ["Close by", n.closingDate ? new Date(n.closingDate + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Not chosen", "closing"],
         ["Depends on", n.cashWaived ? "Nothing, as-is" : (conts.length ? conts.map((k) => (CONTINGENCIES.find((c) => c[0] === k) || [k, k])[1]).join(", ") : "Not chosen"), "contingencies"],
         ["Loan on the boat", n.sellerHasLien === "yes" ? "Yes, payoff at closing" : n.sellerHasLien === "no" ? "No" : "Not sure yet", "lien"],
       ],
-      note: "Next you'll see your complete offer with all of this filled in. Add a closing date if you like, check it over, and press Send.",
-      finishLabel: "Review and send my offer",
-      onFinish: () => { set({ builderOpen_buyer: true }); p.onShowForm(); } },
+      note: "Next: one short page to check, then Send. The offer stays open for 48 hours.",
+      finishLabel: "Check it and send",
+      onFinish: () => { set({ builderOpen_buyer: true }); p.onShowForm(true); } },
   ];
 }
 
@@ -437,10 +434,11 @@ export default function GuidedStep(props) {
         {/* Address */}
         {q.kind === "address" && (
           <div style={{ marginTop: 20, display: "flex", flexDirection: "column", gap: 10 }}>
-            {q.fields.map(([k, label, val]) => (
+            {q.fields.map(([k, label, val, o = {}], fi) => (
               <label key={k} style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13.5, color: K.slate, fontWeight: 500 }}>
                 {label}
-                <input type="text" value={val || ""} onChange={(e) => q.onField(k, e.target.value)} autoComplete={k === "address" ? "street-address" : k === "city" ? "address-level2" : "postal-code"} style={{ ...inputStyle(false), minHeight: 54, fontSize: 18 }} />
+                <input type="text" value={val || ""} autoFocus={fi === 0 && !val} placeholder={o.ph} inputMode={o.mode || "text"} autoCapitalize={o.mode === "email" ? "none" : undefined} onChange={(e) => { setErr(""); q.onField(k, e.target.value); }}
+                  onKeyDown={(e) => { if (e.key === "Enter") next(); }} autoComplete={o.ac || "off"} style={{ ...inputStyle(false), minHeight: 54, fontSize: 18 }} />
               </label>
             ))}
           </div>
@@ -535,8 +533,8 @@ export default function GuidedStep(props) {
             </div>
             {q.note && <p style={{ margin: "14px 0 0", fontSize: 14, lineHeight: 1.5, color: K.slate }}>{q.note}</p>}
             {q.moreLabel && (
-              <button type="button" onClick={props.onShowForm} style={{ marginTop: 12, border: `1px dashed ${K.brass}`, background: "transparent", borderRadius: 12, padding: "12px 14px", fontSize: 14.5, fontWeight: 600, color: K.navy, cursor: "pointer", fontFamily: FONT.sans, width: "100%" }}>
-                {q.moreLabel} (full form)
+              <button type="button" onClick={() => props.onShowForm()} style={{ marginTop: 12, border: `1px dashed ${K.brass}`, background: "transparent", borderRadius: 12, padding: "12px 14px", fontSize: 14.5, fontWeight: 600, color: K.navy, cursor: "pointer", fontFamily: FONT.sans, width: "100%" }}>
+                {q.moreLabel}
               </button>
             )}
           </div>
@@ -571,7 +569,7 @@ export default function GuidedStep(props) {
       </div>
 
       <div style={{ textAlign: "center", marginTop: 16 }}>
-        <button type="button" onClick={props.onShowForm} style={{ border: 0, background: "transparent", padding: 10, fontSize: 14, color: K.slate, textDecoration: "underline", cursor: "pointer", fontFamily: FONT.sans }}>
+        <button type="button" onClick={() => props.onShowForm()} style={{ border: 0, background: "transparent", padding: 10, fontSize: 14, color: K.slate, textDecoration: "underline", cursor: "pointer", fontFamily: FONT.sans }}>
           See all fields on one page instead
         </button>
       </div>

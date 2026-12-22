@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server'
+import { lockedNegotiate } from '@/lib/dealLock'
+import { notifyOnDealChange } from '@/lib/dealNotify'
 import { createClient } from '@supabase/supabase-js'
 import { claimExpressCredit } from '@/lib/expressCredit'
 
@@ -53,49 +55,15 @@ export async function GET(req: Request) {
   if (paid && dealId) {
     try {
       const sb = admin()
-      const { data: row, error: readErr } = await sb.from('deals').select('negotiate').eq('id', dealId).maybeSingle()
+      const { data: row, error: readErr } = await sb.from('deals').select('*').eq('id', dealId).maybeSingle()
       if (readErr) return NextResponse.json({ paid, dealId, who, dbg: dbg + ' readErr=' + readErr.message })
       const neg: any = row?.negotiate || {}
-      const offers: any[] = Array.isArray(neg.offers) ? neg.offers : []
-      const agreed =
-        offers.find((o: any) => o && (o.status === 'agreed' || o.status === 'accepted')) ||
-        offers.find((o: any) => o && o.paBuyerSig && o.paSellerSig) ||
-        [...offers].reverse().find((o: any) => o && o.status !== 'rejected' && o.status !== 'countered' && o.status !== 'expired')
+      const { next, complete, agreed } = lockedNegotiate(neg, who)
+      dbg += ` agreed=${agreed ? 'yes' : 'NONE'} complete=${complete} wasLocked=${!!neg.dealLocked}`
+      const newNeg = complete && neg.dealLocked ? { ...neg, paidInitiator: next.paidInitiator, paidOther: next.paidOther, payPlan: next.payPlan } : next
 
-      const plan = neg.payPlan || agreed?.feePayer || 'full'
-      const paidInitiator = who === 'initiator' ? true : !!neg.paidInitiator
-      const paidOther = who === 'other' ? true : !!neg.paidOther
-      const complete = plan === 'split' ? (paidInitiator && paidOther) : plan === 'other' ? paidOther : paidInitiator
-      // The lock date is a calendar day in US Eastern time (where most customers
-      // are). The server runs on London time, so after 7 pm Eastern this used to
-      // stamp the next day's date on a just-locked deal.
-      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
-
-      dbg += ` offers=${offers.length} agreed=${agreed ? 'yes' : 'NONE'} plan=${plan} complete=${complete} wasLocked=${!!neg.dealLocked}`
-
-      let newNeg: any = { ...neg, paidInitiator, paidOther, payPlan: plan }
-      if (complete && !neg.dealLocked) {
-        const lockedOffers = agreed
-          ? offers.map((o: any) => o && o.id === agreed.id ? { ...o, status: 'accepted', paDate: o.paDate || today } : o)
-          : offers
-        newNeg = {
-          ...newNeg,
-          offers: lockedOffers,
-          paid: true,
-          dealLocked: true,
-          dealStatus: 'locked',
-          ...(agreed ? {
-            agreedPrice: agreed.amount, escrowPct: agreed.escrowPct, escrowPath: agreed.escrowPath,
-            deposit: agreed.deposit, selectedContingencies: agreed.contingencies || neg.selectedContingencies || [],
-            dueDiligenceDays: agreed.ddDays || neg.dueDiligenceDays,
-          } : {}),
-        }
-        dbg += ' => LOCKED'
-      } else {
-        dbg += complete ? ' => already-locked' : ' => half-paid'
-      }
-
-      const { error: upErr } = await sb.from('deals').update({ negotiate: newNeg }).eq('id', dealId)
+      const { data: saved, error: upErr } = await sb.from('deals').update({ negotiate: newNeg }).eq('id', dealId).select().maybeSingle()
+      if (!upErr && saved && complete && !neg.dealLocked) await notifyOnDealChange(row, saved)
       if (upErr) dbg += ' updateErr=' + upErr.message
     } catch (e: any) {
       dbg += ' lock-threw: ' + (e?.message || String(e))
