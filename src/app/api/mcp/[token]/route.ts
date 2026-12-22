@@ -2,7 +2,7 @@
 // Protocol) over plain HTTP, which ChatGPT, Claude and other assistants support.
 // Each request stands alone; nothing is kept between them.
 import { NextResponse } from 'next/server'
-import { userForToken } from '@/lib/aiLink'
+import { logAgentAction, userForToken, type LinkCtx } from '@/lib/aiLink'
 import { callTool, INSTRUCTIONS, SERVER_INFO, TOOLS, ToolError } from '@/lib/mcp'
 
 export const dynamic = 'force-dynamic'
@@ -13,7 +13,7 @@ type Rpc = { jsonrpc: '2.0'; id?: string | number | null; method: string; params
 const ok = (id: Rpc['id'], result: unknown) => ({ jsonrpc: '2.0', id, result })
 const fail = (id: Rpc['id'], code: number, message: string) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } })
 
-async function handle(msg: Rpc, ctx: { userId: string }) {
+async function handle(msg: Rpc, ctx: LinkCtx) {
   switch (msg.method) {
     case 'initialize': {
       const asked = String(msg.params?.protocolVersion ?? '')
@@ -31,10 +31,13 @@ async function handle(msg: Rpc, ctx: { userId: string }) {
     case 'tools/call': {
       const name = String(msg.params?.name ?? '')
       const args = (msg.params?.arguments ?? {}) as Record<string, unknown>
+      const dealArg = typeof args.deal_id === 'string' ? args.deal_id : null
       try {
         const out = await callTool(ctx, name, args)
+        await logAgentAction(ctx, name, true, dealArg)
         return ok(msg.id, { content: [{ type: 'text', text: JSON.stringify(out) }], structuredContent: out })
       } catch (e) {
+        await logAgentAction(ctx, name, false, dealArg, e instanceof Error ? e.message : 'error')
         if (e instanceof ToolError) return ok(msg.id, { content: [{ type: 'text', text: e.message }], isError: true })
         console.error('mcp tool failed', name, e)
         return ok(msg.id, { content: [{ type: 'text', text: 'Something went wrong on our side. Try again in a moment.' }], isError: true })
