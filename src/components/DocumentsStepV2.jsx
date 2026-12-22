@@ -12,6 +12,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { stateInfo, STATES } from "@/lib/express/states";
 import { DOCUMENTS, fillDocument } from "../data/documents";
+import { AssistantBar, useDealCtx } from "./DealAssistantAI";
 import { purchaseAgreementHtml, amendmentHtml, amendmentSigned } from "../lib/purchaseAgreement";
 import { FONT } from "../lib/theme";
 import { emo } from "./Icon";
@@ -155,20 +156,18 @@ const mergeLocal = (base, mine) => {
 // keystroke is still quietly copied to the browser, purely as a safety net.
 function FillInForm({ doc, blanks, initial, C, onKeep, onSave, onCancel }) {
   const [draft, setDraft] = useState(initial);
-  const [savedAt, setSavedAt] = useState(0);
   const set = (fk, v) => {
     setDraft(d => { const n = { ...d, [fk]: v }; onKeep(fk, v); return n; });
-    if (savedAt) setSavedAt(0);
   };
   const answered = blanks.filter(b => (draft[b.fk] || "") !== "").length;
   return (
     <div style={{ marginTop:12, background:"#fffaf0", border:`1px solid ${C.brass}`, borderRadius:8, padding:"14px 14px 16px" }}>
       <div style={{ fontSize:12.5, fontFamily:FONT.sans, color:C.navy, lineHeight:1.6, marginBottom:14 }}>
-        {emo("✏")} <strong>Fill in {doc.title}</strong> — these are the only blanks on this document. Everything else fills itself from your deal and stays locked. Fill in what you need, then press <strong>Save</strong> at the bottom.
+        {emo("✏")} <strong>Fill in {doc.title}</strong>. Everything else comes from your deal.
       </div>
       {blanks.map((b, i) => (
         <div key={b.fk} style={{ marginBottom:12 }}>
-          <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:4, lineHeight:1.45 }}>{b.label}</div>
+          <div style={{ fontSize:13, fontFamily:FONT.sans, color:C.slate, marginBottom:4, lineHeight:1.45 }}>{b.label}</div>
           {b.kind === "check" ? (
             <label style={{ display:"flex", alignItems:"center", gap:8, fontSize:13, fontFamily:FONT.sans, color:C.navy, cursor:"pointer" }}>
               <input type="checkbox" checked={draft[b.fk]==="on"} onChange={e=>set(b.fk, e.target.checked ? "on" : "")} style={{ width:17, height:17 }} />
@@ -179,7 +178,7 @@ function FillInForm({ doc, blanks, initial, C, onKeep, onSave, onCancel }) {
               type="text"
               value={draft[b.fk] || ""}
               onChange={e=>set(b.fk, e.target.value)}
-              placeholder={"Blank " + (i+1)}
+              aria-label={b.label}
               style={{ width:"100%", boxSizing:"border-box", padding:"10px 12px", fontSize:16, fontFamily:FONT.sans, color:C.navy, border:`1px solid ${C.mist}`, borderRadius:6, outline:"none", background:"#fff" }}
             />
           )}
@@ -187,19 +186,14 @@ function FillInForm({ doc, blanks, initial, C, onKeep, onSave, onCancel }) {
       ))}
       {doc.checklist && (
         <div style={{ fontSize:11.5, fontFamily:FONT.sans, color:C.slate, marginTop:4, marginBottom:12 }}>
-          The tick-boxes on this document stay on the document itself — press Save, then tap <strong>View</strong> to check them off.
+          The tick-boxes on this document stay on the document itself — save, then check them off there.
         </div>
       )}
       <div style={{ display:"flex", gap:12, alignItems:"center", flexWrap:"wrap", marginTop:4 }}>
-        <button onClick={()=>{ onSave(draft); setSavedAt(Date.now()); }}
-          style={{ background:C.brass, color:"#fff", border:"none", borderRadius:20, padding:"11px 24px", fontSize:13.5, fontWeight:800, fontFamily:FONT.sans, cursor:"pointer" }}>
-          {emo("💾")} Save {answered > 0 ? `(${answered} of ${blanks.length})` : ""}
-        </button>
         <button onClick={()=>{ onSave(draft); onCancel(); }}
-          style={{ background:"transparent", color:C.slate, border:`1px solid ${C.mist}`, borderRadius:20, padding:"10px 18px", fontSize:12.5, fontWeight:700, fontFamily:FONT.sans, cursor:"pointer" }}>
-          Save &amp; show the document
+          style={{ background:C.brass, color:C.navy, border:"none", borderRadius:8, padding:"13px 22px", fontSize:15, fontWeight:800, fontFamily:FONT.sans, cursor:"pointer", width:"100%" }}>
+          Save {answered > 0 ? `(${answered} of ${blanks.length})` : ""} and read the document
         </button>
-        {savedAt > 0 && <span style={{ fontSize:12, fontFamily:FONT.sans, color:C.green, fontWeight:800 }}>✓ Saved</span>}
       </div>
     </div>
   );
@@ -536,6 +530,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   })();
   const otherState = !floridaActive && !documentedActive ? stateInfo(_stCode) : null;
   const [esignConsent, setEsignConsent] = useState({}); // per-doc consent before e-signing
+  const assistantOn = !!useDealCtx()?.assistantOn;
   const toggleGroup = (g) => setOpenGroups(o => ({ ...o, [g]: !o[g] }));
   const [sendEmail, setSendEmail] = useState({});
   const [sendNote, setSendNote] = useState({});
@@ -546,8 +541,6 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   const [uploadedData, setUploadedData] = useState({}); // { docId: { name, type, dataURL } } — actual file bytes
   const [uploadErr, setUploadErr] = useState({});
   const [uploading, setUploading] = useState({});
-  const [manualSig, setManualSig] = useState({});
-  const [manualFields, setManualFields] = useState({});
   // A new deal starts with an empty stash.
   // Only wipe the stash when moving between two REAL deals. The deal id often
   // arrives a moment after the page does, and treating that as "a different deal"
@@ -632,6 +625,18 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   // Once anyone has signed a document its blanks are closed: nobody edits the
   // page someone already put their name to.
   const canEditDoc = (doc) => !frozen && !signed[doc.id] && (!doc.editRole || doc.editRole === myRole);
+  const mySignatureDue = (doc) => {
+    const sg = signed[doc.id], me = myRole === "seller" ? "seller" : "buyer";
+    const who = (data.requiredList || []).find(x => x.id === doc.id)?.signer || _signerOf(doc) || "both";
+    if (who !== "both") return !sg && who === me;
+    return !sg || (!!sg.role && sg.role !== me && !sg.bothSigned);
+  };
+  const canSignHere = (doc) => !frozen && doc.kind !== "upload" && !doc.viewOnly && !(doc.body||"").includes("Notary Acknowledgment")
+    && !["purchase_agreement","acceptance","renegotiation"].includes(doc.id);
+  const blanksLeft = (doc) => signed[doc.id] ? [] : getBlanks(doc).filter(b => b.kind === "fill-in" && !String((fieldState[doc.id]||{})[b.fk] || "").trim());
+  // A form only one side can fill in is never signed with holes in it.
+  const holdForBlanks = (doc) => !!doc.editRole && blanksLeft(doc).length > 0;
+  const [moreOpen, setMoreOpen] = useState(false);
   const DEFECTS_FK = "as_is_acknowledgment:0";
   // Turn the "____" blanks in a document (outside the signature block) into
   // fillable spans the right party can type into.
@@ -794,7 +799,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
   // transfers ownership, second only to the title. Collect every BoS variant.
   const [bosQ, setBosQ] = useState({});
   const [bosQOpen, setBosQOpen] = useState(false);
-  const BOS_IDS = new Set(["bill_of_sale","bos_plain","fl_82050","fl_bos_itemized","cg_1340","trailer_bos","uscg_transfer"]);
+  const BOS_IDS = new Set(["bill_of_sale","bos_plain","fl_82050","fl_bos_itemized","cg_1340","uscg_transfer"]);
   // The Bill of Sale box always shows EVERY bill-of-sale option (standard, simple,
   // Florida, Coast Guard) so a seller can always pick the right one — even if the
   // deal wasn't auto-detected as FL/documented. Built from the full doc list, then
@@ -1193,11 +1198,16 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
       setSending(s => ({ ...s, [docId]: false }));
     }
   };
+  // Ink on paper follows the same rule as signing here: each person records their
+  // own signature, and it counts as done when both have.
   const confirmManualSig = (docId) => {
-    const b = manualFields[docId]?.buyer?.trim(); const s = manualFields[docId]?.seller?.trim();
-    if (!b || !s) return;
-    setManualSig(m => ({ ...m, [docId]: { buyer: b, seller: s, date: today() } }));
-    setSigned(sg => ({ ...sg, [docId]: { name: `${b} & ${s} (manual)`, date: today(), manual: true } }));
+    const st = signedStamp();
+    const name = `${(myRole === "seller" ? parties.seller?.name : parties.buyer?.name) || myRole} (on paper)`;
+    setSigned(sg => {
+      const prev = sg[docId] || (data.signedDocs || {})[docId];
+      const bothSigned = !!prev && ((prev.role && prev.role !== myRole) || !!prev.bothSigned);
+      return { ...sg, [docId]: { name: bothSigned ? `${prev.name} & ${name}` : name, date: today(), at: st.at, when: st.when, manual: true, role: myRole, bothSigned, firstRole: prev?.role || myRole } };
+    });
   };
   const handleUpload = (docId, file) => {
     if (!file) return;
@@ -1385,6 +1395,8 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
 /* Below this the buttons get a full row of their own rather than competing. */
 @media(max-width:900px){
   .bc-docrow{flex-direction:column;gap:10px}
+  .bc-docrow > div:first-child{flex:0 0 auto !important;min-width:0 !important;width:100%}
+  .bc-doc-paper{max-height:none;padding:20px 16px}
   .bc-docbtns{justify-content:flex-start;width:100%}
   .bc-docbtns button{flex:1 1 auto;justify-content:center;min-width:84px}
 }`;
@@ -1412,7 +1424,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
         <span style={{...S.pill, background:C.greenLight, color:C.green}}>Paid ✓</span>
       </div>
 
-      {!frozen && <DocsAssistant C={C} myRole={myRole} seen={!!data.docsGuideSeen} onSeen={()=>setData(d => ({ ...d, docsGuideSeen: true }))} />}
+      {!frozen && (assistantOn ? <AssistantBar step="documents" guide={null} /> : <DocsAssistant C={C} myRole={myRole} seen={!!data.docsGuideSeen} onSeen={()=>setData(d => ({ ...d, docsGuideSeen: true }))} />)}
       {frozen && (
         <div style={{ background:"#f4f7f5", border:`1px solid ${C.green}`, borderRadius:8, padding:"12px 14px", marginBottom:18, fontFamily:FONT.sans, fontSize:12.5, color:C.slate, lineHeight:1.6 }}>
           {emo("🔒")} <b>This deal is finalized.</b> Your documents are a closed record and can no longer be signed, filled in, replaced or added to. You can still open, print, download and email any of them, for as long as you need them.
@@ -1422,7 +1434,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
       {/* ── OPTIONAL: which documents does your deal need? (skippable) ── */}
 
       {/* ── REQUIRED DOCUMENTS TRACKER ── */}
-      <div id="bc-required" style={{ scrollMarginTop:20, border:`2px solid ${allRequiredSigned ? C.green : C.brass}`, borderRadius:8, padding:"13px 16px", marginBottom:22, background: allRequiredSigned ? C.greenLight : "#fff9ee" }}>
+      <div id="bc-required" style={{ scrollMarginTop:70, border:`2px solid ${allRequiredSigned ? C.green : C.brass}`, borderRadius:8, padding:"13px 16px", marginBottom:22, background: allRequiredSigned ? C.greenLight : "#fff9ee" }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8 }}>
           <div style={{ fontSize:13, fontFamily:FONT.sans, fontWeight:700, color:C.navy }}>
             {allRequiredSigned ? "✓ All required documents signed" : "Required documents to sign"}
@@ -1469,6 +1481,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                   done ? "Done"
                   : waitingOnThem ? `Signed \u2014 waiting on the ${mine === "seller" ? "buyer" : "seller"}`
                   : doc.id === "as_is_acknowledgment" && !sg && mine === "buyer" && !(fieldState[doc.id]||{})[DEFECTS_FK] ? "Seller goes first"
+                  : canSignHere(doc) && holdForBlanks(doc) ? (doc.editRole === mine ? "Fill in, then sign →" : `${doc.editRole === "seller" ? "Seller" : "Buyer"} goes first`)
                   : needsMySignature ? "Review & sign →"
                   : notMine ? (rowSigner === "seller" ? "Seller \u2014 action required" : "Buyer \u2014 action required")
                   : rowNotary ? (wetInk ? "Complete & attest" : "Notarize offline")
@@ -1840,7 +1853,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
             {DOC_SET.filter(d=>d.group===g && (showAll || d.id === activeDoc)).map((doc,i,arr)=>{
               const needsNotary = doc.kind !== "upload" && (doc.body||"").includes("Notary Acknowledgment");
               return (
-              <div key={doc.id} id={"bcdoc-"+doc.id}>
+              <div key={doc.id} id={"bcdoc-"+doc.id} style={{ scrollMarginTop:64 }}>
                 {activeDoc!==doc.id ? (
                   <button onClick={()=>openDoc(doc.id)} className="bc-docrow" style={{ width:"100%", textAlign:"left", background:"transparent", border:"none", borderRadius:6, padding:"11px 4px", cursor:"pointer", fontFamily:FONT.sans }}>
                     <div style={{ display:"flex", alignItems:"center", gap:10, minWidth:0 }}>
@@ -1872,20 +1885,29 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                         {doc.desc && <div style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginTop:1, lineHeight:1.4 }}>{doc.desc}</div>}
                         <div style={{ display:"flex", gap:5, marginTop:2, flexWrap:"wrap" }}>
                           {doc.required && <span style={{...S.tag, background:"#fff3cd", color:"#7a5500"}}>Required</span>}
-                          {!doc.required && <span style={{...S.tag, background:C.tealLight, color:C.teal}}>Optional</span>}
+                          {!doc.required && !requiredDocs.some(q => q.id === doc.id) && <span style={{...S.tag, background:C.tealLight, color:C.teal}}>Optional</span>}
                           {needsNotary && <span style={{...S.tag, background:"#fbf4e3", color:"#8a6d1a"}}>Notary required</span>}
-                          {(doc.checklist || getDocHtml(doc).includes("bc-fill-in")) && <span style={{...S.tag, background:C.tealLight, color:C.teal}}>{doc.editRole ? `Fill in app · ${doc.editRole} only` : "Fill in app"}</span>}
-                          {signed[doc.id] && <span style={{...S.tag, background:C.greenLight, color:C.green}}>✓ {signed[doc.id].date} · {signed[doc.id].name}</span>}
+                          {doc.id !== "as_is_acknowledgment" && (doc.checklist || getDocHtml(doc).includes("bc-fill-in")) && <span style={{...S.tag, background:C.tealLight, color:C.teal}}>{doc.editRole ? `Fill in app · ${doc.editRole} only` : "Fill in app"}</span>}
+                          {signed[doc.id] && <span style={{...S.tag, background:C.greenLight, color:C.green}}>✓ {longDate(signed[doc.id].date)} · {signed[doc.id].name}</span>}
                           {sentLog[doc.id]?.length > 0 && <span style={{...S.tag, background:C.tealLight, color:C.teal}}>Sent ×{sentLog[doc.id].length}</span>}
                           {uploadedFile[doc.id] && !signed[doc.id]?.uploaded && <span style={{...S.tag}}>{emo("📎")} {uploadedFile[doc.id]}</span>}
                         </div>
                       </div>
                     </div>
-                    <div className="bc-docbtns">
-                      <ActionBtn docId={doc.id} action="view"   icon="👁" label="View"   />
-                      {canEditDoc(doc) && (getBlanks(doc).length > 0 || !!doc.checklist) && <ActionBtn docId={doc.id} action="fill" icon="✏️" label="Fill In" color={C.brass} />}
-                      {!frozen && doc.kind !== "upload" && !needsNotary && !doc.viewOnly && <ActionBtn docId={doc.id} action="esign"  icon="✏️" label="E-Sign" color={C.green} />}
-                      {!frozen && doc.kind !== "upload" && !doc.viewOnly && <ActionBtn docId={doc.id} action="manual" icon="✍️" label="Manual" color={C.teal} />}
+                    {/* One clear thing to do. The rarely used options stay folded. */}
+                    <div style={{ width:"100%", display:"flex", gap:8, flexWrap:"wrap" }}>
+                      {docAction[doc.id] !== "view" ? (
+                        <button onClick={()=>setDocAction(d => ({ ...d, [doc.id]:"view" }))} style={{ ...S.btnOutline, flex:"1 1 180px", fontSize:14, padding:"12px 14px" }}>&larr; Back to the document</button>
+                      ) : canSignHere(doc) && mySignatureDue(doc) && !holdForBlanks(doc) && !(doc.id === "as_is_acknowledgment" && !(fieldState[doc.id]||{})[DEFECTS_FK]) ? (
+                        <button onClick={()=>document.getElementById("bc-sign-"+doc.id)?.scrollIntoView({ behavior:"smooth", block:"start" })} style={{ ...S.btnBrass, flex:"1 1 180px", fontSize:14, padding:"12px 14px" }}>Read it, then sign at the bottom &darr;</button>
+                      ) : null}
+                      {docAction[doc.id] === "view" && canEditDoc(doc) && doc.id !== "as_is_acknowledgment" && (getBlanks(doc).length > 0 || !!doc.checklist) && (
+                        <button onClick={()=>setDocAction(d => ({ ...d, [doc.id]:"fill" }))} style={{ ...(blanksLeft(doc).length ? S.btnBrass : S.btnOutline), flex:"1 1 140px", fontSize:14, padding:"12px 14px" }}>Fill in the blanks</button>
+                      )}
+                      <button onClick={()=>setMoreOpen(v=>!v)} aria-expanded={moreOpen} style={{ ...S.btnOutline, flex:"0 1 auto", fontSize:14, padding:"12px 14px" }}>{moreOpen ? "Fewer options ▲" : "Print, send, more ▼"}</button>
+                    </div>
+                    <div className="bc-docbtns" style={{ display: moreOpen || doc.viewOnly || doc.kind === "upload" ? undefined : "none" }}>
+                      {canSignHere(doc) && <ActionBtn docId={doc.id} action="manual" icon="✍️" label="Signed on paper" color={C.teal} />}
                       <ActionBtn docId={doc.id} action="send"   icon="📤" label="Send"   color={C.brass} />
                       {/* A state or federal form is signed by hand at a tag office
                           or in front of a notary — there is nothing for the app to
@@ -1909,7 +1931,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                             </button>;
                       })()}
                       {!frozen && doc.viewOnly && <ActionBtn docId={doc.id} action="upload" icon="📎" label="Upload a copy" color={C.slate} />}
-                      {!frozen && !doc.viewOnly && <ActionBtn docId={doc.id} action="upload" icon="📎" label="Upload" color={C.slate} />}
+                      {!frozen && !doc.viewOnly && !["purchase_agreement","acceptance","renegotiation"].includes(doc.id) && <ActionBtn docId={doc.id} action="upload" icon="📎" label="Upload" color={C.slate} />}
                       {/* Read it in its own tab — a 23-section agreement is easier
                           to work through beside the deal than inside it. */}
                       <button onClick={()=>printDoc(doc.id, doc.title, false, false, true)} title="Open this document in a new tab so you can read it alongside the deal"
@@ -1923,6 +1945,25 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                       <button onClick={()=>printDoc(doc.id, doc.title)} title="Print it — use this for anything signed by hand or in front of a notary" style={{ fontSize:13, padding:"7px 11px", borderRadius:20, cursor:"pointer", border:`1.5px solid #e3ddd0`, background:C.white, color:C.slate }}>{emo("🖨️")}</button>
                     </div>
                   </div>
+
+                      {doc.id === "as_is_acknowledgment" && !signed[doc.id] && (myRole === "seller" ? (
+                        <div style={{ background:C.white, border:`1.5px solid ${(fieldState[doc.id]||{})[DEFECTS_FK] ? C.green : C.brass}`, borderRadius:8, padding:"14px", margin:"14px 0", fontFamily:FONT.sans }}>
+                          <div style={{ fontSize:15, fontWeight:700, color:C.navy, marginBottom:4 }}>Any known problems with the boat?</div>
+                          <div style={{ fontSize:13, color:C.slate, lineHeight:1.55, marginBottom:10 }}>Be honest here. A written list protects you after the sale.</div>
+                          <textarea style={{ ...S.input, minHeight:80, fontSize:16, resize:"vertical" }} value={(fieldState[doc.id]||{})[DEFECTS_FK] || ""} onChange={e=>setField(doc.id, DEFECTS_FK, e.target.value)} placeholder="Port bilge pump float switch sticks. Small gel coat crack at the swim platform." />
+                          {!(fieldState[doc.id]||{})[DEFECTS_FK] && <button type="button" onClick={()=>setField(doc.id, DEFECTS_FK, "None known")} style={{ ...S.btnOutline, marginTop:10, fontSize:14, padding:"10px 16px" }}>None that I know of</button>}
+                        </div>
+                      ) : !(fieldState[doc.id]||{})[DEFECTS_FK] ? (
+                        <div style={{ background:"#fff9ee", border:`1px solid ${C.brass}`, borderRadius:8, padding:"13px 14px", margin:"14px 0", fontFamily:FONT.sans, fontSize:14, color:C.navy, lineHeight:1.55 }}><b>The seller goes first on this one.</b> They list any known problems, then you sign. We&rsquo;ll email you when it&rsquo;s ready.</div>
+                      ) : null)}
+
+                  {canSignHere(doc) && mySignatureDue(doc) && doc.id !== "as_is_acknowledgment" && docAction[doc.id] === "view" && blanksLeft(doc).length > 0 && (
+                    <div style={{ background:"#fff9ee", border:`1px solid ${C.brass}`, borderRadius:8, padding:"13px 14px", margin:"14px 0", fontFamily:FONT.sans, fontSize:14, color:C.navy, lineHeight:1.55 }}>
+                      {!holdForBlanks(doc) ? <><b>{blanksLeft(doc).length === 1 ? "One blank is" : `${blanksLeft(doc).length} blanks are`} still empty.</b> Fill in what applies before you sign. They lock once anyone signs.</>
+                        : doc.editRole === myRole ? <><b>Fill in the blanks first.</b> Then you can both sign.</>
+                        : <><b>The {doc.editRole} goes first on this one.</b> They fill in the blanks, then you sign.</>}
+                    </div>
+                  )}
 
                   {/* VIEW — filled-in polished document, or upload-slot guide */}
                   {docAction[doc.id]==="view" && (
@@ -2001,11 +2042,11 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                             return (
                               <>
                                 {interactive ? (editable ? (
-                                  <div className="bc-fill-hint">{emo("✏")} <strong>This document has blanks to complete — tap “Fill In” above.</strong> Everything else comes straight from your <strong>Vessel</strong>, <strong>Parties</strong>, and agreed <strong>Terms</strong> and is locked, so it can never disagree with your deal. If any of that looks wrong, fix it at the source and every document updates.</div>
+                                  <div className="bc-fill-hint">{emo("✏")} {doc.id === "as_is_acknowledgment" ? <><strong>Your answer above prints here.</strong> The rest comes from your deal.</> : <><strong>This has blanks to complete.</strong> Tap “Fill in the blanks” above. The rest comes from your deal.</>}</div>
                                 ) : (
                                   <div className="bc-lock-note">{emo("🔒")} Only the {doc.editRole} fills this one in here. You can still view it, print it, and upload a signed copy.</div>
                                 )) : (
-                                  <div className="bc-lock-note">{emo("🔒")} <strong>Nothing to fill in on this one.</strong> It builds itself from your deal, and the signature and notary lines are left blank on purpose — those get completed at signing.</div>
+                                  <div className="bc-lock-note">{emo("🔒")} <strong>Nothing to fill in on this one.</strong> It comes straight from your deal.</div>
                                 )}
                                 <DocPaper
                                   doc={doc}
@@ -2040,28 +2081,10 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                   )}
 
                   {/* E-SIGN */}
-                  {docAction[doc.id]==="esign" && (
-                    <div style={{ marginTop:12, background:C.greenLight, border:`1px solid #a8d8b8`, borderRadius:6, padding:"14px" }}>
-                      <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.green, marginBottom:10 }}>{emo("✏")} Electronic Signature — {doc.title}</div>
-                      {doc.id === "as_is_acknowledgment" && !signed[doc.id] && (myRole === "seller" ? (
-                        <div style={{ background:C.white, border:`1.5px solid ${(fieldState[doc.id]||{})[DEFECTS_FK] ? C.green : C.brass}`, borderRadius:8, padding:"14px", marginBottom:14, fontFamily:FONT.sans }}>
-                          <div style={{ fontSize:15, fontWeight:700, color:C.navy, marginBottom:4 }}>Any known problems with the boat?</div>
-                          <div style={{ fontSize:13, color:C.slate, lineHeight:1.55, marginBottom:10 }}>Be honest here. A written list protects you after the sale.</div>
-                          <textarea style={{ ...S.input, minHeight:80, fontSize:16, resize:"vertical" }} value={(fieldState[doc.id]||{})[DEFECTS_FK] || ""} onChange={e=>setField(doc.id, DEFECTS_FK, e.target.value)} placeholder="Port bilge pump float switch sticks. Small gel coat crack at the swim platform." />
-                          {!(fieldState[doc.id]||{})[DEFECTS_FK] && <button type="button" onClick={()=>setField(doc.id, DEFECTS_FK, "None known")} style={{ ...S.btnOutline, marginTop:10, fontSize:14, padding:"10px 16px" }}>None that I know of</button>}
-                        </div>
-                      ) : !(fieldState[doc.id]||{})[DEFECTS_FK] ? (
-                        <div style={{ background:"#fff9ee", border:`1px solid ${C.brass}`, borderRadius:8, padding:"13px 14px", marginBottom:14, fontFamily:FONT.sans, fontSize:14, color:C.navy, lineHeight:1.55 }}><b>The seller goes first on this one.</b> They list any known problems, then you sign. We&rsquo;ll email you when it&rsquo;s ready.</div>
-                      ) : null)}
-                      {(() => {
-                        const _sg = signed[doc.id];
-                        const _me = myRole === "seller" ? "seller" : "buyer";
-                        const _reqSig = (data.requiredList || []).find(x => x.id === doc.id)?.signer
-                          || (doc.signer === "dynamic" ? _me : (doc.signer || "both"));
-                        // My signature is outstanding unless I signed it, or both parties did.
-                        const _iSigned = !!_sg && (!_sg.role || _sg.role === _me || !!_sg.bothSigned);
-                        return (_reqSig === "both" ? !_iSigned : !_sg) || !_sg || _sg.manual || _sg.uploaded;
-                      })() ? (
+                  {(docAction[doc.id]==="esign" || docAction[doc.id]==="view") && canSignHere(doc) && !(mySignatureDue(doc) && holdForBlanks(doc)) && !(doc.id === "as_is_acknowledgment" && !(fieldState[doc.id]||{})[DEFECTS_FK] && mySignatureDue(doc)) && (
+                    <div id={"bc-sign-"+doc.id} style={{ scrollMarginTop:70, marginTop:12, background:C.greenLight, border:`1px solid #a8d8b8`, borderRadius:6, padding:"14px" }}>
+                      <div style={{ fontSize:15, fontWeight:700, fontFamily:FONT.sans, color:C.green, marginBottom:10 }}>{mySignatureDue(doc) ? "Sign here" : "Signatures"}</div>
+                      {mySignatureDue(doc) ? (
                         <>
                           {/* E-Sign consent & disclosure */}
                           <div style={{ background:"#fffdf8", border:`1px solid ${C.mist}`, borderRadius:5, padding:"11px 13px", marginBottom:12 }}>
@@ -2072,7 +2095,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                                 <li style={{ marginBottom:4 }}>BoatClosers is a document-preparation tool only. It does <strong>not</strong> verify the identity of any signer, does not guarantee the legal validity or enforceability of any signature, and is not responsible for record-keeping, storage, or authentication of signed documents.</li>
                                 <li style={{ marginBottom:4 }}>Your signed documents are saved to your BoatClosers account &mdash; open, print or download them from any device where you sign in. Keep your own copies too: download the PDFs when the deal closes, so you have them whatever happens to any account.</li>
                                 <li style={{ marginBottom:4 }}>If you need a signature that stands up to challenge &mdash; a lender, a court, a foreign registry &mdash; use a dedicated e-signature service or sign in ink before a notary.</li>
-                                <li style={{ marginBottom:0 }}><strong>Not comfortable signing electronically?</strong> Use the <strong>Manual</strong> option to record an in-person ink signature, or <strong>Print</strong> the document to sign by hand. Notarized documents must always be printed and signed in ink before a notary.</li>
+                                <li style={{ marginBottom:0 }}><strong>Not comfortable signing electronically?</strong> Tap <strong>Print, send, more</strong> at the top to print it and sign by hand. Notarized documents must always be printed and signed in ink before a notary.</li>
                               </ul>
                             </div>
                             <label style={{ display:"flex", gap:9, alignItems:"flex-start", cursor:"pointer", marginTop:10 }}>
@@ -2088,12 +2111,12 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                               && (doc.id !== "as_is_acknowledgment" || !!String((fieldState[doc.id]||{})[DEFECTS_FK] || "").trim());
                             return (
                               <>
-                                <div style={{ display:"flex", gap:10, alignItems:"flex-end" }}>
-                                  <div style={{ flex:1 }}>
+                                <div style={{ display:"flex", gap:10, alignItems:"flex-end", flexWrap:"wrap" }}>
+                                  <div style={{ flex:"1 1 220px" }}>
                                     <label style={S.label}>Type your full legal name to sign electronically</label>
-                                    <input style={S.input} placeholder="Full legal name" value={sigName[doc.id]||""} onChange={e=>setSigName(s=>({...s,[doc.id]:e.target.value}))}/>
+                                    <input style={{ ...S.input, fontSize:16 }} placeholder={myName || "Full legal name"} value={sigName[doc.id]||""} onChange={e=>setSigName(s=>({...s,[doc.id]:e.target.value}))}/>
                                   </div>
-                                  <button style={{...S.btnBrass, opacity:canSign?1:0.45, cursor:canSign?"pointer":"not-allowed"}} disabled={!canSign} onClick={()=>{ if(!sigMatchesName((sigName[doc.id]||"").trim(), myName)) return; const st=signedStamp(); setSigned(s=>{
+                                  <button style={{...S.btnBrass, flex:"1 1 140px", fontSize:15, padding:"12px 14px", opacity:canSign?1:0.45, cursor:canSign?"pointer":"not-allowed"}} disabled={!canSign} onClick={()=>{ if(!sigMatchesName((sigName[doc.id]||"").trim(), myName)) return; const st=signedStamp(); setSigned(s=>{
                                       // Check the SAVED record too, not just this
                                       // browser's copy — if the other party signed
                                       // moments ago, local state may not have it yet
@@ -2101,7 +2124,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                                       const prev = s[doc.id] || (data.signedDocs || {})[doc.id];
                                       const bothSigned = !!prev && ((prev.role && prev.role !== myRole) || !!prev.bothSigned);
                                       return {...s,[doc.id]:{name: bothSigned ? `${prev.name} & ${sigName[doc.id]}` : sigName[doc.id], date:today(), at:st.at, when:st.when, consent:true, role:myRole, bothSigned, firstRole: prev?.role || myRole}};
-                                    }); setAction(doc.id,"esign"); }}>Sign Document</button>
+                                    }); closeDoc(); }}>Sign Document</button>
                                 </div>
                                 {myName && typed && !nameOk && (
                                   <div style={{ fontSize:11.5, color:C.red, fontFamily:FONT.sans, fontWeight:700, marginTop:6, lineHeight:1.5 }}>Your signature must match your name on this deal: <b>{myName}</b>. To change it, update your name in the Parties step.</div>
@@ -2112,8 +2135,8 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                         </>
                       ) : (
                         <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.green }}>
-                          ✓ Signed by {signed[doc.id].name} on {signed[doc.id].when || signed[doc.id].date}
-                          {signed[doc.id].role && !signed[doc.id].bothSigned && (
+                          {signed[doc.id] ? <>✓ Signed by {signed[doc.id].name} on {signed[doc.id].when || signed[doc.id].date}</> : `Only the ${_signerOf(doc)} signs this one.`}
+                          {signed[doc.id]?.role && !signed[doc.id].bothSigned && (
                             <div style={{ color:C.brass, marginTop:4, fontWeight:700 }}>
                               Waiting on the {signed[doc.id].role === "seller" ? "buyer" : "seller"} to sign it too.
                             </div>
@@ -2126,20 +2149,14 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                   {/* MANUAL */}
                   {docAction[doc.id]==="manual" && (
                     <div style={{ marginTop:12, background:C.tealLight, border:`1px solid ${C.teal}`, borderRadius:6, padding:"14px" }}>
-                      <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.teal, marginBottom:8 }}>{emo("✍")} Record Manual / Wet Ink Signatures</div>
-                      <p style={{ fontSize:11, fontFamily:FONT.sans, color:C.slate, marginBottom:12, lineHeight:1.6 }}>
-                        Print the document, have both parties sign by hand, then record the signed names here to mark it complete. Retain the original for your records.
+                      <div style={{ fontSize:15, fontWeight:700, fontFamily:FONT.sans, color:C.navy, marginBottom:6 }}>Signed it on paper?</div>
+                      <p style={{ fontSize:13, fontFamily:FONT.sans, color:C.slate, margin:"0 0 12px", lineHeight:1.6 }}>
+                        Print it and sign by hand. Then each of you records your own signature here. Keep the original.
                       </p>
-                      {!manualSig[doc.id] ? (
-                        <>
-                          <Grid2>
-                            <Field label="Buyer signed name"><input style={S.input} placeholder="Buyer's name as signed" value={manualFields[doc.id]?.buyer||""} onChange={e=>setManualFields(f=>({...f,[doc.id]:{...f[doc.id],buyer:e.target.value}}))}/></Field>
-                            <Field label="Seller signed name"><input style={S.input} placeholder="Seller's name as signed" value={manualFields[doc.id]?.seller||""} onChange={e=>setManualFields(f=>({...f,[doc.id]:{...f[doc.id],seller:e.target.value}}))}/></Field>
-                          </Grid2>
-                          <button style={S.btnTeal} disabled={!manualFields[doc.id]?.buyer?.trim()||!manualFields[doc.id]?.seller?.trim()} onClick={()=>{ confirmManualSig(doc.id); setAction(doc.id,"manual"); }}>✓ Confirm Both Parties Signed</button>
-                        </>
+                      {mySignatureDue(doc) ? (
+                        <button style={{ ...S.btnTeal, fontSize:14, padding:"11px 16px" }} onClick={()=>confirmManualSig(doc.id)}>✓ I signed this on paper</button>
                       ) : (
-                        <div style={{ fontSize:12, fontFamily:FONT.sans, color:C.teal }}>✓ Manual signatures recorded — Buyer: {manualSig[doc.id].buyer} · Seller: {manualSig[doc.id].seller} · {manualSig[doc.id].date}</div>
+                        <div style={{ fontSize:13, fontFamily:FONT.sans, color:C.green, fontWeight:700 }}>✓ Your signature is recorded.</div>
                       )}
                     </div>
                   )}

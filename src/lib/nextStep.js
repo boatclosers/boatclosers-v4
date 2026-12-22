@@ -29,7 +29,7 @@ export function nextStepFor(step, d) {
   }
   if (step === "negotiate") {
     if (!last) return role === "buyer"
-      ? { text: "Build your offer below: price, deposit and what it depends on. It's free to send." }
+      ? n.currentOffer ? { text: "Check your offer below and send it. It's free to send.", tone: "action" } : { text: "Build your offer below: price, deposit and what it depends on. It's free to send." }
       : { text: "Waiting on the buyer's offer. We'll email you the moment it lands." };
     const from = last.from || last.by;
     const amt = last.amount ? usd(last.amount) : "an offer";
@@ -41,7 +41,7 @@ export function nextStepFor(step, d) {
         if (!theirs) return { text: `You signed. Waiting on the ${other} to sign the Purchase Agreement. We'll email you.` };
         return d.amInitiator ? { text: "You both signed. Pay the $249 to lock the deal and start the inspection.", tone: "action" } : { text: `You both signed. The ${other} pays the $249 to lock the deal. You pay nothing.` };
       }
-      return { text: "Signed and locked. Next: Due Diligence, for the deposit, survey and sea trial.", tone: "ok" };
+      return { text: "The deal is signed and locked. Go to Due Diligence for the deposit, survey and sea trial.", tone: "ok" };
     }
     if (last.status === "declined" || last.status === "withdrawn") return { text: "The last offer is off the table. Send a new one or message the other side." };
     if (last.expiresAt && Date.now() > last.expiresAt) return { text: `The ${amt} offer expired. ${from === role ? "Send it again or revise it." : "Ask them to resend, or make your own."}` };
@@ -64,13 +64,14 @@ export function nextStepFor(step, d) {
       return role === "seller" ? { text: `The buyer says the ${dep} deposit was sent. Check that it arrived, then confirm it.`, tone: "action" } : { text: `Waiting on the seller to confirm the ${dep} deposit arrived. Keep going with the survey.` };
     }
     if (amendmentSigned(add)) return role === "buyer" ? { text: `You both signed the new price, ${usd(add.newPrice)}. Now accept the boat and sign.`, tone: "action" } : { text: `You both signed the new price, ${usd(add.newPrice)}. Waiting on the buyer to accept the boat.` };
+    if (add?.status === "declined") return role === "buyer" ? { text: `The seller declined ${usd(add.newPrice)}. The signed price stands. Accept the boat, propose another price, or reject it.`, tone: "action" } : { text: `You declined ${usd(add.newPrice)}. Waiting on the buyer to decide.` };
     const start = n.ddStartDate || (last && last.ddStart);
     const days = Number(n.dueDiligenceDays || (last && last.ddDays) || 0);
     if (start && days) {
       const end = new Date(start); end.setDate(end.getDate() + days);
       const left = Math.ceil((end.getTime() - Date.now()) / 86400000);
       if (left < 0) return { text: "The inspection window has ended. Record your decision so the deal can move on.", tone: "action" };
-      const todo = !dd.survey ? "book the survey" : !dd.seatrial ? "schedule the sea trial" : "record your decision";
+      const todo = !(dd.survey || dd.surveyCompany || dd.surveyDate) ? "book the survey" : !dd.seatrial ? "schedule the sea trial" : "record your decision";
       return { text: `${left} day${left === 1 ? "" : "s"} left to inspect. Next: ${role === "buyer" ? todo : "make the boat available for the survey and sea trial"}.`, tone: left <= 2 ? "action" : undefined };
     }
     return { text: role === "buyer" ? "Book the survey and sea trial, then record your decision before the window closes." : "Make the boat available for the buyer's survey and sea trial." };
@@ -83,7 +84,7 @@ export function nextStepFor(step, d) {
       return !s || (!s.bothSigned && s.role && s.role !== role);
     });
     if (req.length && !mineLeft.length) return { text: `Your documents are signed. ${req.some((q) => !sd[q.id] || (sd[q.id].role && !sd[q.id].bothSigned && q.signer === "both")) ? `Waiting on the ${other}'s signatures.` : "Next: Closing."}`, tone: "ok" };
-    return { text: "Open each document below, read it and sign your line. Each one starts with a short summary." };
+    return { text: "Open each document marked Sign, read it, and sign at the bottom." };
   }
   if (step === "closing") {
     if (n.vesselRejection) return { text: "Settle the deposit. Then the person who started the deal closes the record." };

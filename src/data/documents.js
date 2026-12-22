@@ -2431,10 +2431,10 @@ export function fillDocument(doc, deal) {
   // Replacer functions, not strings: a "$&" typed into a custom term must stay text.
   // With no loan on the boat there is nothing for the seller to work out.
   body = body.replace("{{SELLER_PROCEEDS}}", () => (deal?.noLien
-    ? `<tr><td>Less: Outstanding Lien Payoff</td><td class="r">None</td></tr>\n  <tr class="tot"><td>Net Proceeds to Seller</td><td class="r">{{salePrice}}</td></tr>`
+    ? `<tr><td>Less: Outstanding Lien Payoff</td><td class="r">None reported</td></tr>\n  <tr class="tot"><td>Net Proceeds to Seller</td><td class="r">{{salePrice}}</td></tr>`
     : `<tr><td>Less: Outstanding Lien Payoff (if any)</td><td class="r">\u2013 $ ______________</td></tr>\n  <tr><td>Less: Other Seller Costs (if any)</td><td class="r">\u2013 $ ______________</td></tr>\n  <tr class="tot"><td>Net Proceeds to Seller</td><td class="r">$ ______________</td></tr>`));
   body = body.replace("{{SELLER_PROCEEDS_NOTE}}", () => (deal?.noLien
-    ? `<div class="note">The seller stated there is no loan or lien on the boat. BoatClosers does not verify these numbers.</div>`
+    ? `<div class="note">No loan or lien was reported on this deal. By signing, the Seller confirms there is none. BoatClosers does not verify these numbers.</div>`
     : `<div class="note"><b>Seller\u2019s side:</b> enter any loan payoff and other seller costs, then the net proceeds \u2014 gross sale proceeds less those amounts. The payoff figure should come from the lender in writing, good through the closing date. BoatClosers does not calculate or verify these numbers.</div>`));
   body = body.replace("{{TRAILER_ROW}}", () => trailerRow(deal));
   body = body.replace("{{PAYABLE_AS}}", () => payableAs(deal));

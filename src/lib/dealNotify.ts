@@ -282,40 +282,38 @@ export async function notifyOnDealChange(previous: any, updated: any) {
       }
     }
 
-    // Any other documents getting signed → one batched email noting progress,
-    // sent at this save point (which is when the Documents step is completed).
-    // Same fault as the PA: only the FIRST signature counted, so the second party
-    // signing told nobody. A document also counts as newly signed when it becomes
-    // fully signed, or when the recorded signer changes from one party to the other.
-    const otherNewlySigned = newSignedIds.filter(id => {
-      // Each of these is signed at an earlier step and has its own email.
-      if (['purchase_agreement', 'acceptance', 'renegotiation', 'deposit_receipt'].includes(id)) return false
-      const before: any = prevSigned[id]
-      const after: any = newSigned[id]
-      if (!before) return true
-      if (after?.bothSigned && !before?.bothSigned) return true
-      return !!before?.role && !!after?.role && before.role !== after.role
-    })
-    if (otherNewlySigned.length > 0) {
-      const recipients = [buyerEmail, sellerEmail].filter(Boolean)
-      const count = otherNewlySigned.length
-      for (const email of recipients) {
-        await sendEmail({
-          to: email,
-          subject: `${boat} — Documents signed`,
-          html: emailLayout(`
-            <h2 style="color:#08152e; font-size:18px;">Documents Signed</h2>
-            <p style="color:#475569; font-size:14px; line-height:1.5;">
-              ${count} document${count > 1 ? 's have' : ' has'} been signed on your deal for
-              <strong>${vesselName}</strong>. Check your deal for the latest status.
-            </p>
-            <p style="text-align:center; margin: 24px 0;">
-              <a href="${dealLink(4, email)}" style="background:#b8863a; color:#08152e; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">
-                View Documents
-              </a>
-            </p>
-          `)
-        })
+    // Other documents. Each person hears only what they need to act on: one email
+    // when the other side's first signature leaves something waiting for them (not
+    // one per document), and one to both when everything is signed.
+    {
+      const earlier = ['purchase_agreement', 'acceptance', 'renegotiation'] // signed at an earlier step, with their own emails
+      const req: any[] = (Array.isArray((updated?.docs_data as any)?.requiredList) ? (updated.docs_data as any).requiredList : [])
+        .filter((r: any) => r?.id && !earlier.includes(r.id))
+      const signerOf = (id: string) => req.find((r: any) => r.id === id)?.signer || 'both'
+      const complete = (set: any, id: string) => !!set[id] && (signerOf(id) !== 'both' || !!set[id].bothSigned || !set[id].role)
+      const waitingOn = (set: any, side: string) => Object.keys(set).filter((id) => !earlier.includes(id) && signerOf(id) === 'both' && set[id]?.role && !set[id].bothSigned && set[id].role !== side)
+      const allDone = (set: any) => req.length > 0 && req.every((r: any) => complete(set, r.id))
+      const docMail = (email: string, subject: string, head: string, text: string, step: number, button: string) => sendEmail({
+        to: email,
+        subject: `${boat} — ${subject}`,
+        html: emailLayout(`
+          <h2 style="color:#08152e; font-size:18px;">${head}</h2>
+          <p style="color:#475569; font-size:14px; line-height:1.5;">${text}</p>
+          <p style="text-align:center; margin: 24px 0;">
+            <a href="${dealLink(step, email)}" style="background:#b8863a; color:#08152e; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">${button}</a>
+          </p>
+        `),
+      })
+      if (allDone(newSigned) && !allDone(prevSigned)) {
+        for (const email of [buyerEmail, sellerEmail].filter(Boolean)) {
+          await docMail(email, '✓ All documents signed', 'All the documents are signed', `You have both signed everything your deal for <strong>${vesselName}</strong> needs in the app. Next is closing: the money, the boat, and the bill of sale at the handover.`, 5, 'Go to Closing')
+        }
+      } else if (newSignedIds.length > 0) {
+        for (const side of ['buyer', 'seller']) {
+          const email = side === 'buyer' ? buyerEmail : sellerEmail
+          if (!email || waitingOn(prevSigned, side).length || !waitingOn(newSigned, side).length) continue
+          await docMail(email, 'documents are waiting for your signature', 'Your signature is needed', `The ${side === 'buyer' ? 'seller' : 'buyer'} has started signing the documents for <strong>${vesselName}</strong>. Open each one, read it, and sign your line.`, 4, 'Read and Sign')
+        }
       }
     }
 

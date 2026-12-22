@@ -609,6 +609,7 @@ export async function POST(req: Request) {
       // price — enforce it server-side so a stale save can't revert to the old number.
       if (amendmentSigned(mergedPayload.negotiate.addendum) && Number(mergedPayload.negotiate.addendum?.newPrice) && Array.isArray(mergedPayload.negotiate.offers)) {
         const amt = Number(mergedPayload.negotiate.addendum.newPrice)
+        mergedPayload.negotiate.agreedPrice = amt
         mergedPayload.negotiate.offers = mergedPayload.negotiate.offers.map((o: any) =>
           (o && (o.status === 'accepted' || o.status === 'agreed')) ? { ...o, origAmount: (o.origAmount ?? o.amount), amount: amt } : o)
       }

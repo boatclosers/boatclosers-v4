@@ -1910,13 +1910,14 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
   const [payWho, setPayWho] = useState("initiator"); // which side this payment is for
   const [payCard, setPayCard] = useState({ name:"", num:"", exp:"", cvc:"", zip:"" });
   const [payProcessing, setPayProcessing] = useState(false);
-  // Signature section ref — when the agreement opens, scroll the user straight to
-  // where they sign so they don't bounce off the page looking for it.
+  // The agreement opens at the top, so people read it before they sign. The
+  // button there jumps to the signature line.
   const sigRef = useRef(null);
+  const paTopRef = useRef(null);
   const paNeedsRef = useRef(false);
   useEffect(() => {
-    if (paModal) { const t = setTimeout(() => { try { sigRef.current?.scrollIntoView({ behavior:"smooth", block:"center" }); } catch(e){} }, 350); return () => clearTimeout(t); }
-  }, [paModal]);
+    if (paModal) { const x = setTimeout(() => { try { paTopRef.current?.scrollIntoView({ block:"start" }); } catch(e){} }, 60); return () => clearTimeout(x); }
+  }, [paModal?.id]);
 
   // Verbal deal
   const [verbalDeal, setVerbalDeal] = useState(data.verbalDeal||false);
@@ -2000,7 +2001,9 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
 
   const messagesEnd = useRef(null);
   const offerFormRef = useRef(null);
-  useEffect(() => { messagesEnd.current?.scrollIntoView({behavior:"smooth"}); }, [messages]);
+  // Scroll the message box itself. scrollIntoView dragged the whole page down to
+  // the messages every time an offer moved, away from the button to press next.
+  useEffect(() => { const box = messagesEnd.current?.parentElement; if (box) box.scrollTop = box.scrollHeight; }, [messages]);
 
   const sendMsg = () => {
     if (!newMsg.trim()) return;
@@ -2171,6 +2174,8 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
     setOffers(updatedOffers);
     setMessages(updatedMsgs);
     setData(d => ({ ...d, offers: updatedOffers, messages: updatedMsgs, priceAgreed: true, agreedOfferId: id }));
+    // The button says "Accept & Sign", so go straight to the agreement.
+    setPaModal(updatedOffers.find(o => o.id === id)); setPaStage("sign");
   };
 
   // Each party signs ONLY their own line, from their own login. The signature
@@ -2541,6 +2546,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
         {!live.paTerms && (need.includes("hin") || paNeedsRef.hin) && (paNeedsRef.hin = true) && (
           <Field label="Hull ID (HIN), on the back right of the hull"><input style={{ ...S.input, fontSize:16 }} value={vessel.hin || ""} placeholder="ABC12345D919" onChange={e=>{ const v = e.target.value.toUpperCase(); setVessel && setVessel(d => ({ ...d, hin: v })); }} />
             {!vessel.hin && <button type="button" onClick={()=>setVessel && setVessel(d => ({ ...d, hin:"None (built before HINs)" }))} style={{ background:"none", border:0, padding:"8px 0 0", fontSize:13, color:C.slate, textDecoration:"underline", cursor:"pointer", fontFamily:FONT.sans }}>This boat has no HIN</button>}
+            {!vessel.hin && meRole === "buyer" && <div style={{ fontSize:13, color:C.slate, lineHeight:1.5, marginTop:6 }}>Don&rsquo;t have it? The seller can sign first and add it. We&rsquo;ve emailed them too.</div>}
           </Field>
         )}
         {!live.paTerms && (need.includes("closingDate") || paNeedsRef.closing) && (paNeedsRef.closing = true) && (
@@ -2555,7 +2561,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
     );
 
     return (
-      <div style={{ minHeight:"100vh", background:"rgba(8,21,46,0.85)", display:"flex", alignItems:"flex-start", justifyContent:"center", padding:"2rem 1rem" }}>
+      <div ref={paTopRef} style={{ minHeight:"100vh", background:"rgba(8,21,46,0.85)", display:"flex", alignItems:"flex-start", justifyContent:"center", padding:"2rem 1rem" }}>
         <div style={{ background:C.white, borderRadius:10, width:"100%", maxWidth:680, border:`2px solid ${C.brass}` }}>
           <div style={{ background:C.navy, padding:"1rem 1.5rem", borderRadius:"8px 8px 0 0" }}>
             <div style={{ fontSize:9, letterSpacing:3, color:C.brass, fontFamily:FONT.sans, textTransform:"uppercase" }}>BoatClosers.com</div>
@@ -2584,7 +2590,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
 
             {!bothSigned && !mySigned && (
               <button onClick={()=>sigRef.current?.scrollIntoView({ behavior:"smooth", block:"center" })} style={{ ...S.btnBrass, width:"100%", padding:"11px", fontSize:14, marginBottom:14 }}>
-                {emo("✍")} Read the agreement, then scroll to sign ↓
+                {emo("✍")} I&rsquo;ve read it. Take me to sign ↓
               </button>
             )}
 
@@ -2599,7 +2605,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
             </div>
 
             <div ref={sigRef} style={{ scrollMarginTop:20 }}>
-              <div style={{ fontSize:13, fontWeight:800, fontFamily:FONT.sans, color:C.navy, margin:"4px 0 10px", textAlign:"center", letterSpacing:0.5 }}>{emo("✍")} SIGN HERE — {bothSigned ? "both parties have signed" : "type your full legal name on your line"}</div>
+              <div style={{ fontSize:13, fontWeight:800, fontFamily:FONT.sans, color:C.navy, margin:"4px 0 10px", textAlign:"center", letterSpacing:0.5 }}>{emo("✍")} {bothSigned ? "" : "SIGN HERE — "}{bothSigned ? "you have both signed" : "type your full legal name on your line"}</div>
             {needBox}
             <div className="bc-grid2" style={{ gap:20 }}>
               <div style={{ background:C.sandDark, borderRadius:6, padding:"14px", border: buyerSigned ? `1.5px solid ${C.green}` : `1px solid ${C.mist}` }}>
@@ -2690,8 +2696,8 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
           </>
         ) : (
           <>
-            <h1 style={S.h1}>{myRole==="seller" ? "Review the Offer" : "Build Your Offer"}</h1>
-            <p style={{ fontSize:13, fontFamily:FONT.sans, color:C.slate }}>{myRole==="seller"
+            <h1 style={S.h1}>{myRole==="seller" ? "Review the Offer" : compact ? "Your offer is ready" : "Build Your Offer"}</h1>
+            <p style={{ fontSize:13, fontFamily:FONT.sans, color:C.slate }}>{compact ? "Read it over, then send. Nothing is binding until you have both signed." : myRole==="seller"
               ? "Set your asking price, then review the buyer\u2019s offer when it arrives. You can accept it, counter on price, or flag a conflict on the terms. Free until you lock the deal."
               : "Set your price and deposit \u2014 plus contingencies and dates if your deal needs them \u2014 and send it. The seller can accept, counter, or flag a conflict. It stays free until a full offer is accepted and you\u2019re ready to sign."}</p>
           </>
@@ -3553,7 +3559,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
       )}
 
 
-      <WhatsNext>Once the price is agreed and the deal is locked, you move to due diligence &mdash; survey, sea trial, and the earnest-money deposit that holds the boat off the market.</WhatsNext>
+      {!acceptedOffer && <WhatsNext>Once the price is agreed and the deal is locked, you move to due diligence &mdash; survey, sea trial, and the earnest-money deposit that holds the boat off the market.</WhatsNext>}
       <div style={{ display:"flex", justifyContent:"space-between", marginTop:"1.5rem" }}>
         <button style={S.btnOutline} onClick={onBack}>← Back</button>
         <button style={{...S.btnBrass, opacity:canProceed?1:0.5}} disabled={!canProceed}
@@ -4820,6 +4826,9 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
         )}
       </div>
 
+      {!isBuyer && addPending && (
+        <button onClick={()=>document.getElementById("bc-decision")?.scrollIntoView({ behavior:"smooth", block:"start" })} style={{ ...S.btnBrass, width:"100%", fontSize:15, padding:"14px 12px", marginBottom:16 }}>Read and answer the new price &darr;</button>
+      )}
       {/* Role note — explains the lock-out to both parties */}
       <div style={{ background:C.sandDark, borderRadius:6, padding:"9px 13px", marginBottom:16, fontSize:12, fontFamily:FONT.sans, color:C.slate, lineHeight:1.5 }}>
         {isBuyer ? "You handle the inspections below. The seller has their own checklist to prepare the vessel and paperwork — you won't see theirs, and they won't see yours." : "You prepare the vessel and paperwork below. The buyer runs the survey, sea trial, and title checks on their side — each of you only sees your own due-diligence list."}
@@ -5063,7 +5072,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
         {/* Renegotiation notes */}
         <div style={{ marginTop:8 }}>
           <label style={S.label}>Your notes from the inspection</label>
-          <textarea style={{...S.textarea, minHeight:64}} value={data.ddNotes} onChange={e=>set("ddNotes",e.target.value)} placeholder="Survey found minor blistering. Both parties agreed to reduce price by $2,000 to $70,000. Seller agrees to repair starboard rub rail before closing…" />
+          <textarea style={{...S.textarea, minHeight:64}} value={data.ddNotes} onChange={e=>set("ddNotes",e.target.value)} placeholder="Hull is sound. Small oil leak on the port engine. Trim tab sticks. Ask the seller about both." />
         </div>
       </div>
       </>)}
@@ -5104,7 +5113,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
 
       {/* ── VESSEL DECISION (buyer-only) ── */}
       <div style={{...S.card, marginTop:16}}>
-        <h3 style={S.h3}>Buyer's Vessel Decision</h3>
+        <h3 id="bc-decision" style={{ ...S.h3, scrollMarginTop:16 }}>Buyer's Vessel Decision</h3>
         {!isBuyer ? (
           <div>
             {/* Acceptance is the moment the boat is effectively sold — the buyer has
@@ -5524,7 +5533,9 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
     const sg = docsData.signedDocs?.[id];
     if (!sg) return { done: false, waiting: null };
     if (_reqSigner(id) !== "both") return { done: true, waiting: null };
-    if (sg.bothSigned) return { done: true, waiting: null };
+    // Records carried over from an earlier step (the agreement, the acceptance, a
+    // price change) and uploaded scans name no single signer: they are complete.
+    if (sg.bothSigned || !sg.role) return { done: true, waiting: null };
     // Only one side has signed it — say which side is still outstanding.
     const signedBy = sg.role === "seller" ? "seller" : "buyer";
     return { done: false, waiting: signedBy === "seller" ? "buyer" : "seller" };
@@ -5575,7 +5586,7 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
   // the buyer has the boat. Nobody ticks for the other side.
   const me = isBuyer ? "buyer" : "seller", them = isBuyer ? "seller" : "buyer";
   const STEP_TEXT = {
-    payment:      { mine:`I received the full payment (${fmt(_clTerms.price)})`, theirs:`Seller received the full payment (${fmt(_clTerms.price)})`, tip:"Wait until the money has cleared in your account. A wire or check that was sent is not money that arrived." },
+    payment:      { mine:`I received the ${_clTerms.deposit > 0 ? "balance" : "full payment"} (${fmt(balanceDue)})`, theirs:`Seller received the ${_clTerms.deposit > 0 ? "balance" : "full payment"} (${fmt(balanceDue)})`, tip:"Wait until the money has cleared in your account. A wire or check that was sent is not money that arrived." },
     escrow_rel:   { mine:`The ${fmt(_clTerms.deposit)} deposit was released to me`, theirs:`Seller received the ${fmt(_clTerms.deposit)} deposit`, tip:"It counts toward the price." },
     keys:         { mine:"I have the boat, keys and equipment", theirs:"Buyer has the boat, keys and equipment", tip:"Check everything on the inventory is there." },
     reg_transfer: { mine:"I filed the title and registration", theirs:"Buyer filed the title and registration", tip:"You can do this after closing. Most states give you about 30 days." },
@@ -5731,25 +5742,6 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
         </div>
       )}
 
-      {/* Summary card */}
-      <div style={{...S.card, background:C.navy, color:"#fff", marginTop:4}}>
-        <h3 style={{...S.h3, color:C.brass}}>Transaction Summary</h3>
-        <div style={{ fontSize:12, fontFamily:FONT.sans, lineHeight:2.2 }}>
-          <div>{emo("⚓")} <strong>Vessel:</strong> {vessel.year} {vessel.make} {vessel.model} — HIN {vessel.hin||"Not entered"}</div>
-          <div>{emo("💰")} <strong>Price:</strong> {fmt(_clTerms.price)}</div>
-          {/* The settlement figures — what the Closing Statement says, on the page
-              where the money actually moves. */}
-          {_clTerms.deposit > 0 && (
-            <div>{emo("💵")} <strong>Deposit paid:</strong> {fmt(_clTerms.deposit)} &nbsp;·&nbsp; <strong>Balance due:</strong> {fmt(balanceDue)}</div>
-          )}
-          <div>{emo("💳")} <strong>Payment Method:</strong> {emo(selectedMethod?.icon)} {selectedMethod?.label}</div>
-          <div>{emo("👤")} <strong>Buyer:</strong> {parties.buyer.name||"—"} · {parties.buyer.email||"—"}</div>
-          <div>{emo("👤")} <strong>Seller:</strong> {parties.seller.name||"—"} · {parties.seller.email||"—"}</div>
-          <div>{emo("📅")} <strong>Closing:</strong> {longDate(terms.closingDate)||"Date not set"}</div>
-          <div>{emo("📋")} <strong>Status:</strong> {isRejected ? "Rejected — Earnest Money Return Pending" : dealFinalized ? "✓ Closed. Both of you signed." : "In progress"}</div>
-        </div>
-      </div>
-
       {dealFinalized ? (
         <div style={{ background:C.greenLight, border:`1px solid ${C.green}`, borderRadius:8, padding:"18px 20px", marginTop:"1.5rem", textAlign:"center", fontFamily:FONT.sans }}>
           <div style={{ fontSize:15, fontWeight:800, color:C.green, marginBottom:4 }}>{emo("🔒")} {isRejected ? "Record closed" : "Deal closed. Congratulations!"}</div>
@@ -5839,6 +5831,25 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
           </div>
         </div>
       )}
+      {/* Summary card */}
+      <div style={{...S.card, background:C.navy, color:"#fff", marginTop:20}}>
+        <h3 style={{...S.h3, color:C.brass}}>Transaction Summary</h3>
+        <div style={{ fontSize:12, fontFamily:FONT.sans, lineHeight:2.2 }}>
+          <div>{emo("⚓")} <strong>Vessel:</strong> {vessel.year} {vessel.make} {vessel.model} — HIN {vessel.hin||"Not entered"}</div>
+          <div>{emo("💰")} <strong>Price:</strong> {fmt(_clTerms.price)}</div>
+          {/* The settlement figures — what the Closing Statement says, on the page
+              where the money actually moves. */}
+          {_clTerms.deposit > 0 && (
+            <div>{emo("💵")} <strong>Deposit paid:</strong> {fmt(_clTerms.deposit)} &nbsp;·&nbsp; <strong>Balance due:</strong> {fmt(balanceDue)}</div>
+          )}
+          <div>{emo("💳")} <strong>Payment Method:</strong> {emo(selectedMethod?.icon)} {selectedMethod?.label}</div>
+          <div>{emo("👤")} <strong>Buyer:</strong> {parties.buyer.name||"—"} · {parties.buyer.email||"—"}</div>
+          <div>{emo("👤")} <strong>Seller:</strong> {parties.seller.name||"—"} · {parties.seller.email||"—"}</div>
+          <div>{emo("📅")} <strong>Closing:</strong> {longDate(terms.closingDate)||"Date not set"}</div>
+          <div>{emo("📋")} <strong>Status:</strong> {isRejected ? "Rejected — Earnest Money Return Pending" : dealFinalized ? "✓ Closed. Both of you signed." : "In progress"}</div>
+        </div>
+      </div>
+
     </div>
   );
 }
@@ -5857,7 +5868,7 @@ function Welcome({ name, role, onStart, onSignOut }) {
   const helps = [
     [ico(<><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></>), "Nobody is left guessing", "You and the other party share one deal room. Every offer, counter, deadline and next step is in front of both of you."],
     [ico(<><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></>), "Your money stays protected", "Deposits go to the escrow holder you both choose, never to us, and the boat is locked once you agree."],
-    [ico(<><path d="M9 3h6l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M15 3v4h4"/><path d="M9 13h6M9 17h4"/></>), "The paperwork is done right", `All ${DOCUMENTS.length} documents fill themselves in from your deal, and anything that needs a notary or an attorney is flagged.`],
+    [ico(<><path d="M9 3h6l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M15 3v4h4"/><path d="M9 13h6M9 17h4"/></>), "The paperwork is done right", `The documents your deal needs fill themselves in, and anything that needs a notary or an attorney is flagged.`],
   ];
   const path = [
     ["Describe the boat", "Year, make, model and HIN"],
@@ -5889,7 +5900,9 @@ function Welcome({ name, role, onStart, onSignOut }) {
           <p style={{ fontFamily:FONT.sans, fontSize:15.5, color:C.slate, lineHeight:1.65, margin:0 }}>
             BoatClosers exists to make a private boat sale as safe and organized as a broker-run deal, without the commission. You and the {r === "buyer" ? "seller" : "buyer"} work in one shared deal room, from the first offer to the signed title, for one flat $249.
           </p>
-          <div style={{ marginTop:14, color:C.navy }}>
+          <button onClick={onStart} style={{ ...S.btn, width:"100%", padding:"15px 0", fontSize:16, fontWeight:700, marginTop:18 }}>Start my deal &rarr;</button>
+          <p style={{ fontFamily:FONT.sans, fontSize:12.5, color:C.slate, textAlign:"center", margin:"10px 0 0" }}>Free until you have both signed. You can come back to any step.</p>
+          <div style={{ marginTop:16, textAlign:"center", color:C.navy }}>
             <WatchVideo video="boatclosers" label="Watch how it works (5 min)" style={{ minHeight:44, fontSize:15 }} />
           </div>
 
@@ -5916,9 +5929,6 @@ function Welcome({ name, role, onStart, onSignOut }) {
               </li>
             ))}
           </ol>
-
-          <button onClick={onStart} style={{ ...S.btn, width:"100%", padding:"15px 0", fontSize:16, fontWeight:700, marginTop:26 }}>Start my deal &rarr;</button>
-          <p style={{ fontFamily:FONT.sans, fontSize:12.5, color:C.slate, textAlign:"center", margin:"10px 0 0" }}>Free until you&rsquo;re ready to sign. You can come back to any step.</p>
 
           <div style={{ display:"flex", alignItems:"center", gap:12, margin:"28px 0 14px" }}>
             <span style={{ flex:1, height:1, background:C.mist }} />
@@ -7034,6 +7044,8 @@ export default function BoatClosers() {
                 if (urlStep !== null) {
                   const reachable = Math.min(urlStep, (data.deal.max_step ?? data.deal.step ?? urlStep));
                   setStep(reachable);
+                  // Used once: a refresh later should stay where they are, not jump back.
+                  try { const u = new URL(window.location.href); u.searchParams.delete("step"); window.history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
                 }
                 setShowWelcome(false);
               } else {
@@ -7882,7 +7894,7 @@ export default function BoatClosers() {
           /* Direct children only — the session-timeout dialog also lives in here. */
           .bc-navactions > button{font-size:11px !important;padding:6px 11px !important}
           /* The vessel name is long and already shown on every step below. */
-          .bc-navvessel{display:none}
+          .bc-navvessel,.bc-navextra{display:none !important}
           /* Six step labels set to never wrap forced the bar wider than the screen. */
           .bc-progress{padding:0.7rem 0.6rem !important}
           .bc-steplabel{font-size:8.5px !important;white-space:normal !important;line-height:1.2;text-align:center;max-width:52px}
@@ -7923,11 +7935,11 @@ export default function BoatClosers() {
           {vessel.year && <span className="bc-navvessel" style={{ fontSize:11, color:C.brass, fontFamily:FONT.sans }}>{vessel.year} {vessel.make} {vessel.model}</span>}
           <button title="Messages with the other party" onClick={openMsgPanel} style={{ ...S.navBtn, position:"relative", ...(msgUnread>0 ? { borderColor:C.brass, color:"#fff" } : {}) }}>{emo("💬")} Messages{msgUnread>0 && <span style={{ marginLeft:2, background:C.brass, color:C.navyDeep, borderRadius:10, padding:"1px 6px", fontSize:10, fontWeight:700, lineHeight:1.4 }}>{msgUnread}</span>}</button>
           {(dealId || step>0) && !negotiate.canceled && (
-            <button title="End this deal and free yourself to start another" onClick={()=>setCancelModal(true)} style={{ ...S.navBtn, borderColor:"rgba(214,110,110,0.45)" }}>End deal</button>
+            <button className="bc-navextra" title="End this deal and free yourself to start another" onClick={()=>setCancelModal(true)} style={{ ...S.navBtn, borderColor:"rgba(214,110,110,0.45)" }}>End deal</button>
           )}
           <button onClick={openMyDeals} title="All your deals, including closed ones"
             style={S.navBtn}>My deals</button>
-          <button title="Reload to pull the other party's latest offers, messages, and updates" style={S.navBtn} onClick={()=>window.location.reload()}>{emo("🔄")} Check for updates</button>
+          <button className="bc-navextra" title="Reload to pull the other party's latest offers, messages, and updates" style={S.navBtn} onClick={()=>window.location.reload()}>{emo("🔄")} Check for updates</button>
           <InstallApp name="BoatClosers" label="Get the app" small theme={{ bg:"#ffffff", fg:"#0f1b2d", accent:"#c9962e", accentFg:"#0f1b2d", border:"#e2e6ee", muted:"#475569" }} />
           <button title="Get help or report a problem or conflict" style={S.navBtn} onClick={()=>{ setSupportSent(false); setSupportErr(""); setSupportModal(true); }}>Help</button>
           <button style={{ ...S.navBtn, border:"none", color:"rgba(255,255,255,0.55)", paddingLeft:6, paddingRight:6 }} onClick={handleSignOut}>Sign out</button>
@@ -8099,7 +8111,7 @@ export default function BoatClosers() {
         </div>
       )}
 
-      {dealPaid && !negotiate.canceled && !negotiate.dealFinalized && !negotiate.vesselRejection && negotiate.deposit > 0 && negotiate.depositDeadline && !negotiate.depositEnded && !(negotiate.depositVerification?.status === "confirmed" && step > 3) && (() => {
+      {dealPaid && step !== 2 && step !== 3 && !negotiate.canceled && !negotiate.dealFinalized && !negotiate.vesselRejection && negotiate.deposit > 0 && negotiate.depositDeadline && !negotiate.depositEnded && !(negotiate.depositVerification?.status === "confirmed" && step > 3) && (() => {
         // One banner, five states, shown identically to BOTH parties so neither is
         // ever guessing whose move it is: waiting to fund → on hold pending the
         // seller's verification → secured → disputed → overdue.
@@ -8114,9 +8126,11 @@ export default function BoatClosers() {
         const bg = verified ? "#eafaf1" : (overdue || disputed) ? "#fdecec" : "#fff8e6";
         const bar = verified ? C.green : (overdue || disputed) ? C.red : C.brass;
         const headColor = verified ? C.green : (overdue || disputed) ? C.red : "#7a5500";
-        const head = verified ? "✓ Deal secured — deposit verified by the seller"
+        // Escrow.com tells us itself when the money lands, so there is no proof to upload.
+        const viaEsc = agreedTerms(negotiate).escrowPath === "escrow_com";
+        const head = verified ? (verif?.auto ? "✓ Deal secured. Escrow.com has the deposit" : "✓ Deal secured. The seller confirmed the deposit")
           : disputed ? emo("⚠️ Deal on hold — the seller could not verify the deposit")
-          : awaiting ? "⏸️ Deal on hold — waiting for the seller to verify the deposit"
+          : awaiting ? (viaEsc ? "⏳ Deposit set up. Waiting for Escrow.com to receive it" : "⏸️ Deal on hold — waiting for the seller to verify the deposit")
           : overdue ? emo("⚠️ Earnest-money deposit is overdue")
           : `⏳ Earnest-money deposit due in ${left}`;
         const body = verified
@@ -8125,6 +8139,8 @@ export default function BoatClosers() {
           ? (isBuyer
               ? "The seller reports the funds haven't arrived. Check with your escrow agent or bank — wires can take 1–2 business days — then submit corrected proof on the Due Diligence step."
               : "You reported the deposit hasn't arrived. Nothing moves forward until it's sorted. You can give the buyer more time or void the deal on the Due Diligence step.")
+          : awaiting && viaEsc
+          ? (isBuyer ? "Finish paying at Escrow.com if you haven't. We'll confirm it here by ourselves once the money arrives. You can start booking your survey." : "The buyer set up the deposit with Escrow.com. We'll confirm it here by ourselves once the money arrives. Nothing for you to do.")
           : awaiting
           ? (isBuyer
               ? "Your proof is in and the clock has stopped. The seller is confirming with their escrow agent that the funds arrived — this deal is not secured until they do."
@@ -8132,11 +8148,12 @@ export default function BoatClosers() {
           : isBuyer
           ? (overdue
               ? "Your deposit proof is past the agreed deadline. Upload it on the Due Diligence step now — the seller may end the deal if it isn't provided."
+              : viaEsc ? "Send your deposit through Escrow.com. Start it on the Due Diligence step. The deposit is what holds this boat off the market for you."
               : "Send your earnest-money deposit, then upload the proof on the Due Diligence step. The deposit is what holds this boat off the market for you.")
           : (overdue
               ? "The buyer's deposit proof is past the agreed deadline. You can give them more time or end the deal."
               : "Waiting for the buyer to submit their earnest-money deposit proof within the agreed window.");
-        const showBtn = !verified && ((isBuyer && !awaiting) || (!isBuyer && (awaiting || disputed)));
+        const showBtn = !verified && ((isBuyer && !awaiting) || (!isBuyer && ((awaiting && !viaEsc) || disputed)));
         return (
           <div style={{ background:bg, borderBottom:`2px solid ${bar}`, padding:"12px 1.25rem", textAlign:"center", fontFamily:FONT.sans }}>
             <div style={{ fontSize:13, fontWeight:800, color:headColor, marginBottom:3 }}>{head}</div>

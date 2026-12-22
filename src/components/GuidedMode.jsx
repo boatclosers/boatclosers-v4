@@ -201,7 +201,7 @@ function offerQuestions(p) {
       help: "The last day to pay the balance and take the boat. You can both agree to finish sooner.",
       why: "Leave room for the survey, any repairs and, if you're borrowing, the lender. 30 to 45 days is common.",
       options: [30, 45, 60].map((d) => { const x = new Date(); x.setDate(x.getDate() + d); const v = ymd(x); return [v, `In ${d} days`, x.toLocaleDateString("en-US", { month: "long", day: "numeric" })]; }),
-      grid: true, value: n.closingDate || "", onChange: (val) => set({ closingDate: val }),
+      value: n.closingDate || "", onChange: (val) => set({ closingDate: val }),
       required: true, valid: () => !!n.closingDate, error: "Pick a date to continue.",
       after: <label style={{ display: "block", marginTop: 14, fontSize: 14, color: K.slate, fontFamily: FONT.sans }}>Or pick your own date
         <input type="date" min={ymd(new Date(Date.now() + (Number(n.dueDiligenceDays) || 7) * 86400000))} value={n.closingDate || ""} onChange={(e) => set({ closingDate: e.target.value })} style={{ ...inputStyle(false), fontSize: 17, minHeight: 54, marginTop: 6 }} /></label> },
