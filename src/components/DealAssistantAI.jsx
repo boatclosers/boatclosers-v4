@@ -172,31 +172,35 @@ function OwnAI({ d, step, guide, question, onConnect }) {
   );
 }
 
-// ── Advanced: a private connector link for their own AI (read-only).
-function ConnectAI({ token }) {
-  const [state, setState] = useState({ loading: true, on: false, lastUsed: null, unavailable: false });
+// ── Advanced: a private connector link for their own AI (read-only), with optional limits.
+function ConnectAI({ token, dealId, role }) {
+  const [state, setState] = useState({ loading: true, on: false, lastUsed: null, unavailable: false, limits: null });
+  const [onlyThisDeal, setOnlyThisDeal] = useState(!!dealId);
+  const [priceLimit, setPriceLimit] = useState("");
+  const [days, setDays] = useState("90");
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(false);
   const H = token ? { Authorization: "Bearer " + token } : {};
   useEffect(() => {
-    fetch("/api/ai-links", { headers: H }).then((r) => r.json()).then((j) => setState({ loading: false, on: !!j.on, lastUsed: j.lastUsed || null, unavailable: !!j.unavailable })).catch(() => setState((s) => ({ ...s, loading: false })));
+    fetch("/api/ai-links", { headers: H }).then((r) => r.json()).then((j) => setState({ loading: false, on: !!j.on, lastUsed: j.lastUsed || null, unavailable: !!j.unavailable, limits: j.limits || null })).catch(() => setState((s) => ({ ...s, loading: false })));
   }, []); // eslint-disable-line
   const make = async () => {
     setBusy(true); setErr("");
     try {
-      const r = await fetch("/api/ai-links", { method: "POST", headers: H });
+      const limits = { dealId: onlyThisDeal && dealId ? dealId : null, priceLimit: priceLimit.trim() || null, expiresInDays: days || null };
+      const r = await fetch("/api/ai-links", { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify(limits) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "That didn't work.");
-      setUrl(j.url); setState((s) => ({ ...s, on: true })); setCopied(false);
+      setUrl(j.url); setState((s) => ({ ...s, on: true, limits: { dealId: limits.dealId, priceLimit: limits.priceLimit ? Number(String(limits.priceLimit).replace(/[^0-9.]/g, "")) : null, expiresAt: limits.expiresInDays ? new Date(Date.now() + Number(limits.expiresInDays) * 86400000).toISOString() : null } })); setCopied(false);
     } catch (e) { setErr(e.message); }
     setBusy(false);
   };
   const off = async () => {
     setBusy(true);
     const r = await fetch("/api/ai-links", { method: "DELETE", headers: H }).catch(() => null);
-    if (r && r.ok) { setState((s) => ({ ...s, on: false })); setUrl(""); }
+    if (r && r.ok) { setState((s) => ({ ...s, on: false, limits: null })); setUrl(""); }
     setBusy(false);
   };
   const box = { background: K.white, border: `1px solid ${K.line}`, borderRadius: 14, padding: "12px 14px", marginBottom: 12 };
@@ -222,7 +226,22 @@ function ConnectAI({ token }) {
         </div>
       ) : (
         <div style={box}>
-          {state.on && <div style={{ color: K.slate, fontSize: 13, marginBottom: 8 }}>An AI link is on{state.lastUsed ? `, last used ${new Date(state.lastUsed).toLocaleDateString()}` : ", not used yet"}. Making a new one turns the old one off.</div>}
+          {state.on && <div style={{ color: K.slate, fontSize: 13, marginBottom: 8 }}>An AI link is on{state.lastUsed ? `, last used ${new Date(state.lastUsed).toLocaleDateString()}` : ", not used yet"}{state.limits ? `: ${state.limits.dealId ? "this deal only" : "all your deals"}${state.limits.priceLimit ? `, price limit $${Math.round(state.limits.priceLimit).toLocaleString("en-US")}` : ""}${state.limits.expiresAt ? `, ends ${new Date(state.limits.expiresAt).toLocaleDateString()}` : ""}` : ""}. Making a new one turns the old one off.</div>}
+          <div style={{ fontWeight: 600, marginBottom: 6 }}>Limits for your AI</div>
+          {dealId && <label style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8, cursor: "pointer" }}><input type="checkbox" checked={onlyThisDeal} onChange={(e) => setOnlyThisDeal(e.target.checked)} /> Only this deal</label>}
+          <label style={{ display: "block", marginBottom: 8 }}>
+            <span style={{ display: "block", fontSize: 13, color: K.slate }}>{role === "seller" ? "Your lowest price (private, optional)" : "Your top price (private, optional)"}</span>
+            <input inputMode="numeric" value={priceLimit} onChange={(e) => setPriceLimit(e.target.value)} placeholder="$" style={{ width: "100%", minHeight: 40, border: `1px solid ${K.line}`, borderRadius: 10, padding: "0 10px", fontSize: 14.5, fontFamily: FONT.sans, boxSizing: "border-box" }} />
+          </label>
+          <label style={{ display: "block", marginBottom: 10 }}>
+            <span style={{ display: "block", fontSize: 13, color: K.slate }}>Link ends</span>
+            <select value={days} onChange={(e) => setDays(e.target.value)} style={{ width: "100%", minHeight: 40, border: `1px solid ${K.line}`, borderRadius: 10, padding: "0 8px", fontSize: 14.5, fontFamily: FONT.sans, background: K.white }}>
+              <option value="30">In 30 days</option>
+              <option value="90">In 90 days</option>
+              <option value="365">In 1 year</option>
+            </select>
+          </label>
+          <div style={{ color: K.slate, fontSize: 12.5, marginBottom: 10 }}>Your AI sees your price limit so it can help you plan offers. It's never shown to the other side.</div>
           <button type="button" disabled={busy || state.loading} style={primary} onClick={make}>{busy ? "One moment…" : state.on ? "Make a new link" : "Make my AI link"}</button>
         </div>
       )}
@@ -238,7 +257,7 @@ function ConnectAI({ token }) {
       <div style={{ ...box, color: K.slate, fontSize: 13 }}>
         Anyone with the link can read your deals, so keep it private. Make a new link any time and the old one stops working. Your AI handles what you tell it under its own privacy terms, and it's a guide, not a lawyer or broker.
       </div>
-      {state.on && !url && <button type="button" disabled={busy} onClick={off} style={{ border: 0, background: "transparent", color: K.red, fontWeight: 600, cursor: "pointer", fontFamily: FONT.sans, fontSize: 14, padding: "8px 0" }}>Turn off AI access</button>}
+      {state.on && !url && <button type="button" disabled={busy} onClick={off} style={{ border: 0, background: "transparent", color: K.red, fontWeight: 600, cursor: "pointer", fontFamily: FONT.sans, fontSize: 14, padding: "8px 0" }}>Take over: turn off my AI</button>}
     </div>
   );
 }
@@ -356,7 +375,7 @@ export function AssistantDock({ guides }) {
           </div>
 
           {tab === "connect" ? (
-            <div style={{ flex: 1, overflowY: "auto", padding: "16px 16px 20px" }}><ConnectAI token={d.token} /></div>
+            <div style={{ flex: 1, overflowY: "auto", padding: "16px 16px 20px" }}><ConnectAI token={d.token} dealId={d.dealId} role={d.role} /></div>
           ) : tab === "ask" ? (
             <>
               <div ref={listRef} style={{ flex: 1, overflowY: "auto", padding: "16px 16px 8px" }}>
