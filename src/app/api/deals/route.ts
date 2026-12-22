@@ -575,7 +575,8 @@ export async function POST(req: Request) {
         const outC: any = { ...exC }
         // Undoing a step takes your signature back too.
         const myStepsDone = !closingStepsLeft({ ...existingNeg, offers: mergedOffers, closingSteps: outS }).some((x: any) => x.owner === mySide)
-        if (mineC?.sig && myStepsDone) outC[mySide] = exC[mySide] || mineC
+        const accepted = !!(existingNeg.vesselAcceptance || (existingRow.docs_data as any)?.signedDocs?.acceptance)
+        if (mineC?.sig && myStepsDone && accepted) outC[mySide] = exC[mySide] || mineC
         else if (mineC === null || !myStepsDone) delete outC[mySide]
         mergedPayload.negotiate.closeSign = outC
         delete mergedPayload.negotiate.dealFinalized
@@ -622,6 +623,10 @@ export async function POST(req: Request) {
       mergedPayload.negotiate.dealLocked = !!existingNeg.dealLocked
       mergedPayload.negotiate.paidInitiator = !!existingNeg.paidInitiator
       mergedPayload.negotiate.paidOther = !!existingNeg.paidOther
+      // The 60-day credit is the server's record too: a browser can't grant or renew it.
+      for (const k of ['creditFrom', 'creditUntil', 'creditUsed', 'creditUsedAt', 'creditRedeemedFrom']) {
+        if (existingNeg[k] === undefined) delete mergedPayload.negotiate[k]; else mergedPayload.negotiate[k] = existingNeg[k]
+      }
       if ((Number(existingNeg.depositDeadline)||0) > (Number(mergedPayload.negotiate.depositDeadline)||0)) mergedPayload.negotiate.depositDeadline = existingNeg.depositDeadline
 
       // Update by id ALONE — authorization already checked. The old .or() filter
@@ -638,13 +643,17 @@ export async function POST(req: Request) {
         // A cancelled deal that was paid for earns a 60-day credit toward the next
         // one. Recorded here so the credit is the server's fact, not the client's.
         mergedPayload.status = 'canceled'
-        if (existingRow.paid || existingNeg.paid) {
-          mergedPayload.negotiate = {
-            ...mergedPayload.negotiate,
-            creditFrom: existingRow.id,
-            creditUntil: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString(),
-            creditUsed: false,
-          }
+      }
+      // The screens promise the same credit when the buyer turns the boat down or the
+      // deposit never arrives. It used to exist only for a cancelled deal. Granted
+      // once per paid deal, whichever of these comes first.
+      const fellThrough = (n: any) => !!(n?.canceled || n?.vesselRejection || n?.depositEnded)
+      if (fellThrough(mergedPayload.negotiate) && !existingNeg.creditUntil && (existingRow.paid || existingNeg.paid)) {
+        mergedPayload.negotiate = {
+          ...mergedPayload.negotiate,
+          creditFrom: existingRow.id,
+          creditUntil: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString(),
+          creditUsed: false,
         }
       }
 
@@ -694,7 +703,7 @@ export async function POST(req: Request) {
       const { data: cancelled } = await admin()
         .from('deals').select('*')
         .eq('initiator_id', userId)
-        .eq('status', 'canceled')
+        .in('status', ['canceled', 'finalized', 'active'])
         .order('created_at', { ascending: false }).limit(10)
       for (const row of (cancelled || [])) {
         const n = row.negotiate || {}

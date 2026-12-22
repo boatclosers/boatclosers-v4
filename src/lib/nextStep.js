@@ -41,7 +41,7 @@ export function nextStepFor(step, d) {
         if (!theirs) return { text: `You signed. Waiting on the ${other} to sign the Purchase Agreement. We'll email you.` };
         return d.amInitiator ? { text: "You both signed. Pay the $249 to lock the deal and start the inspection.", tone: "action" } : { text: `You both signed. The ${other} pays the $249 to lock the deal. You pay nothing.` };
       }
-      return { text: "The deal is signed and locked. Go to Due Diligence for the deposit, survey and sea trial.", tone: "ok" };
+      return { text: `The deal is signed and locked. Go to Due Diligence for the ${Number(last.deposit) > 0 ? "deposit, " : ""}survey and sea trial.`, tone: "ok" };
     }
     if (last.status === "declined" || last.status === "withdrawn") return { text: "The last offer is off the table. Send a new one or message the other side." };
     if (last.expiresAt && Date.now() > last.expiresAt) return { text: `The ${amt} offer expired. ${from === role ? "Send it again or revise it." : "Ask them to resend, or make your own."}` };
@@ -76,6 +76,7 @@ export function nextStepFor(step, d) {
     }
     return { text: role === "buyer" ? "Book the survey and sea trial, then record your decision before the window closes." : "Make the boat available for the buyer's survey and sea trial." };
   }
+  if (n.vesselRejection && (step === "documents" || step === "closing")) return { text: d.amInitiator ? (Number((offers.find((o) => o.status === "accepted") || {}).deposit) > 0 ? "Settle the deposit, then close the record." : "Close the record. Nothing else is owed.") : "This deal is over. Save a copy of the notice for your records." };
   if (step === "documents") {
     const docs = d.docsData || {}, req = Array.isArray(docs.requiredList) ? docs.requiredList : [], sd = docs.signedDocs || {};
     const mineLeft = req.filter((q) => {

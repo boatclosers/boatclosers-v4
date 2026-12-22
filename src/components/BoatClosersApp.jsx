@@ -2580,7 +2580,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
             </div>
 
             <div className="bc-grid3" style={{ gap:8, marginBottom:14 }}>
-              {[["Purchase Price",fmt(paModal.amount)],["Earnest Money",fmt(paModal.deposit)],["Escrow Method",esc]].map(([l,v])=>(
+              {(Number(paModal.deposit) > 0 ? [["Purchase Price",fmt(paModal.amount)],["Earnest Money",fmt(paModal.deposit)],["Held by",esc]] : [["Purchase Price",fmt(paModal.amount)],["Earnest Money","None"]]).map(([l,v])=>(
                 <div key={l} style={{ background:C.sandDark, borderRadius:4, padding:"8px 10px" }}>
                   <div style={{ fontSize:9, color:C.slate, textTransform:"uppercase", letterSpacing:0.5 }}>{l}</div>
                   <div style={{ fontSize:13, fontWeight:700, color:C.navy }}>{v||"—"}</div>
@@ -3548,7 +3548,7 @@ function StepNegotiateTerms({ vessel, setVessel, parties, setParties, compactSta
         <div style={{...S.cardGold, marginBottom:16}}>
           <div style={{ fontSize:13, fontWeight:700, fontFamily:FONT.sans, color:C.navy, marginBottom:10 }}>✓ Agreed Price Summary</div>
           <div className="bc-grid3" style={{ gap:10 }}>
-            {[["Purchase Price",fmt(acceptedOffer.amount)],["Earnest Money",fmt(acceptedOffer.deposit)],["Escrow",escLabel(acceptedOffer.escrowPath)]].map(([l,v])=>(
+            {[["Purchase Price",fmt(acceptedOffer.amount)],["Earnest Money",fmt(acceptedOffer.deposit)],...(Number(acceptedOffer.deposit) > 0 ? [["Held by",escLabel(acceptedOffer.escrowPath)]] : [])].map(([l,v])=>(
               <div key={l} style={{ background:C.sandDark, borderRadius:5, padding:"10px 12px" }}>
                 <div style={{ fontSize:10, color:C.slate, fontFamily:FONT.sans }}>{l}</div>
                 <div style={{ fontSize:15, fontWeight:700, color:C.navy }}>{v}</div>
@@ -3992,7 +3992,7 @@ const SELLER_PREP = [
 
 // Shared rejection notice + deposit-refund walkthrough. Shown to the seller in
 // due diligence, and to both parties at closing, from the synced negotiate data.
-function RejectionNotice({ rejection, escrowPath, viewerRole, vessel, isInitiator }) {
+function RejectionNotice({ rejection, deposit, escrowPath, viewerRole, vessel, isInitiator }) {
   // The ref must be created before any early return: React counts hooks per render,
   // and bailing out first meant the count changed the moment a deal was rejected —
   // "Rendered more hooks than during the previous render", and a blank screen.
@@ -4039,22 +4039,22 @@ function RejectionNotice({ rejection, escrowPath, viewerRole, vessel, isInitiato
             {viewerRole==="seller" && <div style={{ fontSize:10.5, color:C.slate, marginTop:5 }}>If you want to pursue this, contact the buyer directly — this deal is closed, so you'd start a new one.</div>}
           </div>
         )}
-        <div style={{ fontSize:11, color:C.slate, marginTop:10 }}>Signed: <b>{rejection.sig}</b> · {rejection.date}</div>
-        <div style={{ marginTop:14, background:C.sandDark, borderRadius:6, padding:"12px 14px" }}>
+        <div style={{ fontSize:11, color:C.slate, marginTop:10 }}>{rejection.sig ? <>Signed: <b>{rejection.sig}</b> · {longDate(rejection.date)}</> : "Not signed yet."}</div>
+        {Number(deposit) > 0 && <div style={{ marginTop:14, background:C.sandDark, borderRadius:6, padding:"12px 14px" }}>
           <div style={{ fontSize:11, fontWeight:800, color:C.navy, textTransform:"uppercase", letterSpacing:0.4, marginBottom:6 }}>Returning the earnest-money deposit</div>
           <div style={{ fontSize:11.5, color:C.slate, lineHeight:1.6, marginBottom:8 }}>This deal used <b>{pathLabel}</b>. BoatClosers never holds or moves money — the deposit is returned outside the app. Steps:</div>
           <ol style={{ margin:0, paddingLeft:18, fontSize:11.5, color:C.text, lineHeight:1.7 }}>
             {refundSteps.map((s,i)=><li key={i}>{s}</li>)}
           </ol>
           <div style={{ fontSize:10.5, color:C.slate, marginTop:8, fontStyle:"italic" }}>Trouble getting a deposit returned? Reply to your BoatClosers notification email and we'll help you work it out.</div>
-        </div>
+        </div>}
       </div>
     </div>
     <div style={{ marginTop:12, background:"#fff8e6", border:`1px solid ${C.brass}`, borderRadius:8, padding:"12px 14px", fontFamily:FONT.sans }}>
       <div style={{ fontSize:12.5, fontWeight:800, color:"#7a5500", marginBottom:4 }}>{emo("📄")} Keep this on file{isInitiator ? " — your proof of records" : ""}</div>
       <div style={{ fontSize:11.5, color:C.slate, lineHeight:1.6, marginBottom:10 }}>
         {isInitiator
-          ? "This rejection notice is your official record of why the deal ended and how the earnest-money deposit is returned. Save or print a copy now and keep it — you may need it for the deposit return or your records."
+          ? `This notice is your record of why the deal ended${Number(deposit) > 0 ? " and how the deposit is returned" : ""}. Save or print a copy.`
           : "Save or print a copy of this rejection notice for your records."}
       </div>
       <button onClick={printNotice} style={{ ...S.btnBrass, fontSize:13, padding:"9px 18px" }}>{emo("🖨")} Print / Save Rejection Notice</button>
@@ -4164,7 +4164,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
   const decisionUnlocked = depositSecured || depositWaived;
   // Kept for older references: DD content renders; only the decision is gated now.
   const ddOpen = true;
-  const depAwaitingVerify = depositRequired && !depVerified && !depEnded;
+  const depAwaitingVerify = depositRequired && !depVerified && !depEnded && (apiConfirms || depBuyerConfirmed);
   const [verifyNote, setVerifyNote] = useState("");
   const [verifySig, setVerifySig] = useState("");
   const confirmDeposit = () => { if (verifySig.trim() && setNegotiate) setNegotiate(n => ({ ...n, depositVerification: { status: "confirmed", at: Date.now(), by: "seller", note: verifyNote.trim(), sig: verifySig.trim() } })); };
@@ -5154,7 +5154,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
               </div>
             )}
             {negotiate.vesselRejection && (
-              <RejectionNotice rejection={negotiate.vesselRejection} escrowPath={(negotiate.offers||[]).find(o=>o.status==="accepted"||o.status==="agreed")?.escrowPath} viewerRole="seller" vessel={vessel} isInitiator={amInitiator} />
+              <RejectionNotice rejection={negotiate.vesselRejection} escrowPath={(negotiate.offers||[]).find(o=>o.status==="accepted"||o.status==="agreed")?.escrowPath} deposit={agreedTerms(negotiate).deposit} viewerRole="seller" vessel={vessel} isInitiator={amInitiator} />
             )}
             {/* The seller has no vessel decision to make, so they need their OWN way
                 to move on to Documents once the deposit is verified. Without this the
@@ -5327,7 +5327,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
           <div style={{ background:C.sandDark, borderRadius:5, padding:"12px 14px", marginTop:8 }}>
             <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.navy, marginBottom:8 }}>Full Rejection Notice — review before signing</div>
             <div style={{ background:"#fff", border:`1px solid ${C.mist}`, borderRadius:5, padding:"4px 10px", marginBottom:12 }}>
-              <RejectionNotice rejection={{ reasons: rejectionReasons, notes: rejectionNotes, solution: rejSolution, sig: (rejSigName.trim()||parties.buyer.name||"Buyer"), date: today() }} escrowPath={(negotiate.offers||[]).find(o=>o.status==="accepted"||o.status==="agreed")?.escrowPath} viewerRole="buyer" vessel={vessel} isInitiator={amInitiator} />
+              <RejectionNotice rejection={{ reasons: rejectionReasons, notes: rejectionNotes, solution: rejSolution, sig: "", date: "" }} escrowPath={(negotiate.offers||[]).find(o=>o.status==="accepted"||o.status==="agreed")?.escrowPath} deposit={agreedTerms(negotiate).deposit} viewerRole="buyer" vessel={vessel} isInitiator={amInitiator} />
             </div>
             <div style={{ fontSize:12, fontWeight:700, fontFamily:FONT.sans, color:C.navy, marginBottom:8 }}>Buyer: {parties.buyer.name||"Buyer"} — Formal Rejection</div>
             <div style={{ background:"#fff8e6", border:`1px solid ${C.brass}`, borderRadius:4, padding:"9px 12px", fontSize:10, color:"#7a5500", marginBottom:10 }}>
@@ -5356,7 +5356,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
       {isBuyer && !canProceed && decisionUnlocked && outcome !== "reject" && (
         <div style={{ fontSize:14, fontFamily:FONT.sans, color:C.slate, textAlign:"center", margin:"0 0 14px", lineHeight:1.5 }}>{addPending ? "Documents open after the seller answers and you accept the boat." : "Documents open once you sign that you accept the boat."}</div>
       )}
-      <WhatsNext>Next are the documents &mdash; the bill of sale, title transfer, and the rest. You'll review and sign each required one, and the other party is emailed as they're signed.</WhatsNext>
+      {outcome !== "reject" && !negotiate.vesselRejection && <WhatsNext>Next are the documents &mdash; the bill of sale, title transfer, and the rest. You'll review and sign each required one, and the other side is emailed when it's their turn.</WhatsNext>}
       <div style={{ display:"flex", justifyContent:"space-between", marginTop:"1.5rem" }}>
         <button style={S.btnOutline} onClick={onBack}>← Back</button>
         <button style={{ ...S.btnBrass, opacity:canProceed?1:0.45 }} disabled={!canProceed} onClick={()=>{ if (!isBuyer) { onNext(); return; } setData(d=>({...d,outcome,rejectionReasons,rejectionNotes,rejSolution,rejSigName,vaSigName,vaSigned,surveyFile:surveyFile?.name,surveyCompany,surveyorName})); if(setNegotiate){ if(outcome==="reject" && rejectionReasons.length>0){ const _st=signedStamp(); setNegotiate(n=>({...n, vesselRejection:{ reasons:rejectionReasons, notes:rejectionNotes, solution:rejSolution, sig:rejSigName.trim(), date:today(), at:_st.at, when:_st.when }})); } } if(!decisionUnlocked){ setDepositGateOpen(true); return; } onNext(); }}>
@@ -5371,7 +5371,7 @@ function StepDueDiligence({ data, setData, setNegotiate, vessel, parties, terms,
 // ─────────────────────────────────────────────────────────────────────────────
 // STEP 5 — CLOSING
 // ─────────────────────────────────────────────────────────────────────────────
-function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, docsData, setDocsData, myRole, amInitiator, onBack, onOpenDoc }) {
+function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, docsData, setDocsData, myRole, amInitiator, onBack, onOpenDoc, onRelist, onNewDeal }) {
   const isBuyer = myRole !== "seller";
   const [cleared, setCleared] = useState(false);
   // Closed means the server has both signatures. It is never decided on one screen.
@@ -5613,16 +5613,16 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
     <div style={S.page}>
       <div style={{ marginBottom:"1.5rem", display:"flex", justifyContent:"space-between", alignItems:"flex-start" }}>
         <div>
-          <h1 style={S.h1}>{isRejected ? "Closing — Deal Rejected" : "Final Closing"}</h1>
+          <h1 style={S.h1}>{isRejected ? "Deal ended" : "Final Closing"}</h1>
           <p style={{ fontSize:13, fontFamily:FONT.sans, color:C.slate }}>
             {isRejected
-              ? `Rejected during due diligence · Earnest money ${fmt(_clTerms.deposit)} to be returned`
+              ? `The buyer turned the boat down after inspection.${_clTerms.deposit > 0 ? ` Deposit: ${fmt(_clTerms.deposit)}.` : ""}`
               : `${vessel.year} ${vessel.make} ${vessel.model} · ${fmt(_clTerms.price)} · ${terms.closingDate ? `Closing ${longDate(terms.closingDate)}` : "Closing date not set"}`}
           </p>
         </div>
       </div>
 
-      {!isRejected && (
+      {(
         <DealAssistant step="closing" role={myRole} vessel={vessel}
           seen={!!negotiate.closingGuideSeen}
           onSeen={()=>setNegotiate(n => ({ ...n, closingGuideSeen: true }))} />
@@ -5631,8 +5631,8 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
       {isRejected && (
         <div style={{ marginBottom:20 }}>
           <RejectionNotice
-            rejection={negotiate.vesselRejection || { reasons: ddData.rejectionReasons || (ddData.rejectionReason?[ddData.rejectionReason]:[]), notes: ddData.rejectionNotes, solution: ddData.rejSolution, sig: ddData.rejSigName || parties.buyer.name || "Buyer", date: today() }}
-            escrowPath={(negotiate.offers||[]).find(o=>o.status==="accepted"||o.status==="agreed")?.escrowPath}
+            rejection={negotiate.vesselRejection || { reasons: ddData.rejectionReasons || (ddData.rejectionReason?[ddData.rejectionReason]:[]), notes: ddData.rejectionNotes, solution: ddData.rejSolution, sig: "", date: "" }}
+            escrowPath={(negotiate.offers||[]).find(o=>o.status==="accepted"||o.status==="agreed")?.escrowPath} deposit={agreedTerms(negotiate).deposit}
             viewerRole={isBuyer?"buyer":"seller"}
             vessel={vessel}
             isInitiator={amInitiator}
@@ -5817,14 +5817,24 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
           <button style={{ ...S.btnOutline, marginTop:14 }} onClick={onBack}>&larr; Back to Documents</button>
         </div>
       )}
+      {isRejected && amInitiator && (
+        <div style={{ ...S.card, marginTop:"1.5rem", fontFamily:FONT.sans }}>
+          <h3 style={{ ...S.h3, marginBottom:4 }}>Ready for the next one?</h3>
+          <div style={{ fontSize:13.5, color:C.slate, lineHeight:1.6, marginBottom:12 }}>Your $249 carries over for 60 days.</div>
+          <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
+            {!isBuyer && <button style={{ ...S.btnBrass, fontSize:14, padding:"12px 16px", flex:"1 1 200px" }} onClick={onRelist}>Same boat, new buyer &rarr;</button>}
+            <button style={{ ...(isBuyer ? S.btnBrass : S.btnOutline), fontSize:14, padding:"12px 16px", flex:"1 1 200px" }} onClick={onNewDeal}>{isBuyer ? "Start a deal on another boat →" : "A different boat"}</button>
+          </div>
+        </div>
+      )}
       {isRejected && !dealFinalized && (
         <div style={{ marginTop:"1.5rem", fontFamily:FONT.sans }}>
           <div style={{ background:C.sandDark, border:`1px solid ${C.brass}`, borderRadius:8, padding:"14px 16px", marginBottom:14 }}>
-            <div style={{ fontSize:14, fontWeight:800, color:C.navy, marginBottom:4 }}>{amInitiator ? "Close the record when the deposit is settled" : "Nothing left to sign for the sale"}</div>
-            <div style={{ fontSize:13, color:C.slate, lineHeight:1.7 }}>{amInitiator ? "The buyer’s signed rejection ended this deal. Closing the record locks it so neither side can change it." : "The person who started this deal closes the record once the deposit is settled."}</div>
+            <div style={{ fontSize:14, fontWeight:800, color:C.navy, marginBottom:4 }}>{amInitiator ? _clTerms.deposit > 0 ? "Close the record when the deposit is settled" : "Close the record" : "Nothing left to sign for the sale"}</div>
+            <div style={{ fontSize:13, color:C.slate, lineHeight:1.7 }}>{amInitiator ? "The buyer’s signed rejection ended this deal. Closing the record locks it so neither side can change it." : `The person who started this deal closes the record${_clTerms.deposit > 0 ? " once the deposit is settled" : ""}.`}</div>
           </div>
           <div style={{ display:"flex", justifyContent:"space-between", gap:10, flexWrap:"wrap" }}>
-            <button style={S.btnOutline} onClick={onBack}>&larr; Back to Documents</button>
+            <button style={S.btnOutline} onClick={onBack}>&larr; Back</button>
             {amInitiator && (confirmFinalize
               ? <button style={{ ...S.btn, background:C.green, color:"#fff", fontSize:14, fontWeight:800, padding:"12px 20px" }} onClick={()=>{ setConfirmFinalize(false); setNegotiate(n => ({ ...n, dealFinalized:{ at:Date.now(), by:myRole } })); }}>Yes, lock it for good</button>
               : <button style={{ ...S.btnBrass, fontSize:14, fontWeight:800, padding:"12px 20px" }} onClick={()=>setConfirmFinalize(true)}>Close the record</button>)}
@@ -5846,7 +5856,7 @@ function StepClosing({ vessel, parties, terms, negotiate, setNegotiate, ddData, 
           <div>{emo("👤")} <strong>Buyer:</strong> {parties.buyer.name||"—"} · {parties.buyer.email||"—"}</div>
           <div>{emo("👤")} <strong>Seller:</strong> {parties.seller.name||"—"} · {parties.seller.email||"—"}</div>
           <div>{emo("📅")} <strong>Closing:</strong> {longDate(terms.closingDate)||"Date not set"}</div>
-          <div>{emo("📋")} <strong>Status:</strong> {isRejected ? "Rejected — Earnest Money Return Pending" : dealFinalized ? "✓ Closed. Both of you signed." : "In progress"}</div>
+          <div>{emo("📋")} <strong>Status:</strong> {isRejected ? (dealFinalized ? "Ended. Record closed." : _clTerms.deposit > 0 ? "Ended. Deposit to be settled." : "Ended.") : dealFinalized ? "✓ Closed. Both of you signed." : "In progress"}</div>
         </div>
       </div>
 
@@ -7395,7 +7405,7 @@ export default function BoatClosers() {
             if (newest && newest.from !== myR && newest.from !== "system") {
               setToast({ k: Date.now(), text: "💬 New message in your deal" });
             }
-          } else if (sNeg.vesselRejection && !seen.rejected) {
+          } else if (sNeg.vesselRejection && !seen.rejected && myR === "seller") {
             setToast({ k: Date.now(), text: "🚫 The buyer ended the deal — see the rejection notice" });
           }
         }
@@ -8194,7 +8204,7 @@ export default function BoatClosers() {
       {/* GUIDED MODE */}
       {(() => {
         const role = myDealRole || user?.role || "buyer";
-        const offerGuided = step === 2 && amInitiator && role === "buyer" && !((negotiate?.offers || []).length);
+        const offerGuided = step === 2 && role === "buyer" && !((negotiate?.offers || []).length);
         const offerForm = step === 2 && offerFormOpen;
         const canGuide = guidedAvailable && !dealFrozen && (step === 0 || step === 1 || offerGuided);
         if (!canGuide) return null;
@@ -8215,7 +8225,7 @@ export default function BoatClosers() {
       })()}
       {(() => {
         const role = myDealRole || user?.role || "buyer";
-        const offerGuided = step === 2 && amInitiator && role === "buyer" && !((negotiate?.offers || []).length);
+        const offerGuided = step === 2 && role === "buyer" && !((negotiate?.offers || []).length);
         const offerForm = step === 2 && offerFormOpen;
         if (!(guidedAvailable && guidedPref && !offerForm && !dealFrozen && (step === 0 || step === 1 || offerGuided))) return null;
         return (
@@ -8232,15 +8242,16 @@ export default function BoatClosers() {
             } catch (e) {} }, 150); } else setGuided(false); }} />
         );
       })()}
-      {!(guidedAvailable && guidedPref && !(step === 2 && offerFormOpen) && !dealFrozen && (step === 0 || step === 1 || (step === 2 && amInitiator && (myDealRole || user?.role || "buyer") === "buyer" && !((negotiate?.offers || []).length)))) && <>
+      {!(guidedAvailable && guidedPref && !(step === 2 && offerFormOpen) && !dealFrozen && (step === 0 || step === 1 || (step === 2 && (myDealRole || user?.role || "buyer") === "buyer" && !((negotiate?.offers || []).length)))) && <>
       {step===0 && <StepVessel data={vessel} setData={setVesselAndSave} userRole={myDealRole || user?.role || "seller"} onNext={()=>goToStep(1)}/>}
       {step===1 && <StepParties data={parties} setData={setPartiesAndSave} userRole={myDealRole || user?.role || "buyer"} partyBJoined={partyBJoined} vessel={vessel} offers={negotiate?.offers} onNext={()=>goToStep(2)} onBack={()=>setStep(0)} dealId={dealId} user={user} ensureSaved={ensureDealSaved} authToken={tokenRef.current?.token}/>}
       {step===2 && <StepNegotiateTerms vessel={vessel} setVessel={setVesselAndSave} parties={parties} setParties={setPartiesAndSave} compactStart={offerFormOpen === "short" && !((negotiate?.offers || []).length)} data={negotiate} setData={setNegotiateAndSave} myRole={myDealRole || user?.role || "buyer"} amInitiator={amInitiator} dealId={dealId} stripeReturn={stripeReturn} authedFetch={authedFetch} onRefresh={()=>window.location.reload()} refreshing={refreshing} onNext={()=>goToStep(3)} onBack={()=>setStep(1)}/>}
       </>}
       {step===3 && (dealPaid ? <StepDueDiligence data={ddData} setData={setDdDataAndSave} setNegotiate={setNegotiateAndSave} vessel={vessel} parties={parties} terms={negotiate} negotiate={negotiate} myRole={myDealRole || user?.role || "buyer"} amInitiator={amInitiator} dealId={dealId} authToken={tokenRef.current?.token} onNext={()=>goToStep(4)} onBack={()=>setStep(2)}/> : <LockedStep stepName={STEPS[3]} onBack={()=>setStep(2)}/>)}
-      {step===4 && (dealPaid ? <DocumentsStepV2 authToken={tokenRef.current?.token} data={docsData} setData={setDocsDataAndSave} vessel={vessel} parties={parties} terms={negotiate} negotiate={negotiate} myRole={myDealRole || user?.role || "buyer"} amInitiator={amInitiator} dealId={dealId} onNext={()=>goToStep(5)} onBack={()=>setStep(3)}/> : <LockedStep stepName={STEPS[4]} onBack={()=>setStep(2)}/>)}
+      {step===4 && !negotiate.vesselRejection && (dealPaid ? <DocumentsStepV2 authToken={tokenRef.current?.token} data={docsData} setData={setDocsDataAndSave} vessel={vessel} parties={parties} terms={negotiate} negotiate={negotiate} myRole={myDealRole || user?.role || "buyer"} amInitiator={amInitiator} dealId={dealId} onNext={()=>goToStep(5)} onBack={()=>setStep(3)}/> : <LockedStep stepName={STEPS[4]} onBack={()=>setStep(2)}/>)}
       </div>
-      {step===5 && (dealPaid ? <StepClosing vessel={vessel} parties={parties} terms={negotiate} negotiate={negotiate} setNegotiate={setNegotiateAndSave} ddData={ddData} docsData={docsData} setDocsData={setDocsDataAndSave} myRole={myDealRole || user?.role || "buyer"} amInitiator={amInitiator}  onBack={()=>setStep(4)}
+      {/* A rejected boat has no closing documents: both go to the notice and the record. */}
+      {(step===5 || (step===4 && negotiate.vesselRejection)) && (dealPaid ? <StepClosing vessel={vessel} parties={parties} terms={negotiate} negotiate={negotiate} setNegotiate={setNegotiateAndSave} ddData={ddData} docsData={docsData} setDocsData={setDocsDataAndSave} myRole={myDealRole || user?.role || "buyer"} amInitiator={amInitiator}  onRelist={relistBoat} onNewDeal={startNewDeal} onBack={()=>setStep(negotiate.vesselRejection ? 3 : 4)}
                     onOpenDoc={(id)=>{ setDocsDataAndSave(d => ({ ...d, openDocId: id })); setStep(4); }}/> : <LockedStep stepName={STEPS[5]} onBack={()=>setStep(2)}/>)}
       {(ASSISTANT_PUBLIC || previewOn) && <AssistantDock guides={assistantGuide} />}
       </DealCtx.Provider>

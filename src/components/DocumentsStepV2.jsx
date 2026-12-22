@@ -1480,6 +1480,7 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
                 <span style={{ fontSize:11, color: done ? C.green : notMine ? C.slate : C.brass, fontWeight:600, whiteSpace:"nowrap" }}>{
                   done ? "Done"
                   : waitingOnThem ? `Signed \u2014 waiting on the ${mine === "seller" ? "buyer" : "seller"}`
+                  : doc.id === "acceptance" ? (mine === "buyer" ? "Sign in Due Diligence" : "Buyer signs this")
                   : doc.id === "as_is_acknowledgment" && !sg && mine === "buyer" && !(fieldState[doc.id]||{})[DEFECTS_FK] ? "Seller goes first"
                   : canSignHere(doc) && holdForBlanks(doc) ? (doc.editRole === mine ? "Fill in, then sign →" : `${doc.editRole === "seller" ? "Seller" : "Buyer"} goes first`)
                   : needsMySignature ? "Review & sign →"
