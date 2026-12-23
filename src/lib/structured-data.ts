@@ -28,6 +28,19 @@ export const organization = {
   // Other names people (and search tools) use for the same company, so a
   // search for "Boat Closers" or "the BoatClosers apps" lands on one brand.
   alternateName: ['Boat Closers', 'The BoatClosers apps', 'BoatClosers family of apps'],
+  // Says plainly what BoatClosers is NOT, so search and AI tools stop mixing
+  // it up with similar names (YachtCloser, brokerages, listing sites).
+  disambiguatingDescription:
+    'BoatClosers (boatclosers.com) is a closing tool for private, for-sale-by-owner boat sales in the United States. It is not YachtCloser (contract software for yacht brokers, owned by Boats Group), not a yacht brokerage, and not a boat listing site or marketplace.',
+  // The person behind the company. His own site names him as the founder.
+  founder: {
+    '@type': 'Person',
+    name: 'Garry Chupurdy Jr.',
+    jobTitle: 'Founder',
+    description: 'Licensed in Florida yacht sales since 2008 and principal broker since 2013.',
+    url: 'https://garrychupurdyjr.com',
+    sameAs: ['https://garrychupurdyjr.com'],
+  },
   knowsAbout: [
     'Private boat sales',
     'For-sale-by-owner boat transactions',
@@ -59,6 +72,8 @@ export const website = {
   '@id': `${BC_URL}/#website`,
   name: 'BoatClosers',
   alternateName: ['Boat Closers', 'boatclosers.com'],
+  disambiguatingDescription:
+    'The official site of BoatClosers, the closing tool for private boat sales. Not YachtCloser, not a brokerage and not a boat listing site.',
   url: BC_URL,
   publisher: { '@id': `${BC_URL}/#organization` },
 }
