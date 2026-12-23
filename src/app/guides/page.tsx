@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { STATE_GUIDES } from '@/lib/state-guides'
 import { TOPIC_GUIDES } from '@/lib/topic-guides'
 
@@ -283,9 +284,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

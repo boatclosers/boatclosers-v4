@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { FAQ_GROUPS, FAQS } from '../../lib/faqs'
 
 const URL = 'https://www.boatclosers.com/faq'
 
 export const metadata: Metadata = {
-  title: 'Private Boat Sale Questions, Answered',
+  title: 'FAQ: Private Boat Sale Questions',
   description:
     'Answers to common questions about buying and selling a boat privately: offers, deposits and escrow, documents, title transfer, liens, inherited boats and fees.',
   alternates: { canonical: URL },
@@ -209,9 +210,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>
