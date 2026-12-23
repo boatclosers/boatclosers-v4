@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
 const TITLE_FOR_SCHEMA = 'What a Marine Survey Covers and What It Costs'
@@ -113,6 +115,8 @@ export default function Page() {
           it is not the seller's job to arrange, and it is not something to skip
           because the boat looks clean at the dock.
         </p>
+
+        <GuideOffer kind="bc" title="Get the survey terms in writing first." />
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 44 }}>
           Who orders it and who pays
@@ -275,20 +279,7 @@ export default function Page() {
             held in escrow until the findings are in. Deposit-backed offers, organized
             negotiation, and 56 professional documents. Flat $249, paid only after you both sign.
           </p>
-          <Link
-            href="/"
-            style={{
-              display: 'inline-block',
-              background: gold,
-              color: navy,
-              padding: '14px 32px',
-              borderRadius: 4,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Start Your Deal
-          </Link>
+          <GuideStartButtons />
         </div>
       </article>
 
@@ -298,9 +289,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

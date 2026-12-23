@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 
 // Honest comparison: selling a boat with a broker, with BoatClosers, or fully
 // on your own. Written to be fair (including when a broker is the better
@@ -137,6 +139,10 @@ export default function Page() {
           </li>
         </ul>
 
+        <div style={{ maxWidth: 760 }}>
+          <GuideOffer kind="bc" title="Already have your buyer?" />
+        </div>
+
         <h2 style={h2}>Side by side</h2>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 640 }}>
@@ -214,17 +220,13 @@ export default function Page() {
               Open a deal room and run the sale the way a broker would close it: offers, a deposit held by a neutral
               party, guided survey steps, and every document filled in and signed. Flat $249, paid only after you both sign.
             </p>
-            <Link
-              href="/"
-              style={{ display: 'inline-block', background: gold, color: navy, padding: '14px 32px', borderRadius: 4, fontWeight: 700, textDecoration: 'none' }}
-            >
-              Start Your Deal
-            </Link>
+            <GuideStartButtons />
           </div>
         </div>
       </article>
 
-      <footer style={{ borderTop: `2px dashed ${gold}`, padding: '28px 32px', textAlign: 'center', fontSize: 13, opacity: 0.6 }}>
+      <footer style={{ borderTop: `2px dashed ${gold}`, padding: '28px 32px', textAlign: 'center', fontSize: 13, opacity: 0.75 }}>
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>
