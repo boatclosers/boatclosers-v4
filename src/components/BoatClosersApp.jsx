@@ -18,6 +18,7 @@ import GuidedStep from "./GuidedMode"; // GUIDED MODE
 import { DealCtx, useDealCtx, AssistantBar, AssistantDock } from "./DealAssistantAI"; // DEAL ASSISTANT
 import { FAQS } from "../lib/faqs";
 import HomeLanding from "./HomeLanding";
+import SiteFooterLinks from "./SiteLinks";
 import { trackPurchase } from "../lib/track";
 import { trackStep } from "../lib/funnel";
 import SeaYachtsSwitch from "./SeaYachtsSwitch";
@@ -508,6 +509,8 @@ function LegalFooter({ C, authedFetch, signedIn }) {
     <>
       <footer style={{ background:C.navy, color:"rgba(255,255,255,0.6)", padding:"20px 22px 24px", marginTop:40, fontFamily:FONT.sans }}>
         <div style={{ maxWidth:880, margin:"0 auto" }}>
+          {/* Visitors only: someone signed in is working on a deal. */}
+          {!signedIn && <SiteFooterLinks color="rgba(255,255,255,0.85)" />}
           <div style={{ fontSize:11.5, lineHeight:1.7, marginBottom:11 }}>
             BoatClosers organizes private boat sales and generates documents from what you enter. It is <b style={{ color:"rgba(255,255,255,0.85)" }}>not a law firm, escrow agent, or surveyor</b>, does not hold your funds, and does not verify ownership, condition, liens, or notarization. Document requirements vary by state &mdash; confirm with your titling agency or an attorney before relying on one.
           </div>
@@ -516,7 +519,7 @@ function LegalFooter({ C, authedFetch, signedIn }) {
             <button style={link} onClick={()=>setOpenKey("terms")}>Terms of Service</button>
             <button style={link} onClick={()=>setOpenKey("privacy")}>Privacy Policy</button>
             <a href="/sms-terms" style={{ ...link, textDecoration:"underline" }}>Text Message Terms</a>
-                        <a href="/guides" style={{ ...link, textDecoration:"underline" }}>Guides</a>
+            {signedIn && <a href="/guides" style={{ ...link, textDecoration:"underline" }}>Guides</a>}
             {signedIn
               ? <button style={link} onClick={()=>{ setHelpOpen(true); setHelpState(""); }}>Contact support</button>
               : <span style={{ fontSize:11.5, color:"rgba(255,255,255,0.75)" }}>support@boatclosers.com</span>}

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SiteFooterLinks from '@/components/SiteLinks'
 import type { ReactNode } from 'react'
 
 // Shared header and footer for the "deal moment" pages
@@ -88,7 +89,13 @@ export default function MarketingShell({
           </div>
           <div style={{ color: cream, fontSize: 10, letterSpacing: 3, opacity: 0.75 }}>PRIVATE VESSEL TRANSACTIONS</div>
         </Link>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '14px 24px' }}>
+          <Link href="/how-it-works" style={{ color: cream, textDecoration: 'none', fontSize: 15, opacity: 0.85 }}>
+            How it works
+          </Link>
+          <Link href="/pricing" style={{ color: cream, textDecoration: 'none', fontSize: 15, opacity: 0.85 }}>
+            Pricing
+          </Link>
           <Link href="/guides" style={{ color: cream, textDecoration: 'none', fontSize: 15, opacity: 0.85 }}>
             Guides
           </Link>
@@ -117,9 +124,10 @@ export default function MarketingShell({
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions · Not a brokerage
       </footer>
     </div>

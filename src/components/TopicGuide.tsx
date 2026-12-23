@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { TOPIC_GUIDES, type TopicGuide } from '@/lib/topic-guides'
 import { guideJsonLdGraph } from '@/lib/guide-schema'
 import GuideOffer from '@/components/GuideOffer'
@@ -259,9 +260,10 @@ export default function TopicGuidePage({ g, children }: { g: TopicGuide; childre
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

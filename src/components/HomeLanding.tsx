@@ -176,12 +176,12 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
           .bc-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
           .bc-three{grid-template-columns:1fr;gap:20px}
         }
+        @media (max-width: 800px){.bc-hide-sm{display:none}}
         @media (max-width: 640px){
           .bc-four{grid-template-columns:1fr}
           .bc-cmp{grid-template-columns:1fr 1fr}
           .bc-cmp .bc-rowhead{grid-column:1 / -1;padding-bottom:0 !important;color:${N.brass} !important;font-size:13px !important}
           .bc-cmp .bc-corner{display:none}
-          .bc-hide-sm{display:none}
           .bc-h1{font-size:46px !important}
           .bc-deal ol span{font-size:10.5px !important}
         }
@@ -193,10 +193,12 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
         <nav className="bc-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 20, paddingBottom: 20, gap: 16 }}>
           <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: F.display, color: N.brassLt, fontSize: 26, fontWeight: 600, letterSpacing: 0.5, textDecoration: 'none' }}><img src="/icons/bc-mark.svg" alt="" width={30} height={30} style={{ display: 'block' }} />BoatClosers</a>
           <div className="bc-navlinks" style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
-            <a href="/buyers-guide" className="bc-hide-sm">Buyer’s guide</a>
-            <a href="/sellers-guide" className="bc-hide-sm">Seller’s guide</a>
-            <a href="/guides">Guides</a>
-            <button onClick={() => onStart('signin')} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', borderRadius: 8, padding: '10px 16px', fontFamily: F.sans, fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>
+            <a href="/how-it-works" className="bc-hide-sm">How it works</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/hin-check" className="bc-hide-sm">HIN check</a>
+            <a href="/guides" className="bc-hide-sm">Guides</a>
+            <a href="/faq" className="bc-hide-sm">FAQ</a>
+            <button onClick={() => onStart('signin')} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', borderRadius: 8, padding: '10px 16px', fontFamily: F.sans, fontSize: 15, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>
               Sign in
             </button>
           </div>

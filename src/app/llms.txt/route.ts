@@ -57,6 +57,10 @@ const BOATCLOSERS = `# BoatClosers
 ## Key pages
 
 - [Home](https://www.boatclosers.com)
+- [How it works](https://www.boatclosers.com/how-it-works)
+- [Pricing](https://www.boatclosers.com/pricing)
+- [Escrow and deposits](https://www.boatclosers.com/escrow)
+- [About](https://www.boatclosers.com/about)
 - [All the BoatClosers apps](https://www.boatclosers.com/hub)
 - [For AI assistants and agents](https://www.boatclosers.com/ai-agents)
 - [FAQ](https://www.boatclosers.com/faq)
