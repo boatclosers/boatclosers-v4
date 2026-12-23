@@ -25,7 +25,14 @@ const navy = '#0f1b2d'
 const gold = '#c9962e'
 const cream = '#f5f1e8'
 
-const guides = [
+const guides: { slug: string; title: string; blurb: string; href?: string }[] = [
+  {
+    slug: 'boat-ai-prompts',
+    href: '/boat-ai-prompts',
+    title: '10 Free AI Prompts for Buying or Selling a Boat',
+    blurb:
+      'Copy and paste into ChatGPT, Claude or any AI: check the boat, write the offer, answer a lowball, spot a fake buyer and plan closing day.',
+  },
   {
     slug: 'sell-a-boat-without-a-broker',
     title: 'How to Sell a Boat Privately Without a Broker',
@@ -210,7 +217,7 @@ export default function Page() {
         {guides.map((g) => (
           <Link
             key={g.slug}
-            href={`/guides/${g.slug}`}
+            href={g.href ?? `/guides/${g.slug}`}
             style={{ textDecoration: 'none', color: 'inherit' }}
           >
             <div
