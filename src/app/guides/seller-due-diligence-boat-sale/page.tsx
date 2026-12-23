@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
 const TITLE_FOR_SCHEMA = 'Seller Due Diligence: What You Owe the Buyer and What Protects You'
@@ -113,6 +115,8 @@ export default function Page() {
           their own homework is the one who loses a deal three weeks in, or worse,
           hears from a lawyer six months after closing.
         </p>
+
+        <GuideOffer kind="bc" title="Got a buyer? Keep a written record from day one." />
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 44 }}>
           Verify your own title before you list
@@ -276,20 +280,7 @@ export default function Page() {
             escrow, and 56 professional documents generated and ready to sign. No
             broker, no commission. Flat $249, paid only after you both sign.
           </p>
-          <Link
-            href="/"
-            style={{
-              display: 'inline-block',
-              background: gold,
-              color: navy,
-              padding: '14px 32px',
-              borderRadius: 4,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Start Your Deal
-          </Link>
+          <GuideStartButtons />
         </div>
       </article>
 
@@ -299,9 +290,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

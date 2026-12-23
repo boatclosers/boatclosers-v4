@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
 const TITLE_FOR_SCHEMA = 'How to Negotiate a Private Boat Purchase'
@@ -113,6 +115,8 @@ export default function Page() {
           is that boat negotiation follows a predictable shape, and most of the
           leverage comes from preparation rather than nerve.
         </p>
+
+        <GuideOffer kind="bc" title="Ready to make or answer an offer?" />
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 44 }}>
           See the boat before you make a real offer
@@ -279,20 +283,7 @@ export default function Page() {
             in the agreement and the deposit in escrow. 56 professional documents,
             flat $249, paid only after you both sign.
           </p>
-          <Link
-            href="/"
-            style={{
-              display: 'inline-block',
-              background: gold,
-              color: navy,
-              padding: '14px 32px',
-              borderRadius: 4,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Start Your Deal
-          </Link>
+          <GuideStartButtons />
         </div>
       </article>
 
@@ -302,9 +293,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

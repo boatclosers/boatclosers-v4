@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 
 export const metadata: Metadata = {
   title: 'How to Sell a Boat Privately: Step-by-Step Guide (No Broker Needed)',
@@ -160,6 +162,8 @@ export default function Page() {
           cleared, and only then sign over the title and bill of sale. Each step is
           below.
         </p>
+
+        <GuideOffer kind="bc" title="Got a buyer? Close the sale yourself." />
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 44 }}>
           What you are really replacing
@@ -377,20 +381,7 @@ export default function Page() {
             professional documents generated and ready to sign. Flat $249, paid only
             after you both sign.
           </p>
-          <Link
-            href="/"
-            style={{
-              display: 'inline-block',
-              background: gold,
-              color: navy,
-              padding: '14px 32px',
-              borderRadius: 4,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Start Your Deal
-          </Link>
+          <GuideStartButtons />
         </div>
       </article>
 
@@ -400,9 +391,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

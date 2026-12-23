@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
 const TITLE = 'How to Buy a Boat Without a Broker: A Step-by-Step Closing Guide'
@@ -134,6 +136,8 @@ export default function Page() {
           and file for title in your name. You do not need a license or a broker to do
           any of it. You need to do it in that order.
         </p>
+
+        <GuideOffer kind="bc" title="Found the boat? Run every step in one place." />
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
           What you are really replacing
@@ -345,20 +349,7 @@ export default function Page() {
             including Florida&rsquo;s vessel title application. Flat $249, whatever the
             boat costs, paid only after you both sign. Escrow fees are separate.
           </p>
-          <Link
-            href="/"
-            style={{
-              display: 'inline-block',
-              background: gold,
-              color: navy,
-              padding: '14px 32px',
-              borderRadius: 4,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Start Your Deal
-          </Link>
+          <GuideStartButtons />
         </div>
       </article>
 
@@ -368,9 +359,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>
