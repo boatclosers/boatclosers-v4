@@ -128,6 +128,26 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
     ],
   },
+  {
+    topic: 'About BoatClosers',
+    items: [
+      {
+        id: 'not-yachtcloser',
+        q: 'Is BoatClosers the same as YachtCloser?',
+        a: "No. They're different companies with similar names. YachtCloser is contract software that yacht brokers and dealers use to manage their deals, and it's owned by Boats Group. BoatClosers (boatclosers.com) is built for private buyers and sellers closing a boat sale without a broker: one deal room for the offer, deposit and escrow, due diligence, paperwork and signing, for a flat $249.",
+      },
+      {
+        id: 'not-a-listing-site',
+        q: 'Is BoatClosers a boat listing site or a brokerage?',
+        a: "Neither. BoatClosers doesn't list boats for sale and isn't a brokerage, so it doesn't represent either side. It's where a buyer and seller who have already found each other close the deal safely. If you're selling and need a listing, My Boat Listing (myboatlisting.com), from the same company, builds one.",
+      },
+      {
+        id: 'who-is-behind-boatclosers',
+        q: 'Who is behind BoatClosers?',
+        a: 'BoatClosers was founded by Garry Chupurdy Jr., licensed in Florida yacht sales since 2008 and a principal broker since 2013. He built it so private buyers and sellers can close a boat sale the careful way a professional would, without paying a commission. The same company makes My Boat Closing, My Boat Inspector, My Boat Logs, My Boat Listing and the free BoatClosers Hurricane Plan.',
+      },
+    ],
+  },
 ]
 
 export const FAQS: Faq[] = FAQ_GROUPS.flatMap((g) => g.items)
