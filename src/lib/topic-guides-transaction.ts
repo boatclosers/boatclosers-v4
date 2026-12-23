@@ -2000,4 +2000,135 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { name: 'The Log, Ask the Attorney: buyer is not making payments', url: 'https://www.thelog.com/ask-the-attorney/my-boat-s-buyer-is-not-making-payments-what-do-i-do-now' },
     ],
   },
+  // ───────────────────────────────────────────────────────── getting the boat home
+  {
+    slug: 'transport-a-boat-after-buying-it',
+    title: 'How to Get a Boat Home After You Buy It From a Private Seller',
+    h1: 'You Bought the Boat.',
+    h1Accent: 'Now How Do You Get It Home?',
+    description:
+      'Getting a boat home after a private sale: when the boat becomes yours, towing it yourself, hiring a transporter or delivery captain, insurance in transit, pickup paperwork and the shipping scams to avoid.',
+    dateModified: '2026-12-23',
+    intro:
+      'The deal is done, the paperwork is signed, and now the boat is sitting in somebody else’s driveway or slip, sometimes a few states away. Moving it is where a lot of private sales get sloppy: nobody wrote down who is responsible for the boat until it leaves, the insurance isn’t switched over, or a “transport company” turns out to be a scam. Here is how to get it home cleanly.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Put the pickup plan in the purchase agreement, have your insurance in force before the boat moves, and pay the transporter yourself, never through the seller or a “shipping agent” someone else picked. You (or a captain or carrier you hired and checked) take the boat. The seller only hands it to the person you named in writing.',
+        ],
+      },
+      {
+        h: 'First, settle when the boat becomes yours',
+        paras: [
+          'The most common fight after a private sale is about a boat that got damaged between closing and pickup. Who pays depends on what you agreed, and on your state’s rules if you agreed nothing. Don’t leave it to chance. Write it into the purchase agreement:',
+        ],
+        list: [
+          'The closing date, and the date the boat must be picked up by.',
+          'Who is responsible for the boat until pickup, and whether the seller’s insurance stays on it until then.',
+          'Whether the seller can charge storage, slip or yard fees if pickup runs late.',
+          'That the boat will be delivered in the same condition it was in at survey and sea trial, with the gear, trailer and electronics listed in the agreement.',
+          'Who the seller may release the boat to: you, or a named transporter or captain.',
+        ],
+      },
+      {
+        h: 'Your four ways home',
+        list: [
+          'Tow it yourself. Fine for most trailer boats, pontoons and jet skis, if your truck and the trailer are up to it.',
+          'Hire a boat transporter. A trucking company hauls it on their own hydraulic trailer. This is the normal choice for bigger boats and long distances.',
+          'Hire a delivery captain. The boat goes home on its own bottom, by water. Common for cruisers, trawlers, sailboats and yachts along the coast or the waterways.',
+          'Ship it on a yacht transport ship. For large yachts going overseas or coast to coast. Rare in private sales, and handled by specialist companies.',
+        ],
+      },
+      {
+        h: 'Towing it yourself',
+        list: [
+          'Check that the trailer was in the deal and that you have the paperwork for it. Many states title or register trailers separately from the boat.',
+          'Check the trailer’s weight rating against the boat, motor, fuel and gear, and your vehicle’s towing capacity against all of it.',
+          'Look at the tires (including their age), wheel bearings, lights, brakes if it has them, safety chains and the winch strap before you leave the seller’s place.',
+          'Strap the boat down at the bow and the stern, tilt up and secure the motor, and take off anything that can blow away: covers, cushions, loose canvas.',
+          'Carry the signed title, the bill of sale and your ID. Whether you can tow or use the boat on that paperwork before your own registration arrives depends on your state, so ask your state’s titling agency before pickup day.',
+        ],
+      },
+      {
+        h: 'Hiring a boat transporter',
+        ordered: true,
+        list: [
+          'Get several written quotes. Price depends on distance, the boat’s size and weight, and whether it is oversize.',
+          'Check the company. A for-hire carrier crossing state lines should have a USDOT number, and usually MC operating authority, that you can look up for free on the FMCSA SAFER website. Make sure the name matches the company you are paying.',
+          'Ask for a certificate of insurance that covers cargo, with a limit at least as high as what you paid for the boat. Ask your own boat insurer whether your policy covers the boat on a truck, too.',
+          'Expect extra time and cost if the boat is wider than 8 feet 6 inches. That is the normal legal width on highways, and wider loads need state permits and sometimes escort cars.',
+          'Follow the transporter’s prep list: usually secure or remove loose gear, canvas and antennas, disconnect batteries and drain water.',
+          'At pickup, walk around the boat with the driver, take dated photos, and make sure the condition is written on the bill of lading before anyone signs it.',
+        ],
+      },
+      {
+        h: 'Hiring a delivery captain',
+        list: [
+          'Use a captain with a current Coast Guard credential and real experience on boats like yours. Ask for references.',
+          'Call your insurer before the trip. Many policies have rules about who may run the boat, where and when, and some need the captain named or approved.',
+          'Agree in writing on the day rate, fuel, dockage, food, travel home and what happens on weather days.',
+          'Have a mechanic check the engines and systems before a long run. A survey is not a mechanical inspection, and a delivery puts more hours on the motors than most sea trials.',
+        ],
+      },
+      {
+        h: 'Paying for it, and the scam to watch for',
+        paras: [
+          'The buyer books and pays the transporter directly. Be wary of any deal where the other side insists on their own shipping company, or a “buyer’s agent” offers to handle transport out of the sale money. That is the shape of the classic overpayment scam, where a seller is asked to send the extra from a fake check to a shipper.',
+          'Sellers: release the boat only after your money has fully cleared, and only to the person or company named in the buyer’s written pickup authorization. Check the driver’s ID and the company name on the truck against it.',
+        ],
+      },
+      {
+        h: 'Escrow and delivery',
+        paras: [
+          'If you close through Escrow.com, the money can stay in escrow until the boat is delivered and you accept it, which is the safest setup when you are buying from far away. The seller is paid once you confirm the boat arrived as described. If you are using an attorney, title company or another holder, agree on the release terms before money moves.',
+        ],
+      },
+      {
+        h: 'When it arrives',
+        list: [
+          'Inspect it before the truck or captain leaves. Compare it with your survey and the photos from pickup.',
+          'Note any new damage on the bill of lading or delivery paperwork, take photos, and report it to the carrier and your insurer right away.',
+          'Sign a delivery receipt so both sides have a dated record of the handover.',
+          'Title and register the boat in your state within its deadline, and pay any sales or use tax due there.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Before you buy, run the free HIN check and the free lien check at boatclosers.com.',
+          'BoatClosers ($249 flat per deal) keeps the purchase agreement, deposit and escrow steps, closing documents (including a delivery receipt) and e-signing in one deal room shared by buyer and seller. It doesn’t book transport, hire captains or hold money.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Who pays to transport a boat after a private sale?',
+        a: 'Usually the buyer, unless the purchase agreement says otherwise. Whoever pays, the buyer should pick and book the carrier, so the seller isn’t handing the boat to a stranger and the buyer isn’t trusting the seller’s choice.',
+      },
+      {
+        q: 'Can the boat stay at the seller’s place after closing?',
+        a: 'Yes, if you both agree. Write down the pickup deadline, any storage or slip fees, and who is responsible and insured for the boat until it leaves.',
+      },
+      {
+        q: 'Is my boat insured while it’s on a transport truck?',
+        a: 'Maybe. The carrier’s cargo insurance should cover it, but limits and exclusions vary. Ask the carrier for a certificate of insurance and ask your own insurer whether your policy covers the boat in transit.',
+      },
+      {
+        q: 'Do I need to register the boat before I tow it home?',
+        a: 'It depends on your state. Some let you move or use a newly bought boat for a short time with the bill of sale and signed title; others want it registered first. Check with your state’s titling agency before pickup day.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'buy-a-boat-out-of-state', title: 'How to buy a boat out of state' },
+      { slug: 'boat-insurance-before-closing', title: 'Getting boat insurance before closing' },
+      { slug: 'boat-buyer-overpayment-scam', title: 'The boat buyer overpayment scam' },
+    ],
+    sources: [
+      { name: 'FMCSA SAFER, Company Snapshot (look up a carrier’s USDOT number)', url: 'https://safer.fmcsa.dot.gov/CompanySnapshot.aspx' },
+      { name: '23 CFR 658.15, Vehicle width limits on national highways', url: 'https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.15' },
+    ],
+  },
 ]
