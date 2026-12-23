@@ -66,6 +66,7 @@ const BOATCLOSERS = `# BoatClosers
 - [FAQ](https://www.boatclosers.com/faq)
 - [Free HIN check](https://www.boatclosers.com/hin-check)
 - [Boat lien check](https://www.boatclosers.com/lien-check)
+- [10 free AI prompts for buying or selling a boat](https://www.boatclosers.com/boat-ai-prompts): copy-and-paste prompts for checking a boat, writing an offer, answering a lowball, spotting a scam and closing
 - [Buyer's guide](https://www.boatclosers.com/buyers-guide)
 - [Seller's guide](https://www.boatclosers.com/sellers-guide)
 

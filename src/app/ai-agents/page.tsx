@@ -114,6 +114,9 @@ export default function Page() {
         <h2 style={h2}>Helpful pages</h2>
         <ul>
           <li style={li}>
+            <a style={a} href="https://www.boatclosers.com/boat-ai-prompts">10 free AI prompts for buying or selling a boat</a>
+          </li>
+          <li style={li}>
             <a style={a} href="https://www.boatclosers.com/guides/buying-a-boat-with-an-ai-assistant">Buying a boat with an AI assistant: how to close safely</a>
           </li>
           <li style={li}>
