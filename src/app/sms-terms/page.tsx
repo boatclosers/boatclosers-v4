@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: 'Text Message Terms | BoatClosers',
   description: 'Terms for BoatClosers deal notification text messages: what we send, how often, and how to opt out.',
   alternates: { canonical: 'https://www.boatclosers.com/sms-terms' },
+  // Fine print people reach from the text opt-in, not a page to show in Google.
+  robots: { index: false, follow: true },
 }
 
 export default function Page() {

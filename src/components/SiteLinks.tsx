@@ -14,13 +14,22 @@ export const SITE_LINKS: [string, string][] = [
   ['About', '/about'],
 ]
 
+// Useful pages Google knew about but had never visited, because almost nothing
+// on the site linked to them. Shown in the footer after the main pages.
+const MORE_LINKS: [string, string][] = [
+  ['Found a boat?', '/found-the-boat'],
+  ['Have a buyer?', '/have-a-buyer'],
+  ['Commission calculator', '/broker-commission-calculator'],
+  ['Hurricane guides', '/hurricane-plan/guides'],
+]
+
 export default function SiteFooterLinks({ color = '#f5f1e8' }: { color?: string }) {
   return (
     <nav
       aria-label="Site pages"
       style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px 20px', marginBottom: 16 }}
     >
-      {SITE_LINKS.map(([label, href]) => (
+      {[...SITE_LINKS, ...MORE_LINKS].map(([label, href]) => (
         <a key={href} href={href} style={{ color, fontSize: 14 }}>
           {label}
         </a>

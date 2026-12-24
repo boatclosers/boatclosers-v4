@@ -38,7 +38,7 @@ const steps: GuideStep[] = [
       'Base your number on what similar boats actually sold for, not on asking prices. Expect the survey to give you a second chance to negotiate, so do not spend all your leverage now.',
     ],
     inApp: 'You enter the price you are willing to pay and the reason for it, and the seller sees both together.',
-    links: [{ href: '/guides/how-to-negotiate-boat-purchase', label: 'How to negotiate a boat purchase' }],
+    links: [{ href: '/guides/how-to-negotiate-boat-purchase', label: 'How to negotiate a boat purchase' }, { href: '/guides/avoid-boat-buying-scams-facebook-marketplace-craigslist', label: 'Avoiding boat scams on Marketplace and Craigslist' }],
   },
   {
     id: 'make-a-written-offer',
@@ -67,7 +67,7 @@ const steps: GuideStep[] = [
       'Bind insurance during this window too. Many insurers and lenders want to see the survey, and you will need proof of coverage before you can take the boat.',
     ],
     inApp: 'A due diligence checklist tracks the survey, sea trial, lien search and insurance against the deadline in your agreement.',
-    links: [{ href: '/guides/marine-survey-what-it-covers', label: 'What a marine survey covers' }],
+    links: [{ href: '/guides/marine-survey-what-it-covers', label: 'What a marine survey covers' }, { href: '/guides/who-pays-for-boat-survey-and-haul-out', label: 'Who pays for the survey and haul-out' }],
   },
   {
     id: 'accept-or-renegotiate',

@@ -42,6 +42,13 @@ const nextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      // Support files, not pages. Google still loads them to draw the site; this
+      // only stops it from listing them as pages it "crawled but didn't index".
+      // (favicon.ico is left alone on purpose: Google shows it in search results.)
+      ...['/manifest.webmanifest', '/manifest-mbc.webmanifest', '/hurricane-plan/_next/static/media/:path*'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      })),
     ]
   },
 }
