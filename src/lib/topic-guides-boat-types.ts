@@ -615,7 +615,7 @@ export const BOAT_TYPE_GUIDES: TopicGuide[] = [
       {
         h: 'An AI guide in your deal',
         paras: [
-          'The Virtual Broker answers your questions about your own deal, using your numbers and dates, and tells you where to go next. In My Boat Closing, a helper answers your questions and a title pre-check reads a photo of the seller’s title for common problems before you hand over money.',
+          'The Deal Assistant answers your questions about your own deal, using your numbers and dates, and tells you where to go next. In My Boat Closing, a helper answers your questions and a title pre-check reads a photo of the seller’s title for common problems before you hand over money.',
         ],
       },
       {

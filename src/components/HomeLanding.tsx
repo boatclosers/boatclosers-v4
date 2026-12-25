@@ -196,6 +196,7 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
             <a href="/how-it-works" className="bc-hide-sm">How it works</a>
             <a href="/pricing">Pricing</a>
             <a href="/hin-check" className="bc-hide-sm">HIN check</a>
+            <a href="#ai" className="bc-hide-sm">Use your AI</a>
             <a href="/guides" className="bc-hide-sm">Guides</a>
             <a href="/faq" className="bc-hide-sm">FAQ</a>
             <button onClick={() => onStart('signin')} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', borderRadius: 8, padding: '10px 16px', fontFamily: F.sans, fontSize: 15, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>
@@ -224,6 +225,10 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
               Still looking at a boat?{' '}
               <a href="/hin-check" style={{ color: N.brassLt, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4 }}>Run a free HIN check</a>
               {' '}to see the builder, year, recalls and Coast Guard records. No email needed.
+            </p>
+            <p style={{ fontSize: 15, color: '#c9d4e2', marginTop: 10 }}>
+              Use ChatGPT, Claude or Grok?{' '}
+              <a href="#ai" style={{ color: N.brassLt, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4 }}>Bring your AI to the deal</a>
             </p>
           </div>
           <DealRoom />
@@ -294,6 +299,50 @@ export default function HomeLanding({ onStart, onDocFinder, docCount, faqs, stat
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ---------- AI in the deal ----------
+          Describes only what is live: the in-app Deal Assistant, the ChatGPT and
+          Claude buttons, and the read-only "connect your own AI" link. */}
+      <section id="ai" style={{ background: N.navy, color: '#fff' }}>
+        <div className="bc-wrap" style={{ paddingTop: 100, paddingBottom: 100 }}>
+          <div className="bc-two" style={{ alignItems: 'center' }}>
+            <div>
+              <h2 style={{ ...h2, fontSize: 50, maxWidth: '16ch' }}>Bring your own AI to the deal.</h2>
+              <p style={{ fontSize: 18, lineHeight: 1.65, color: '#c9d4e2', marginTop: 22, maxWidth: '40rem' }}>
+                BoatClosers works with ChatGPT, Claude and Grok, and has an AI assistant of its own in every deal room. Ask where your deal stands, what a document means or what to do next, and get the answer in plain words.
+              </p>
+            </div>
+            <figure style={{ margin: 0, background: N.paper, color: N.ink, borderRadius: 14, padding: '22px 22px 18px', boxShadow: '0 40px 90px -30px rgba(0,0,0,0.65)' }}>
+              <div style={{ marginLeft: 'auto', width: 'fit-content', maxWidth: '85%', background: N.navy, color: '#fff', borderRadius: '14px 14px 4px 14px', padding: '12px 16px', fontSize: 16, lineHeight: 1.5 }}>
+                Where does my boat deal stand?
+              </div>
+              <div style={{ marginTop: 14, maxWidth: '92%', background: N.sand, borderRadius: '14px 14px 14px 4px', padding: '14px 16px', fontSize: 16, lineHeight: 1.6 }}>
+                You offered $78,000 on the 2019 Grady-White. The seller countered at $81,500 with the trailer and electronics included, and wants the survey done within 10 days. It’s your turn. When you’re ready, open BoatClosers to accept or counter.
+              </div>
+              <figcaption style={{ marginTop: 14, fontSize: 13, color: N.slate }}>Example of asking your own AI about a BoatClosers deal</figcaption>
+            </figure>
+          </div>
+          <div className="bc-three" style={{ marginTop: 48 }}>
+            {[
+              ['Ask inside the deal', 'The Deal Assistant knows your boat, your offers and your deadlines. Ask it anything, at any step, in plain words.'],
+              ['Get a second opinion', 'One tap opens ChatGPT or Claude with your deal’s key numbers filled in. No names, emails or addresses are sent.'],
+              ['Connect your own AI', 'Give your assistant a private link and it can look up your deal whenever you ask. You choose which deal it sees and when the link ends, and you can turn it off anytime.'],
+            ].map(([t, d]) => (
+              <div key={t} style={{ borderTop: `2px solid ${N.brass}`, paddingTop: 16 }}>
+                <h3 style={{ fontFamily: F.serif, fontWeight: 500, fontSize: 24, margin: 0 }}>{t}</h3>
+                <p style={{ fontSize: 16, lineHeight: 1.6, color: '#c9d4e2', margin: '8px 0 0' }}>{d}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontFamily: F.serif, fontSize: 24, lineHeight: 1.35, color: N.brassLt, margin: '48px 0 0' }}>
+            AI explains the deal. Only you make offers, sign and pay.
+          </p>
+          <p style={{ fontSize: 16, margin: '16px 0 0' }}>
+            Not in a deal yet?{' '}
+            <a href="/boat-ai-prompts" style={{ color: N.brassLt, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4 }}>Try 10 free AI prompts for buying or selling a boat</a>
+          </p>
         </div>
       </section>
 

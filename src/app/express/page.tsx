@@ -110,6 +110,10 @@ const FAQ = [
     a: 'Yes, all 50 states. Florida forms are filled in for you. Elsewhere you get your state’s own bill of sale where it publishes one, with every value printed to copy onto it, and a guide to titling there.',
   },
   {
+    q: 'Does My Boat Closing use AI?',
+    a: 'Yes. An AI helper answers questions about your own purchase in plain words, and the title photo check uses AI to read the seller’s title for common problems. It’s general help, not legal advice, and you and the seller always sign the papers yourselves.',
+  },
+  {
     q: 'What if my deal needs more than this?',
     a: 'Want to dive deeper on the boat’s condition? My Boat Inspector gives you a guided walkthrough, sea trial and written report. For a purchase over $50,000, a deposit over $1,000, a signed purchase agreement, a survey period, or financing, move to full BoatClosers. Everything you entered comes with you, and your $29.99 comes off the $249.',
   },
@@ -456,6 +460,17 @@ export default function Page() {
               ))}
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* AI: only what is built (ExpressHelper and the title photo check) */}
+      <section id="ai" className="wrap sec" style={{ paddingTop: 0 }}>
+        <div className="answer" style={{ marginTop: 0, background: 'var(--deck)', border: '1px solid var(--line)' }}>
+          <h3>Stuck? Ask the AI helper.</h3>
+          <p>
+            An AI helper that knows your purchase is there at every step. Ask where to sign the title, what to bring to the tag office or how to pay safely, and get an answer in plain words. Snap a photo of the seller’s title and AI reads it for common problems before you pay.
+          </p>
+          <a href={START} className="btn">Start your purchase free</a>
         </div>
       </section>
 

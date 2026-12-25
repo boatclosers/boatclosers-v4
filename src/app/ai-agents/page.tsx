@@ -98,6 +98,18 @@ export default function Page() {
           </li>
         </ol>
 
+        <h2 style={h2}>Connect to someone’s deal</h2>
+        <p style={p}>
+          A buyer or seller can connect ChatGPT, Claude, Grok or another assistant that supports remote MCP servers to
+          their own BoatClosers deal. They open the deal, choose “Ask a question”, then “Connect your AI”, and get a
+          private link to add as a custom connector. There is no shared public address.
+        </p>
+        <ul>
+          <li style={li}>You can read the boat, every offer and counter, the deposit, deadlines, signing status and what comes next.</li>
+          <li style={li}>You cannot send offers, sign, pay or change anything. The connection is read-only.</li>
+          <li style={li}>The person can limit it to one deal, set a private price limit, choose when it ends and turn it off at any time.</li>
+        </ul>
+
         <h2 style={h2}>What the person always does themselves</h2>
         <ul>
           <li style={li}>Signs the purchase agreement, the closing documents and the title.</li>
