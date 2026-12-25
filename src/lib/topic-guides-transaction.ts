@@ -2131,4 +2131,116 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { name: '23 CFR 658.15, Vehicle width limits on national highways', url: 'https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.15' },
     ],
   },
+  // ─────────────────────────────────────────────────────── sales tax, any state
+  {
+    slug: 'do-you-pay-sales-tax-on-a-used-boat',
+    title: 'Do You Pay Sales Tax on a Used Boat From a Private Seller?',
+    h1: 'Do You Pay Sales Tax',
+    h1Accent: 'on a Used Boat?',
+    description:
+      'In most states, yes: a private seller doesn’t collect it, so the buyer pays sales or use tax when titling or registering the boat. How it’s figured, motors and trailers, out-of-state credits, and what to put on the bill of sale.',
+    dateModified: '2026-12-25',
+    intro:
+      'Short answer: in most states, yes. Buying from a private seller instead of a dealer usually doesn’t make a boat tax-free. It just changes who collects the tax and when. The seller doesn’t charge it; you pay it yourself, usually at the office where you title or register the boat. Plan for it before you agree on a price, not at the counter.',
+    sections: [
+      {
+        h: 'How it works in a private sale',
+        paras: [
+          'A dealer collects sales tax at the time of sale and sends it to the state. A private seller isn’t set up to do that, so most states put the job on the buyer. The tax is often called “use tax” in this case, but to you it works the same way: a percentage of what you paid, due when you put the boat in your name.',
+          'Texas says it plainly: if the seller doesn’t collect the tax, the buyer pays it when getting the boat’s title and registration. Idaho’s county assessors collect it when the buyer titles or registers the boat. California treats a purchase from a private party as a use-tax purchase and collects it at DMV registration for undocumented boats. Florida collects it at the county tax collector when you title.',
+          'A handful of states have no general sales tax, and some have special rules or exemptions for occasional sales. That’s why the honest answer is “usually yes, check your state.” The state to check is generally the one where you will title, register or keep the boat, not the one where you bought it.',
+        ],
+      },
+      {
+        h: 'What the tax is based on',
+        list: [
+          'The price you actually paid. The bill of sale is normally the proof, which is why it has to show the real number.',
+          'Some states watch for prices that look too low. Idaho, for example, says that if the bill of sale is far below expected market value, the buyer must have evidence of why. A survey showing real problems is the kind of thing that backs up a low price.',
+          'Accessories sold with the boat are usually part of the price. Texas includes accessories in the total amount paid.',
+          'Trade-ins may or may not lower the taxable price. Texas allows a trade-in credit; Idaho says trade-in rules don’t apply to private party sales.',
+          'Caps exist in some states. Florida caps the tax at $18,000 per boat, and Texas caps its boat tax at $18,750 per sale. Most states have no cap, so on a bigger boat the tax can be a real number.',
+        ],
+      },
+      {
+        h: 'Motors and trailers are often separate',
+        paras: [
+          'This is where private deals get messy. Many states treat the boat, the outboard and the trailer as three different things. In Texas, gas and diesel boat motors are taxed separately at the same 6.25% rate, and a trailer falls under motor vehicle tax, not boat tax. Trailers are titled or registered on their own in many states, Florida included.',
+          'The fix is simple: on the bill of sale, list the boat (with its HIN), each motor (with serial numbers) and the trailer (with its VIN), each with its own price, and make sure the prices add up to what you actually paid. Don’t shuffle the price around to dodge tax; just write what each piece is really worth. Clean, separate lines make the tag office visit faster and stop questions later.',
+        ],
+      },
+      {
+        h: 'Buying in one state, keeping it in another',
+        paras: [
+          'If you buy a boat out of state and bring it home, your home state will usually want its tax when you register it there. Most states give a credit for sales or use tax you legally paid to another state, so you pay only the difference if the other state’s rate was lower. Texas and California both describe that credit. Keep the receipt for any tax you paid; without it, you may not get the credit.',
+          'Watch the clock, too. Some states set a deadline after the boat arrives. Texas use tax is due within 45 working days of delivery, and Massachusetts use tax on a boat bought privately out of state is due by the 20th of the month after it comes into the state. Coast Guard documented boats can follow a different path in some states (California has documented-boat owners report directly to its tax agency rather than paying at DMV), so ask your state if your boat is documented.',
+        ],
+      },
+      {
+        h: 'Step by step: handling the tax on your deal',
+        ordered: true,
+        list: [
+          'Before you make an offer, look up your state’s boat tax rate and whether local tax is added. Use your state revenue department’s website, not a blog chart.',
+          'Work the tax into your budget. On a $40,000 boat at a 6% rate, that’s $2,400 you need on registration day, on top of the price, title and registration fees.',
+          'Agree on how the price splits between boat, motors and trailer, and write it into the purchase agreement.',
+          'At closing, get a bill of sale signed by both of you showing the real price, the date, both names and every HIN, serial number and VIN.',
+          'Bring the signed title (or Coast Guard paperwork), bill of sale, lien release if there was a loan, your ID and payment for tax and fees to the titling office. Go soon; some states charge penalties for late transfers.',
+          'If you paid tax somewhere else, bring that receipt so you can claim the credit.',
+        ],
+      },
+      {
+        h: 'Don’t write a lower price',
+        paras: [
+          'Every boat broker has heard the request: “Can we put $5,000 on the bill of sale?” Don’t. Understating the price to save tax is tax fraud, and it can come back to bite both sides. States can audit, a low price can be questioned at the counter, and a fake price can wreck an insurance claim or a later dispute because your own paperwork says the boat was worth less. It also leaves the buyer with no proof of what they really paid if the deal goes wrong. Write the real number and budget for the tax.',
+        ],
+      },
+      {
+        h: 'Where BoatClosers and My Boat Closing fit',
+        paras: [
+          'Neither app collects or files tax for you; you still pay it at your titling office. What they do is get the paperwork right so the tax is figured once, on the right number. My Boat Closing starts with a free HIN check, then gives the buyer their state’s bill of sale and title signing help, and for Florida deals it shows a rough sales tax estimate and a tag-office checklist. BoatClosers handles bigger deals: the price and what’s included are set in the purchase agreement, the deposit goes to escrow, and the closing documents are filled in from the deal, so every paper shows the same agreed price.',
+        ],
+      },
+      {
+        h: 'A note',
+        paras: [
+          'This is general information, not tax advice. Tax rules change and have exemptions. For anything unusual (a boat kept offshore, a business purchase, a documented yacht), check with your state revenue department or a tax professional before you buy.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do you pay sales tax on a used boat bought from a private seller?',
+        a: 'In most states, yes. The private seller doesn’t collect it, so the buyer pays sales or use tax when titling or registering the boat. A few states have no sales tax or exempt some occasional sales, so check your own state.',
+      },
+      {
+        q: 'Who pays the sales tax in a private boat sale, the buyer or the seller?',
+        a: 'Usually the buyer. It is paid to the state or county office when the buyer puts the boat in their name, not to the seller.',
+      },
+      {
+        q: 'Is the outboard motor taxed separately from the boat?',
+        a: 'In some states, yes. Texas, for example, taxes boat motors separately from the boat, and trailers fall under motor vehicle tax. List each item and its price separately on the bill of sale.',
+      },
+      {
+        q: 'If I bought the boat in another state, do I pay tax twice?',
+        a: 'Usually not. Most states give a credit for sales or use tax you legally paid to another state, and you pay only the difference if your home state’s rate is higher. Keep the receipt.',
+      },
+      {
+        q: 'Can we put a lower price on the bill of sale to save tax?',
+        a: 'No. Understating the price is tax fraud, and some states question prices that look far below market value. Write the price you actually paid.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'florida-boat-sales-tax-private-sale', title: 'Florida sales tax on a private boat sale' },
+      { slug: 'buying-a-boat-trailer-and-motor-together', title: 'Buying the boat, trailer and motor together' },
+      { slug: 'buy-a-boat-out-of-state', title: 'Buying a boat out of state or long-distance' },
+    ],
+    sources: [
+      { name: 'Texas Comptroller: Boat and Boat Motor Sales and Use Tax', url: 'https://comptroller.texas.gov/taxes/boat' },
+      { name: 'Texas Comptroller: Boat tax FAQ', url: 'https://comptroller.texas.gov/taxes/boat/faq.php' },
+      { name: 'California CDTFA: Tax Guide for Purchasers of Vessels', url: 'https://www.cdtfa.ca.gov/industry/vehicles-vessels-aircraft/vessels.htm' },
+      { name: 'Idaho State Tax Commission: Watercraft private party sales', url: 'https://tax.idaho.gov/taxes/sales-use/transportation/watercraft/private-party-sales/' },
+      { name: 'Massachusetts DOR: Sales and use tax on boats', url: 'https://www.mass.gov/how-to/pay-sales-or-use-tax-on-boats-recreational-off-highway-vehicles-and-snowmobiles-with-the' },
+      { name: 'Florida Department of Revenue: Sales and Use Tax on Boats', url: 'https://www.floridarevenue.com/Forms_library/current/gt800006.pdf' },
+    ],
+  },
 ]
