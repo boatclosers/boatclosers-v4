@@ -903,7 +903,7 @@ function StatsPanel({ pw, Stat }: any) {
       </div>
 
       <div style={card}>
-        <div style={h3}>Virtual Broker use</div>
+        <div style={h3}>Deal Assistant use</div>
         <div style={sub}>
           Questions customers asked the AI. {ai.keySet === false ? <b style={{ color: '#b91c1c' }}>The AI key is not set, so it can&apos;t answer. </b> : null}
           Model: {ai.model || '—'} · limit {ai.dailyLimit || 40} questions per person per day.

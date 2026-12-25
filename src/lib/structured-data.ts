@@ -51,6 +51,7 @@ export const organization = {
     'Used boat inspection',
     'Boat maintenance records',
     'Boat hurricane preparation',
+    'Using AI assistants in private boat sales',
   ],
   // Every app in the family. Each app's own site points back here with
   // parentOrganization, so search and AI tools see one connected company
@@ -86,7 +87,7 @@ export const boatClosersApp = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Any (web browser)',
   description:
-    'Online closing tool for private boat sales. Buyer and seller share one deal room for offers and counteroffers, deposits and escrow, due diligence, the paperwork (bill of sale, purchase agreement, title and Coast Guard documentation forms) and e-signing. A flat $249 per transaction, not a percentage. Not a brokerage: it does not list boats or hold money.',
+    'Online closing tool for private boat sales. Buyer and seller share one deal room for offers and counteroffers, deposits and escrow, due diligence, the paperwork (bill of sale, purchase agreement, title and Coast Guard documentation forms) and e-signing. A flat $249 per transaction, not a percentage. Includes an AI Deal Assistant, and people can connect their own ChatGPT, Claude or Grok to read and explain their deal. Not a brokerage: it does not list boats or hold money.',
   offers: {
     '@type': 'Offer',
     price: '249',
@@ -101,6 +102,9 @@ export const boatClosersApp = {
     'Closing documents filled in and e-signed',
     'Coast Guard documented vessel transfers',
     'Free HIN check and boat lien check',
+    'AI Deal Assistant that answers questions about your own deal',
+    'Open ChatGPT or Claude with your deal’s key numbers filled in',
+    'Read-only connector for ChatGPT, Claude, Grok and other MCP assistants',
   ],
   publisher: { '@id': `${BC_URL}/#organization` },
 }

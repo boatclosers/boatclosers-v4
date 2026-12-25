@@ -129,6 +129,26 @@ export const FAQ_GROUPS: FaqGroup[] = [
     ],
   },
   {
+    topic: 'Using AI in your deal',
+    items: [
+      {
+        id: 'use-chatgpt-claude-grok',
+        q: 'Can I use ChatGPT, Claude or Grok with my boat deal?',
+        a: 'Yes. From your deal room, one tap opens ChatGPT or Claude with your deal’s key numbers filled in, without names, emails or addresses. You can also connect ChatGPT, Claude, Grok or another assistant that supports MCP connectors with a private link, so it can look up your deal and explain where it stands.',
+      },
+      {
+        id: 'ai-sign-or-pay',
+        q: 'Can an AI make offers, sign or pay for me?',
+        a: 'No. A connected AI can read your deal and explain it, but it cannot send an offer, sign, pay or change anything. You do those yourself in BoatClosers. You choose which deals your AI can see and when its link ends, and you can turn it off at any time.',
+      },
+      {
+        id: 'deal-assistant',
+        q: 'What is the BoatClosers Deal Assistant?',
+        a: 'It is the AI helper built into every deal room. It can see your own boat, offers, dates and current step, and answers questions in plain words. It is included in the flat $249 and does not represent either side. It is a guide, not a licensed broker or attorney.',
+      },
+    ],
+  },
+  {
     topic: 'About BoatClosers',
     items: [
       {

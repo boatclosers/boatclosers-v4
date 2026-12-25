@@ -9,7 +9,7 @@ import { organization, website, boatClosersApp, jsonLd } from '@/lib/structured-
 // "fsbo vessel closing company"). Other pages keep the layout's default.
 const TITLE = 'Private Boat Sale Closing Service, Flat $249 | BoatClosers'
 const DESC =
-  'Online closing service for private (FSBO) boat and yacht sales: offers, escrow, inspections and closing paperwork in one deal room. Flat $249. Not a brokerage.'
+  'Online closing service for private (FSBO) boat and yacht sales. Offers, escrow and paperwork for a flat $249. Works with ChatGPT, Claude and Grok. Not a broker.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
