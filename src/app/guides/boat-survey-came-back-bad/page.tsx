@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
 const TITLE_FOR_SCHEMA = 'What to Do When a Boat Survey Comes Back Bad'
@@ -113,6 +115,8 @@ export default function Page() {
           problems on it. The question is which ones are structural, what they cost,
           and what your purchase agreement lets you do about it.
         </p>
+
+        <GuideOffer kind="bc" title="Put the new terms in writing." />
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 44 }}>
           Sort the findings before you react
@@ -277,25 +281,12 @@ export default function Page() {
             The contingency, in writing, before the money moves
           </h3>
           <p style={{ marginBottom: 26 }}>
-            BoatClosers puts the survey contingency in the purchase agreement, holds
-            the deposit in escrow until the window closes, and keeps the renegotiation
+            BoatClosers puts the survey contingency in the purchase agreement, keeps
+            the deposit deadline in front of you both while your escrow holder has the money, and keeps the renegotiation
             organized and documented. Deposit-backed offers and 56 professional
             documents. Flat $249, paid only after you both sign.
           </p>
-          <Link
-            href="/"
-            style={{
-              display: 'inline-block',
-              background: gold,
-              color: navy,
-              padding: '14px 32px',
-              borderRadius: 4,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Start Your Deal
-          </Link>
+          <GuideStartButtons />
         </div>
       </article>
 
@@ -305,9 +296,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

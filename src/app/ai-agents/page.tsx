@@ -41,7 +41,8 @@ const jsonLd = {
 
 export default function Page() {
   return (
-    <div style={{ background: navy, minHeight: '100vh', color: cream }}>
+    <div style={{ background: navy, minHeight: '100vh', fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", color: cream }}>
+      <style>{'body{margin:0}'}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header style={{ padding: '24px 20px', borderBottom: `2px dashed ${gold}` }}>
         <Link href="/" style={{ textDecoration: 'none', color: gold, fontFamily: 'Georgia, serif', fontSize: 26, fontWeight: 700 }}>

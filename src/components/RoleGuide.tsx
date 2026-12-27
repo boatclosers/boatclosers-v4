@@ -62,6 +62,7 @@ export default function RoleGuide({
 
   return (
     <div style={{ background: sand, minHeight: '100vh', color: navy }}>
+      <style>{'body{margin:0}'}</style>
       {/* Sticky bar: always a way back to BoatClosers */}
       <header
         style={{

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
 const TITLE_FOR_SCHEMA = 'How to Buy a Used Boat From a Private Seller in Florida'
@@ -114,6 +116,8 @@ export default function Page() {
           out not to own the boat. Here is the order to do things in, so the problems
           show up before you pay instead of at the tax collector&apos;s counter.
         </p>
+        <GuideOffer kind="both" state="Florida" />
+
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 52 }}>
           1. Check the boat before you drive out
         </h2>
@@ -235,9 +239,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

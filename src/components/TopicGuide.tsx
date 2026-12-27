@@ -4,7 +4,7 @@ import Link from 'next/link'
 import SiteFooterLinks from '@/components/SiteLinks'
 import { TOPIC_GUIDES, type TopicGuide } from '@/lib/topic-guides'
 import { guideJsonLdGraph } from '@/lib/guide-schema'
-import GuideOffer from '@/components/GuideOffer'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
 
 const BASE = 'https://www.boatclosers.com/guides'
 const navy = '#0f1b2d'
@@ -168,9 +168,7 @@ export default function TopicGuidePage({ g, children }: { g: TopicGuide; childre
                 BoatClosers handles offers, escrow, payoffs, due diligence and closing documents in one deal room. No
                 broker, no commission. Flat $249.
               </p>
-              <Link href="/" style={btn}>
-                Start Your Deal
-              </Link>
+              <GuideStartButtons />
             </>
           ) : (
             <>

@@ -1,4 +1,5 @@
 import { STATES } from '@/lib/express/states'
+import GuideStickyBar from './GuideStickyBar'
 
 // The offer, shown right after a guide answers the reader's question, so nobody
 // has to scroll to the box at the very bottom to find it. Used by the state bill
@@ -32,7 +33,24 @@ export function closingStartHref(state?: string) {
   return `https://myboatclosing.com/start?${q}`
 }
 
-export default function GuideOffer({ kind, state }: { kind: 'mbc' | 'bc' | 'both'; state?: string }) {
+/** "I'm buying" and "I'm selling", for the box at the end of a guide. Goes straight
+ *  to starting a deal instead of back to the homepage. */
+export function GuideStartButtons() {
+  const gold1 = { ...btn, background: gold, color: navy }
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+      <a href="/?start=buyer" style={gold1}>
+        I’m buying
+      </a>
+      <a href="/?start=seller" style={{ ...btn, background: 'transparent', color: gold, boxShadow: `inset 0 0 0 1px ${gold}` }}>
+        I’m selling
+      </a>
+    </div>
+  )
+}
+
+/** `title` replaces the BoatClosers heading, so it can speak to that guide's reader. */
+export default function GuideOffer({ kind, state, title }: { kind: 'mbc' | 'bc' | 'both'; state?: string; title?: string }) {
   const closing = kind !== 'bc'
   return (
     <aside
@@ -62,7 +80,7 @@ export default function GuideOffer({ kind, state }: { kind: 'mbc' | 'bc' | 'both
       ) : (
         <>
           <div style={{ fontFamily: 'Georgia, serif', fontSize: 23, fontWeight: 700, lineHeight: 1.25, marginBottom: 8 }}>
-            In the middle of a deal like this?
+            {title || 'In the middle of a deal like this?'}
           </div>
           <p style={{ margin: '0 0 18px', fontSize: 16, lineHeight: 1.6 }}>
             BoatClosers puts the offer, the escrow deposit terms, the survey dates and the closing papers in one place you
@@ -76,8 +94,15 @@ export default function GuideOffer({ kind, state }: { kind: 'mbc' | 'bc' | 'both
               I’m selling
             </a>
           </div>
+          <p style={{ margin: '16px 0 0', fontSize: 15, lineHeight: 1.6 }}>
+            Still looking at boats?{' '}
+            <a href="/hin-check" style={{ color: navy, fontWeight: 600 }}>
+              Run a free HIN check first
+            </a>
+          </p>
         </>
       )}
+      <GuideStickyBar kind={kind} closingHref={closingStartHref(state)} />
     </aside>
   )
 }

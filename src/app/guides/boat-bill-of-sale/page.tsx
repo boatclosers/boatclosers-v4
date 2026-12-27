@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import StateGuideLinks from '@/components/StateGuideLinks'
 import { guideJsonLd } from '@/lib/guide-schema'
 
@@ -114,6 +116,8 @@ export default function Page() {
           Get it wrong and the title office will reject it, or worse, it holds up at
           the counter but not in a dispute.
         </p>
+
+        <GuideOffer kind="both" />
 
         <h2 style={{ fontFamily: 'Georgia, serif', color: gold, fontSize: 28, marginTop: 44 }}>
           The identifying information
@@ -235,20 +239,7 @@ export default function Page() {
             state. Deposit-backed offers and secure escrow included. Flat $249, paid
             only after you both sign.
           </p>
-          <Link
-            href="/"
-            style={{
-              display: 'inline-block',
-              background: gold,
-              color: navy,
-              padding: '14px 32px',
-              borderRadius: 4,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Start Your Deal
-          </Link>
+          <GuideStartButtons />
         </div>
 
         <StateGuideLinks title="Boat bill of sale guides by state" />
@@ -260,9 +251,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>

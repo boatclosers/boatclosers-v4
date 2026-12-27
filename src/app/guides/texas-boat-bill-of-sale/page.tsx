@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import GuideOffer from '@/components/GuideOffer'
+import SiteFooterLinks from '@/components/SiteLinks'
 import StateGuideLinks from '@/components/StateGuideLinks'
 
 // Texas boat bill of sale and title transfer guide.
@@ -162,6 +164,8 @@ export default function Page() {
           to a Texas Parks and Wildlife (TPWD) law enforcement office or a participating county tax office within
           45 working days.
         </p>
+
+        <GuideOffer kind="both" state="Texas" />
 
         <h2 style={h2}>Texas by the numbers</h2>
         <div style={{ overflowX: 'auto' }}>
@@ -342,9 +346,10 @@ export default function Page() {
           padding: '28px 32px',
           textAlign: 'center',
           fontSize: 13,
-          opacity: 0.6,
+          opacity: 0.75,
         }}
       >
+        <SiteFooterLinks />
         © {new Date().getFullYear()} BoatClosers · Private Vessel Transactions
       </footer>
     </div>
