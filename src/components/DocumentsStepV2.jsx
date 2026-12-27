@@ -1209,11 +1209,36 @@ export default function DocumentsStepV2({ data, setData, vessel, parties, terms,
       return { ...sg, [docId]: { name: bothSigned ? `${prev.name} & ${name}` : name, date: today(), at: st.at, when: st.when, manual: true, role: myRole, bothSigned, firstRole: prev?.role || myRole } };
     });
   };
-  const handleUpload = (docId, file) => {
-    if (!file) return;
+  // The web host refuses uploads over about 3MB, so big phone photos are made smaller first.
+  const UPLOAD_MAX = 3 * 1024 * 1024;
+  const shrinkPhoto = async (file) => {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const scale = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * scale);
+      c.height = Math.round(img.naturalHeight * scale);
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(done => c.toBlob(done, "image/jpeg", 0.85));
+      return blob ? new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+    } catch {
+      return file;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  const handleUpload = async (docId, picked) => {
+    if (!picked) return;
     setUploadErr(e => ({ ...e, [docId]: "" }));
-    if (file.size > 8 * 1024 * 1024) {
-      setUploadErr(e => ({ ...e, [docId]: "That file is larger than 8MB. Please upload a smaller PDF or image." }));
+    const file = picked.size > UPLOAD_MAX && /^image\//.test(picked.type) ? await shrinkPhoto(picked) : picked;
+    if (file.size > UPLOAD_MAX) {
+      setUploadErr(e => ({ ...e, [docId]: "That file is larger than 3MB. Please upload a smaller PDF, or a photo of the page." }));
       return;
     }
     const reader = new FileReader();
