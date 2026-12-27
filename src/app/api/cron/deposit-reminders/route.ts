@@ -1,3 +1,4 @@
+import { patchNegotiate } from '@/lib/patchNegotiate'
 import { NextResponse } from 'next/server'
 import { notifyOnDealChange } from '@/lib/dealNotify'
 import { createClient } from '@supabase/supabase-js'
@@ -98,6 +99,7 @@ export async function GET(req: Request) {
         const boat = [deal?.vessel?.year, deal?.vessel?.make, deal?.vessel?.model].filter(Boolean).join(' ') || 'your boat'
         const link = `${base}/?dealId=${encodeURIComponent(String(deal.id))}`
         let changed = false
+        const mail: Promise<unknown>[] = []
         const offers = neg.offers.map((o: any) => {
           if (!o || o.status !== 'pending' || !o.expiresAt) return o
           const from = o.from === 'seller' ? 'seller' : 'buyer'
@@ -113,7 +115,7 @@ export async function GET(req: Request) {
             const sellerIsSender = from === 'seller'
             // The party who SENT it is told it lapsed; the party who received it is
             // released. Which is which depends on who made the offer.
-            if (buyer) sendEmail({
+            if (buyer) mail.push(sendEmail({
               to: buyer,
               subject: `${boat} — the offer has expired`,
               html: emailLayout(`
@@ -126,8 +128,8 @@ export async function GET(req: Request) {
                   : 'If you are still interested, send a new offer — the deal is still open.'}</p>
                 <p style="margin:18px 0;"><a href="${link}" style="background:#08152e;color:#fff;text-decoration:none;padding:11px 22px;border-radius:6px;font-size:14px;font-weight:700;display:inline-block;">Open the deal</a></p>
               `),
-            }).catch(() => {})
-            if (seller) sendEmail({
+            }).catch(() => {}))
+            if (seller) mail.push(sendEmail({
               to: seller,
               subject: `${boat} — the offer expired, you are free to consider others`,
               html: emailLayout(`
@@ -137,7 +139,7 @@ export async function GET(req: Request) {
                   : `The buyer's offer on <strong>${boat}</strong> has passed its deadline without being accepted. <strong>Your boat is no longer held</strong> — you are free to consider other offers.</p><p style="color:#475569;font-size:14px;line-height:1.6;">Nothing has been cancelled. If you would still like to sell to this buyer, they can send a fresh offer.`}</p>
                 <p style="margin:18px 0;"><a href="${link}" style="background:#08152e;color:#fff;text-decoration:none;padding:11px 22px;border-radius:6px;font-size:14px;font-weight:700;display:inline-block;">Open the deal</a></p>
               `),
-            }).catch(() => {})
+            }).catch(() => {}))
             results.push({ deal: deal.id, offerExpired: o.id })
             return { ...o, status: 'expired', expiredAt: now }
           }
@@ -147,7 +149,7 @@ export async function GET(req: Request) {
             changed = true
             const to = offerEmail(deal, other as 'buyer' | 'seller')
             const hrs = Math.max(1, Math.round(left / 3600000))
-            if (to) sendEmail({
+            if (to) mail.push(sendEmail({
               to,
               subject: `${boat} — the offer expires in about ${hrs} hour${hrs === 1 ? '' : 's'}`,
               html: emailLayout(`
@@ -156,7 +158,7 @@ export async function GET(req: Request) {
                 <p style="color:#475569;font-size:14px;line-height:1.6;">No rush if you are still thinking — nothing is cancelled when it lapses, and a new offer can be sent at any time.</p>
                 <p style="margin:18px 0;"><a href="${link}" style="background:#08152e;color:#fff;text-decoration:none;padding:11px 22px;border-radius:6px;font-size:14px;font-weight:700;display:inline-block;">Open the deal</a></p>
               `),
-            }).catch(() => {})
+            }).catch(() => {}))
             results.push({ deal: deal.id, offerExpiryWarned: o.id })
             return { ...o, expiryWarned: now }
           }
@@ -164,7 +166,16 @@ export async function GET(req: Request) {
         })
         if (changed) {
           const nn = { ...neg, offers }
-          await sb.from('deals').update({ negotiate: nn }).eq('id', deal.id)
+          await Promise.all(mail)
+          // Only the offers that just lapsed (or were warned), and only if nobody answered them meanwhile.
+          await patchNegotiate(deal.id, (fresh) => ({
+            offers: (Array.isArray(fresh.offers) ? fresh.offers : []).map((fo: any) => {
+              const mine = offers.find((o: any) => o && fo && o.id === fo.id)
+              if (!mine || fo.status !== 'pending') return fo
+              if (mine.status === 'expired') return { ...fo, status: 'expired', expiredAt: now }
+              return mine.expiryWarned ? { ...fo, expiryWarned: mine.expiryWarned } : fo
+            }),
+          }))
           Object.assign(neg, nn)
         }
       }
@@ -219,7 +230,7 @@ export async function GET(req: Request) {
               }).catch(() => {})
             }
             const nn2 = { ...neg, sigNudges: { ...sentMap, [step.key]: now } }
-            await sb.from('deals').update({ negotiate: nn2 }).eq('id', deal.id)
+            await patchNegotiate(deal.id, { sigNudges: nn2.sigNudges })
             Object.assign(neg, nn2)
             results.push({ deal: deal.id, signatureNudge: step.key, waitingOn })
             break
@@ -269,7 +280,7 @@ export async function GET(req: Request) {
               }).catch(() => {})
             }
             const nnD = { ...neg, depNudges: { ...sentDep, [stepD.key]: now } }
-            await sb.from('deals').update({ negotiate: nnD }).eq('id', deal.id)
+            await patchNegotiate(deal.id, { depNudges: nnD.depNudges })
             Object.assign(neg, nnD)
             results.push({ deal: deal.id, depositNudge: stepD.key })
           }
@@ -314,7 +325,7 @@ export async function GET(req: Request) {
               }).catch(() => {})
             }
             const nnE = { ...neg, ddNudges: { ...sentDd, [stepE.key]: now } }
-            await sb.from('deals').update({ negotiate: nnE }).eq('id', deal.id)
+            await patchNegotiate(deal.id, { ddNudges: nnE.ddNudges })
             Object.assign(neg, nnE)
             results.push({ deal: deal.id, ddNudge: stepE.key })
           }
@@ -350,7 +361,7 @@ export async function GET(req: Request) {
               }).catch(() => {})
             }
             const nn3 = { ...neg, guestWindowWarned: now }
-            await sb.from('deals').update({ negotiate: nn3 }).eq('id', deal.id)
+            await patchNegotiate(deal.id, { guestWindowWarned: now })
             Object.assign(neg, nn3)
             results.push({ deal: deal.id, guestWindowWarned: true })
           }
@@ -374,8 +385,9 @@ export async function GET(req: Request) {
                 note: `Automatically confirmed by Escrow.com — transaction #${neg.escrowTxId} is funded.`,
                 sig: 'Escrow.com (verified via API)', auto: true,
               } }
-              const { data: savedV } = await sb.from('deals').update({ negotiate: nn }).eq('id', deal.id).select().maybeSingle()
-              if (savedV) await notifyOnDealChange({ ...savedV, negotiate: { ...neg } }, savedV)
+              const savedV = await patchNegotiate(deal.id, (fresh) =>
+                fresh.depositVerification?.status === 'confirmed' || fresh.depositEnded || fresh.canceled ? null : { depositVerification: nn.depositVerification })
+              if (savedV) await notifyOnDealChange({ ...savedV, negotiate: { ...savedV.negotiate, depositVerification: neg.depositVerification } }, savedV)
               results.push({ deal: deal.id, escrowAutoVerified: true })
               // Use the freshly-verified neg for the rest of this iteration.
               Object.assign(neg, nn)
@@ -442,9 +454,7 @@ export async function GET(req: Request) {
             })
             results.push({ deal: deal.id, to: 'initiator', reminder: duePay.key })
           }
-          await sb.from('deals').update({
-            negotiate: { ...neg, payReminder: { firstSeen, sent: duePay ? [...sentPay, duePay.key] : sentPay } }
-          }).eq('id', deal.id)
+          await patchNegotiate(deal.id, { payReminder: { firstSeen, sent: duePay ? [...sentPay, duePay.key] : sentPay } })
         }
       }
 
@@ -571,10 +581,7 @@ export async function GET(req: Request) {
       }
 
       // Record it so this reminder never fires twice.
-      await sb
-        .from('deals')
-        .update({ negotiate: { ...neg, remindersSent: [...sent, due.key] } })
-        .eq('id', deal.id)
+      await patchNegotiate(deal.id, { remindersSent: [...sent, due.key] })
     }
 
     return NextResponse.json({ ok: true, ranAt: new Date().toISOString(), sent: results })

@@ -1,3 +1,4 @@
+import { patchNegotiate } from '@/lib/patchNegotiate'
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
@@ -71,11 +72,9 @@ export async function POST(req: Request) {
     const key = crypto.randomBytes(18).toString('hex');
     const url = `/api/deals/file?dealId=${encodeURIComponent(deal.id)}&docId=${encodeURIComponent(docId)}&k=${key}`;
 
-    const negotiate: any = (deal.negotiate && typeof deal.negotiate === 'object') ? deal.negotiate : {};
-    const uploads: any = (negotiate.uploads && typeof negotiate.uploads === 'object') ? negotiate.uploads : {};
-    uploads[docId] = { name: filename || 'file', url, path, key, type, at: Date.now(), by: uid };
-    negotiate.uploads = uploads;
-    await supabaseAdmin.from('deals').update({ negotiate }).eq('id', deal.id);
+    const entry = { name: filename || 'file', url, path, key, type, at: Date.now(), by: uid };
+    const saved = await patchNegotiate(deal.id, (fresh) => ({ uploads: { ...(fresh.uploads || {}), [docId]: entry } }));
+    if (!saved) return NextResponse.json({ error: 'The file did not save to the deal. Please try again.' }, { status: 500 });
 
     return NextResponse.json({ success: true, url });
   } catch (e: any) {

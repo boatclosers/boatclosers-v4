@@ -1,3 +1,4 @@
+import { patchNegotiate } from '@/lib/patchNegotiate'
 import { NextResponse } from 'next/server'
 import { notifyOnDealChange } from '@/lib/dealNotify'
 import { createClient } from '@supabase/supabase-js'
@@ -125,8 +126,7 @@ export async function POST(req: Request) {
     let autoVerified = false
     const alreadyVerified = neg?.depositVerification?.status === 'confirmed'
     if (prog.funded && !alreadyVerified && !neg?.depositEnded) {
-      const updatedNeg = {
-        ...neg,
+      const change = {
         depositVerification: {
           status: 'confirmed',
           at: Date.now(),
@@ -136,8 +136,9 @@ export async function POST(req: Request) {
           auto: true,
         },
       }
-      const { data: saved, error: upErr } = await sb.from('deals').update({ negotiate: updatedNeg }).eq('id', dealId).select().maybeSingle()
-      if (!upErr) { autoVerified = true; if (saved) await notifyOnDealChange(deal, saved) }
+      const saved = await patchNegotiate(dealId, (fresh) =>
+        fresh.depositVerification?.status === 'confirmed' || fresh.depositEnded ? null : change)
+      if (saved) { autoVerified = true; await notifyOnDealChange({ ...saved, negotiate: { ...saved.negotiate, depositVerification: neg.depositVerification } }, saved) }
     }
 
     return NextResponse.json({
