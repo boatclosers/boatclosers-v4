@@ -110,6 +110,11 @@ export async function POST(req: Request) {
       .eq('id', dealId)
       .single()
 
+    if (error && error.code !== 'PGRST116') {
+      // The database didn't answer (PGRST116 only means "no such deal"). Ask Stripe to send it again.
+      console.error('stripe webhook: could not load deal', dealId, error.message)
+      return NextResponse.json({ error: 'Could not load the deal.' }, { status: 500 })
+    }
     if (error || !deal) {
       return NextResponse.json({ received: true, note: 'deal not found' }, { status: 200 })
     }
@@ -135,17 +140,18 @@ export async function POST(req: Request) {
 
     const { data: saved, error: upErr } = await sb.from('deals').update({ negotiate: updated }).eq('id', dealId).select().maybeSingle()
     if (upErr) {
-      // Still 200: Stripe shouldn't retry forever on our DB hiccup, and the
-      // redirect path remains a backstop.
-      return NextResponse.json({ received: true, note: 'update failed', detail: upErr.message }, { status: 200 })
+      // The customer paid but it wasn't saved. A 500 makes Stripe send it again (for up to
+      // about 3 days), and a repeat is safe: a deal already recorded is left alone.
+      console.error('stripe webhook: could not save payment', dealId, upErr.message)
+      return NextResponse.json({ error: 'Could not save the payment.' }, { status: 500 })
     }
 
     if (saved && complete && !neg.dealLocked) await notifyOnDealChange(deal, saved)
 
     return NextResponse.json({ received: true, locked: !!complete, accepted: !!agreed, dealId }, { status: 200 })
   } catch (e: any) {
-    // Return 200 to avoid Stripe disabling the endpoint over a transient error;
-    // the redirect path still covers the customer.
-    return NextResponse.json({ received: true, error: e?.message || 'unknown' }, { status: 200 })
+    // Something broke before the payment was recorded, so have Stripe try again.
+    console.error('stripe webhook failed', e?.message)
+    return NextResponse.json({ error: 'Webhook failed.' }, { status: 500 })
   }
 }
