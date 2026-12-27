@@ -48,7 +48,7 @@ export async function POST(req: Request) {
 
   const { data: ex } = await supabaseAdmin
     .from('express_deals')
-    .select('id,buyer_name,buyer_email,seller_name,items,price_cents,progress')
+    .select('id,buyer_name,buyer_email,seller_name,items,price_cents,progress,state')
     .eq('access_token', token)
     .maybeSingle()
   if (!ex) return NextResponse.json({ error: 'That Express purchase wasn’t found.' }, { status: 404 })
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
   const vessel: any = {
     name: '', year: b.year, make: b.make, model: b.model, hin: boat?.hin || '',
     loa: h.lengthFt || '', hullType: h.hull || '', fuelType: h.fuel === 'Diesel' ? 'Diesel' : 'Gasoline',
-    regNumber: h.titleNumber || h.registrationNumber || '', regState: 'FL', uscgNumber: h.officialNumber || '',
+    regNumber: h.titleNumber || h.registrationNumber || '', regState: ex.state || 'FL', uscgNumber: h.officialNumber || '',
     isDocumented: h.titledHow === 'documented' ? 'yes' : h.titledHow ? 'no' : '',
     trailerIncluded: ex.items?.trailer ? 'yes' : 'no', trailerVin: ex.items?.trailer?.vin || '',
     askingPrice: String(Math.round((ex.price_cents || 0) / 100)),
