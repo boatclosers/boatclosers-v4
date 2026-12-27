@@ -1,6 +1,7 @@
 // Every email a deal sends. Lives here, not in one route, because a deal also
 // changes on the server: a card payment locks it and Escrow.com confirms the
 // deposit. Those paths used to change the deal without telling anyone.
+import { patchNegotiate } from '@/lib/patchNegotiate'
 import { sendEmail, emailLayout } from '@/lib/sendEmail'
 import { supabaseAdmin } from '@/lib/supabaseAdmin'
 import { buildPaPdfBase64 } from '@/lib/paPdf'
@@ -210,9 +211,7 @@ export async function notifyOnDealChange(previous: any, updated: any) {
               <p style="margin:18px 0;"><a href="${dealLink(typeof updated?.step === 'number' ? updated.step : 2, toEmail)}" style="background:#08152e;color:#fff;text-decoration:none;padding:11px 22px;border-radius:6px;font-size:14px;font-weight:700;display:inline-block;">Open the deal</a></p>
             `),
           }).catch(() => {})
-          await supabaseAdmin.from('deals').update({
-            negotiate: { ...(updated?.negotiate || {}), msgNotifiedAt: Date.now() },
-          }).eq('id', updated.id).then(() => {}, () => {})
+          await patchNegotiate(updated.id, { msgNotifiedAt: Date.now() }).catch(() => null)
         }
       }
     } catch { /* a missed notification must never break the save */ }
@@ -504,9 +503,7 @@ export async function notifyOnDealChange(previous: any, updated: any) {
     if (ddCleared) {
       // Record that we have told them, or every later save sends it again.
       try {
-        await supabaseAdmin.from('deals').update({
-          negotiate: { ...(updated?.negotiate || {}), ddClearedNotified: Date.now() },
-        }).eq('id', updated.id)
+        await patchNegotiate(updated.id, { ddClearedNotified: Date.now() })
       } catch { /* the email still goes; a missed marker is better than a missed email */ }
       const recips = [buyerEmail, sellerEmail].filter(Boolean)
       for (const email of recips) {

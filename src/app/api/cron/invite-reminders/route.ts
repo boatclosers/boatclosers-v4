@@ -1,3 +1,4 @@
+import { patchNegotiate } from '@/lib/patchNegotiate'
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { sendEmail, emailLayout } from '@/lib/sendEmail'
@@ -159,8 +160,7 @@ export async function GET(req: Request) {
         }
 
         if (Object.keys(newlySent).length) {
-          const nn = { ...neg, inviteNudges: { ...sent, ...newlySent } }
-          await sb.from('deals').update({ negotiate: nn }).eq('id', deal.id)
+          await patchNegotiate(deal.id, { inviteNudges: { ...sent, ...newlySent } })
         }
       } catch { /* one bad deal must never stop reminders for the rest */ }
     }

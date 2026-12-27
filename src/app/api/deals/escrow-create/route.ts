@@ -1,3 +1,4 @@
+import { patchNegotiate } from '@/lib/patchNegotiate'
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
@@ -133,8 +134,7 @@ export async function POST(req: Request) {
     }
 
     // Save the transaction ID onto the deal so the status route can track it.
-    const updatedNeg = { ...neg, escrowTxId: newId, escrowCreatedAt: Date.now() }
-    await sb.from('deals').update({ negotiate: updatedNeg }).eq('id', dealId)
+    await patchNegotiate(dealId, { escrowTxId: newId, escrowCreatedAt: Date.now() })
 
     const env = base.includes('sandbox') ? 'sandbox' : 'live'
     return NextResponse.json({ ok: true, created: true, transactionId: newId, env })
