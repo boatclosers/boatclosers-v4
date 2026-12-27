@@ -250,7 +250,7 @@ export async function GET(req: Request) {
           button(dealLink, 'Open my deal room') +
           small(`This is the last nudge we'll send about this deal.`)
       }
-    } else if (agreed && !deal.paid) {
+    } else if (agreed && !isPaid(deal)) {
       const agreedAge = now - (Date.parse(String(deal.updated_at || deal.created_at)) || now)
       step = dueStep([{ key: 'u1', afterDays: 2 }, { key: 'u2', afterDays: 6 }], sent, agreedAge, now)
       if (step?.key === 'u1') {
@@ -276,7 +276,7 @@ export async function GET(req: Request) {
     if (!fresh || fresh.finalized_at || (fresh.negotiate as any)?.canceled) continue
     const fn: any = fresh.negotiate || {}
     if (step.key.startsWith('o') && ((fn.offers || []).length || fn.priceAgreed)) continue
-    if (step.key.startsWith('u') && fresh.paid) continue
+    if (step.key.startsWith('u') && isPaid(fresh)) continue
 
     if (dry) { results.push({ kind: 'deal', id: deal.id, step: step.key, ok: true }); continue }
     const r = await sendEmail({ to: initiatorEmail, subject, html: emailLayout(body), context: `nudge:${step.key}` }).catch(() => ({ success: false }))
@@ -285,6 +285,11 @@ export async function GET(req: Request) {
   }
 
   return NextResponse.json({ ok: true, dry, count: results.length, results })
+}
+
+// Paying marks the deal inside `negotiate`; the older `paid` column isn't always set, so check both.
+function isPaid(d: any) {
+  return !!(d?.paid || d?.negotiate?.paid || d?.negotiate?.dealLocked)
 }
 
 async function saveDealNudge(id: string, key: string, at: number) {
