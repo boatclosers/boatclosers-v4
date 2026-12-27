@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     }
     const { data: deal, error } = await sb
       .from('deals')
-      .select('id, negotiate, parties, initiator_id, party_a_user_id, other_party_id, party_b_user_id')
+      .select('id, negotiate, parties, invite_role, invite_email, initiator_id, party_a_user_id, other_party_id, party_b_user_id')
       .eq('id', dealId)
       .single()
 
@@ -86,15 +86,27 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: 'No deposit amount set on this deal.' }, { status: 400 })
     }
 
-    const buyerEmail = parties?.buyer?.email || ''
-    const sellerEmail = parties?.seller?.email || ''
+    // Use the email typed on the deal, or the one the person was invited with. Never fill in a
+    // stand-in: the deposit is paid by, and released to, whoever these two addresses belong to.
+    const emailOf = (role: 'buyer' | 'seller') =>
+      String(parties?.[role]?.email || (d.invite_role === role ? d.invite_email : '') || '').trim()
+    const buyerEmail = emailOf('buyer')
+    const sellerEmail = emailOf('seller')
+    const valid = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
+    const missing = [!valid(buyerEmail) && "buyer's", !valid(sellerEmail) && "seller's"].filter(Boolean)
+    if (missing.length) {
+      return NextResponse.json({
+        ok: false,
+        error: `Add the ${missing.join(' and ')} email to this deal first. Nothing was created on Escrow.com.`,
+      }, { status: 400 })
+    }
     const vesselTitle = (deal as any)?.vessel?.title || 'Vessel earnest-money deposit'
 
     const auth = 'Basic ' + Buffer.from(`${email}:${key}`).toString('base64')
     const payload = {
       parties: [
-        { role: 'buyer', customer: buyerEmail || 'me' },
-        { role: 'seller', customer: sellerEmail || 'seller@test.escrow.com' },
+        { role: 'buyer', customer: buyerEmail },
+        { role: 'seller', customer: sellerEmail },
       ],
       currency: 'usd',
       description: `BoatClosers earnest-money deposit — ${vesselTitle}`,
@@ -106,8 +118,8 @@ export async function POST(req: Request) {
         quantity: 1,
         schedule: [{
           amount: depositAmount,
-          payer_customer: buyerEmail || 'me',
-          beneficiary_customer: sellerEmail || 'seller@test.escrow.com',
+          payer_customer: buyerEmail,
+          beneficiary_customer: sellerEmail,
         }],
       }],
     }
