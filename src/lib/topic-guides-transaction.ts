@@ -2131,4 +2131,147 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { name: '23 CFR 658.15, Vehicle width limits on national highways', url: 'https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.15' },
     ],
   },
+  // ─────────────────────────────────────────────────────────────── boat history report
+  {
+    slug: 'boat-history-report',
+    title: 'Boat History Report: How to Check a Used Boat’s History by HIN',
+    h1: 'Checking a Used Boat’s',
+    h1Accent: 'History by HIN',
+    description:
+      'How to check a used boat’s history before you buy: decode the HIN, check recalls and Coast Guard records, run a paid history report, find liens, and what to do when something turns up.',
+    dateModified: '2026-12-27',
+    intro:
+      'You found the boat, the price is close, and before any money moves you want to know where this hull has been. Has it been stolen, sunk, totaled by an insurer, or recalled? Is there still a loan on it? No single database answers all of that for boats, the way a car history report does for cars. But a few checks, most of them free, get you most of the way in an evening.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Start with the HIN, the 12-character hull identification number on the transom. Match it to the title and registration, decode it for free to confirm the builder and year, check for safety recalls and Coast Guard records, then run a paid boat history report for theft, salvage and insurance total-loss records. Liens are a separate check with the state, or with the Coast Guard for a documented boat. Do all of it before your deposit leaves your hands.',
+        ],
+      },
+      {
+        h: 'Step 1: Match the HIN in three places',
+        paras: [
+          'Every check below is only as good as the number you type in. On boats built since August 1984 the HIN is molded or fastened on the starboard side of the transom, near the top, and there is usually a second, hidden HIN somewhere inside the hull. Look at it yourself. Don’t take the number from the listing or the seller’s text message.',
+        ],
+        list: [
+          'The HIN on the transom, the title and the registration should match character for character.',
+          'Look for signs the number was ground off, filled, re-gelcoated or covered with a plate or sticker.',
+          'Outboards have their own serial numbers on the motor. Write them down and check them against the paperwork too, since motors are stolen more often than hulls.',
+        ],
+      },
+      {
+        h: 'Step 2: Decode it and check recalls (free)',
+        paras: [
+          'Decoding the HIN tells you who built the boat and when. That alone catches a lot: a “2019” boat whose HIN says 2009, or a builder code that doesn’t match the brand in the ad. Our free HIN check decodes the number, shows whether the builder is still in business, lists safety recalls on file for that builder, and shows Coast Guard documentation and boarding records when there are any.',
+          'A recall listed for the builder doesn’t mean this exact boat is affected. Check the model and year against the recall notice, and ask the seller whether the work was done.',
+        ],
+      },
+      {
+        h: 'Step 3: Check Coast Guard records if the boat is documented',
+        paras: [
+          'Larger boats are often documented with the Coast Guard instead of, or as well as, titled by a state. If the seller says the boat is documented, look it up by name or official number in the Coast Guard’s free PSIX vessel search, and confirm the owner and hailing port match what you were told.',
+          'For a documented boat, the Abstract of Title from the National Vessel Documentation Center is the real history: it lists past owners and any recorded preferred ship mortgages. Order it early, because it isn’t instant.',
+        ],
+      },
+      {
+        h: 'Step 4: Run a paid boat history report',
+        paras: [
+          'Several companies sell boat history reports by HIN, usually for a modest fee. Depending on the company, they pull from records like reported thefts, insurance total losses and salvage, hurricane and flood damage, state registration and title data, and auction sales. Read each company’s own description of its sources before you buy, because they are not the same. Some reports only decode the HIN and list recalls, which you can get free.',
+          'A clean report is good news, not a guarantee. These reports only show what someone reported. Plenty of damage gets fixed for cash and never reaches an insurer or a database.',
+        ],
+      },
+      {
+        h: 'What a history report can’t tell you',
+        list: [
+          'Liens. Loans are recorded with the state titling agency or, for documented boats, with the Coast Guard. Most history reports don’t cover them.',
+          'Mechanic’s and marina liens. A yard owed for repairs or storage can have a claim that shows up in no database at all.',
+          'Condition. Engine hours, soft decks, wet stringers and blistering only show up in a survey and a sea trial.',
+          'Unreported damage. A grounding or sinking that was fixed privately leaves no record.',
+          'Whether the seller has the right to sell. Only matching the seller’s ID to the name on the title answers that.',
+        ],
+      },
+      {
+        h: 'Step 5: Check for liens separately',
+        paras: [
+          'Ask the seller in writing whether there is any loan on the boat, motor or trailer. Then check for yourself: look for a lienholder on the title, ask the state titling agency (some states hold the title electronically until a loan is paid), and order the Abstract of Title for a documented boat. Our free lien check walks you through every place a lien can hide, including the ones no database shows. If there is a loan, it can still be a fine deal, as long as the lender is paid off at closing before the title changes hands.',
+        ],
+      },
+      {
+        h: 'If something turns up',
+        paras: [
+          'Don’t panic, and don’t just walk away either. It depends what it is.',
+        ],
+        list: [
+          'A HIN that doesn’t match, or looks tampered with: stop. Don’t pay anything, and if you think the boat may be stolen, call local police or the sheriff’s marine unit with the HIN.',
+          'A salvage or total-loss record: ask the seller for the repair records and who did the work, tell your surveyor so they look hard at that area, and check whether your insurer and lender will cover a boat with that history. Price it to match.',
+          'A recall: ask for proof the recall work was done, or get it done before closing.',
+          'A loan: get the lender’s written payoff letter and pay the lender directly at closing.',
+          'A different owner on the title than the person selling: don’t continue until the paperwork is in the seller’s name, or the right owner, estate or business signs.',
+        ],
+      },
+      {
+        h: 'Who should run these checks',
+        paras: [
+          'The buyer, every time. A seller can share a report they ran, and an honest seller often will, but run your own on the HIN you read off the hull yourself. If you are the seller, running the checks before you list means no surprises when a buyer does it, and having your maintenance records together answers most of the questions a report raises.',
+        ],
+      },
+      {
+        h: 'Put the answers in writing',
+        paras: [
+          'Whatever you learn, the purchase agreement should back it up: the HIN and motor serials written in, the seller’s statement that the boat is free of liens and has no known salvage or total-loss history, and a survey contingency so you can renegotiate or walk away if the survey finds what the records didn’t. Keep your deposit in escrow until those checks are done.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Free on boatclosers.com: the HIN check and the lien check. No signup.',
+          'BoatClosers ($249 flat per deal) puts the offer, the deposit and escrow, due diligence (survey, sea trial, history and lien checks), the closing documents and e-signing in one deal room shared by buyer and seller. It isn’t a brokerage and never holds money.',
+          'For a smaller, simpler purchase, My Boat Closing ($29.99) handles the buyer’s paperwork, with a free HIN check.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Is there a Carfax for boats?',
+        a: 'Not one with the same reach. Several companies sell boat history reports by HIN that check theft, salvage, total-loss and damage records, but no single source covers every boat, and most don’t include liens. Use a report alongside a free HIN decode, a lien check and a survey.',
+      },
+      {
+        q: 'Can I check a boat’s history for free?',
+        a: 'Partly. You can decode the HIN, check safety recalls and look up Coast Guard documentation records for free. Theft, salvage and insurance total-loss records usually come from a paid history report.',
+      },
+      {
+        q: 'Does a boat history report show liens?',
+        a: 'Usually not. Liens are recorded with the state titling agency or, for documented boats, in the Coast Guard’s Abstract of Title. Marina and repair liens may not be recorded anywhere, so ask the seller in writing too.',
+      },
+      {
+        q: 'Should I still buy a boat with a salvage history?',
+        a: 'It depends on the repair. Get the repair records, have your surveyor focus on the damaged area, confirm you can insure and finance it, and price it lower than a boat with a clean history.',
+      },
+      {
+        q: 'Where is the HIN on a boat?',
+        a: 'On boats built since August 1984, on the starboard side of the transom near the top, with a second hidden HIN inside the hull. Read it off the hull yourself before you run any check.',
+      },
+    ],
+    links: [
+      {
+        name: 'Boat History Report',
+        url: 'https://www.boathistoryreport.com',
+        note: 'Runs a HIN against theft, salvage, total-loss and accident records. Independent service; we aren’t affiliated with it.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'how-to-tell-if-a-boat-is-stolen', title: 'How to tell if a boat is stolen' },
+      { slug: 'buy-a-boat-with-a-loan-on-it', title: 'Buying a boat with a lien on it' },
+      { slug: 'buying-a-used-boat-after-a-hurricane', title: 'Buying a used boat after a hurricane' },
+    ],
+    sources: [
+      { name: '33 CFR 181.29: Where the hull identification number is displayed', url: 'https://www.law.cornell.edu/cfr/text/33/181.29' },
+      { name: 'U.S. Coast Guard PSIX vessel search', url: 'https://cgmix.uscg.mil/PSIX/PSIXSearch.aspx' },
+      { name: 'NVDC Form CG-7043: Abstract of Title request', url: 'https://www.dco.uscg.mil/Portals/9/DCO%20Documents/NVDC/CG-7043_Abstract_of_Title_or_Certified_Copy_of_COD_Request_Form.pdf' },
+      { name: 'U.S. Coast Guard boating safety recalls', url: 'https://uscgboating.org/content/recalls.php' },
+    ],
+  },
 ]
