@@ -12,8 +12,9 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   // Force HTTPS for a year (the site is already HTTPS everywhere on Vercel).
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
-  // The app doesn't use these device features — deny them by default.
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(self)' },
+  // The app doesn't use these device features — deny them by default. The microphone is
+  // allowed for this site only: the voice-answer buttons need it.
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=(), payment=(self)' },
   // Anti-framing at the CSP level too (belt + suspenders). Kept minimal on
   // purpose so it can't break Stripe/Supabase resource loading.
   { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
