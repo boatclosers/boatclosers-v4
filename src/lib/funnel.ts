@@ -16,14 +16,26 @@ import { track } from '@vercel/analytics'
 export type FunnelStep = 'start_clicked' | 'signup_viewed' | 'signup_completed'
 export type ClosingStep = 'mbc_link_clicked' | 'mbc_start_viewed' | 'mbc_started' | 'mbc_paid' | 'hin_checked'
 
+// Vercel's counter switches on a moment after a page opens. A step counted the
+// instant a page opens (like mbc_start_viewed or signup_viewed) ran before that
+// and was silently lost when someone landed on the page directly. If the counter
+// isn't on yet, check again every tenth of a second for up to 5 seconds, so the
+// step is kept and the private-link cleanup in SiteAnalytics still applies to it.
+function whenReady(send: () => void, tries = 50) {
+  try {
+    if ((window as any).va) return send()
+    if (tries > 0) setTimeout(() => whenReady(send, tries - 1), 100)
+  } catch {}
+}
+
 export function trackStep(step: FunnelStep, role?: string | null) {
   const data = { role: role === 'buyer' || role === 'seller' ? role : 'not_picked' }
-  try { track(step, data) } catch {}
+  whenReady(() => { try { track(step, data) } catch {} })
   try { (window as any).gtag?.('event', step, data) } catch {}
 }
 
 export function trackClosing(step: ClosingStep) {
-  try { track(step) } catch {}
+  whenReady(() => { try { track(step) } catch {} })
   // The $29.99 sale already reaches Google Analytics as a "purchase" (lib/track.ts).
   if (step !== 'mbc_paid') try { (window as any).gtag?.('event', step) } catch {}
 }
