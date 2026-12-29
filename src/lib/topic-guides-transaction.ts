@@ -2386,4 +2386,116 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { name: 'Florida Department of Revenue: Sales and Use Tax on Boats', url: 'https://www.floridarevenue.com/Forms_library/current/gt800006.pdf' },
     ],
   },
+  // ───────────────────────────────────────────────── seller, buyer far away
+  {
+    slug: 'sell-a-boat-to-an-out-of-state-buyer',
+    title: 'Selling a Boat to an Out-of-State Buyer: Getting Paid and Signing the Title Safely',
+    h1: 'Selling Your Boat',
+    h1Accent: 'to an Out-of-State Buyer',
+    description:
+      'A buyer three states away wants your boat. How to check they are real, take the deposit, let them inspect from a distance, get paid in funds that can’t bounce, sign the title in the right order, and hand the boat to a transporter.',
+    dateModified: '2026-12-29',
+    intro:
+      'Long-distance buyers are a good thing. They widen your market and they are often the most serious people who call, because they have already looked at every boat closer to home. They also bring the most questions: how do I get paid, when do I sign the title, and who is this person, really?',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Treat the distance as a paperwork problem, not a trust problem. Put the deal in writing, have the buyer’s deposit held by escrow, let them survey the boat with a local surveyor, and don’t sign the title or release the boat until the full price is in your account as cleared funds or held by escrow for release to you. Do it in that order and it doesn’t matter whether the buyer lives next door or in another time zone.',
+        ],
+      },
+      {
+        h: 'First, make sure the buyer is real',
+        list: [
+          'Talk on the phone or a video call, not only by text or email. A real buyer will ask real questions about the boat.',
+          'Ask where they plan to keep it and how they are getting it home. Serious buyers have already priced a transporter or have a truck and trailer lined up.',
+          'Be careful with a buyer who agrees to your price without asking anything, won’t talk by phone, or wants to send a “shipper” or “agent” you have never heard of to collect the boat.',
+          'The classic long-distance scam is an overpayment: a check for more than the price, then a request to wire back the difference. The check bounces days later. Never refund an overpayment until the full amount has truly cleared, and better still, don’t accept one at all.',
+        ],
+      },
+      {
+        h: 'Step by step',
+        ordered: true,
+        list: [
+          'Get your paperwork together before you list: the title (or Coast Guard documentation), the registration, any lien payoff letter, and separate papers for the trailer and outboard if your state titles them.',
+          'Agree on price and terms in writing: the deposit, the survey and sea trial window, the acceptance deadline, what is included, the closing date and who arranges pickup.',
+          'Have the deposit held by escrow, not wired to your personal account. The buyer is more comfortable sending it, and the written terms decide where it goes if the deal falls apart.',
+          'Let the buyer inspect remotely. Many hire a surveyor near your boat and never fly in. Your job is to make the boat available, haul it out if the agreement says so, and run the sea trial.',
+          'Wait for the buyer’s written acceptance (or a renegotiated price) before you talk about final payment.',
+          'Collect the balance through escrow or a bank wire you have confirmed with your own bank. Funds that can be reversed later, like a personal check or some payment apps, are not finished payments.',
+          'Sign the title and bill of sale only once the money is cleared or held by escrow for you. Fill in the buyer’s name, the price and the date. Don’t hand over a title signed in blank.',
+          'Send the signed originals by tracked overnight mail, or hand them to the buyer or their transporter at pickup, as your agreement says.',
+          'Release the boat to the person named in writing. Check the driver’s ID against the name the buyer gave you.',
+          'File your state’s seller notice, if it has one, and cancel your insurance only after the boat has left your hands.',
+        ],
+      },
+      {
+        h: 'How to get paid from a buyer far away',
+        paras: [
+          'Cash is the old answer to “how do I get paid,” and it doesn’t work well across state lines. Few people want to carry tens of thousands of dollars on a flight. That leaves two good options.',
+          'Escrow: the buyer pays a licensed escrow company, and it releases the money to you when the agreed conditions are met. It is the cleanest way when you won’t meet face to face, because neither of you has to go first.',
+          'A bank wire: fine if you confirm the money has actually landed by calling your own bank on the number on your card, not a number in an email. Wires are hard to reverse, which is good for you as the seller.',
+          'If the boat has a loan, the buyer’s money pays the lender first. The lender then releases the lien and the title. Work that out in writing before closing, so everyone knows whose account the money goes to and when.',
+        ],
+      },
+      {
+        h: 'Whose state’s rules apply?',
+        paras: [
+          'Yours, for your part. You sign the title off the way your state requires and file any notice of sale your state asks for. Texas, for example, asks the seller to notify Texas Parks and Wildlife of the transfer within 20 days. Wisconsin asks for notice to the DNR within 15 days. Other states have no seller notice at all.',
+          'The buyer’s state decides everything after that: how they title and register the boat, what sales or use tax they pay and whether they need extra items like a notarized bill of sale or a hull inspection. It depends on the state, so it’s worth asking the buyer to check with their agency before closing. A missing signature is much easier to fix while you are still in touch.',
+          'A boat documented with the Coast Guard is different. The transfer goes through the Coast Guard’s paperwork instead of a state title, wherever the buyer lives.',
+        ],
+      },
+      {
+        h: 'Handing the boat to a transporter',
+        list: [
+          'Get the transporter’s company name, the driver’s name and the pickup date from the buyer in writing.',
+          'Don’t release the boat before the money is settled, even to a professional hauler.',
+          'Take dated photos of the boat on the trailer or in the slings, from every side, at pickup.',
+          'Remove your registration numbers or decals if your state asks you to, and keep copies of everything you signed.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Free on boatclosers.com: the HIN check and the lien check, so you can show a distant buyer clean results up front. No signup.',
+          'BoatClosers ($249 flat per deal) gives you and the buyer one shared deal room for the offer, the deposit through Escrow.com or another escrow holder, survey and sea trial deadlines, your state’s closing documents and online signing. It isn’t a brokerage and never holds money.',
+          'Selling without a broker means no percentage commission. If a broker charged 10% on a $60,000 boat, that would be $6,000; BoatClosers is $249 whatever the price.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Is it safe to sell a boat to someone out of state?',
+        a: 'Yes, as long as you don’t sign the title or release the boat until the full price is cleared or held by escrow for you. Most long-distance problems come from shipping the boat or the title before the money is truly settled.',
+      },
+      {
+        q: 'Should I mail the title before I get paid?',
+        a: 'No. Sign and send the title only after the money has cleared or escrow confirms it holds the funds for release to you. Use tracked overnight mail and keep copies of both sides.',
+      },
+      {
+        q: 'Do I have to register the boat in the buyer’s state?',
+        a: 'No. The buyer titles and registers it in their state. You sign over your title and file any seller notice your own state requires.',
+      },
+      {
+        q: 'The buyer wants to send a cashier’s check for more than the price. Is that OK?',
+        a: 'Treat it as a red flag. Overpayment with a request to send back the difference is a well-known scam, and a fake cashier’s check can bounce days after your bank shows the money. Ask for escrow or a wire for the exact amount.',
+      },
+      {
+        q: 'Who pays to ship the boat?',
+        a: 'Usually the buyer, and they usually book the transporter. Put who arranges and pays for pickup, and the pickup date, in your written agreement.',
+      },
+    ],
+    cta: 'bc',
+    related: [
+      { slug: 'sell-a-boat-without-a-broker', title: 'Selling a boat without a broker' },
+      { slug: 'boat-buyer-overpayment-scam', title: 'The boat buyer overpayment scam' },
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+    ],
+    sources: [
+      { name: 'Texas Parks and Wildlife: Buying or selling a boat or outboard motor', url: 'https://tpwd.texas.gov/fishboat/boat/owner/buying_and_selling/' },
+      { name: 'Wisconsin DNR: Seller checklist for boat sales', url: 'https://dnr.wisconsin.gov/sites/default/files/topic/Permits/vehicleRegistrations/SellerChecklistBoatSales.pdf' },
+    ],
+  },
 ]
