@@ -2498,4 +2498,112 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { name: 'Wisconsin DNR: Seller checklist for boat sales', url: 'https://dnr.wisconsin.gov/sites/default/files/topic/Permits/vehicleRegistrations/SellerChecklistBoatSales.pdf' },
     ],
   },
+  {
+    slug: 'transfer-a-boat-to-a-family-member',
+    title: 'How to Transfer a Boat to a Family Member: Gift or Sale, Title and Tax',
+    h1: 'Transferring a Boat',
+    h1Accent: 'to a Family Member',
+    description:
+      'Giving or selling a boat to your son, daughter, spouse or sibling: gift vs. family sale, signing the title, the gift affidavit most states want, sales tax, loans on the boat and Coast Guard documented boats.',
+    dateModified: '2026-12-31',
+    intro:
+      'Handing a boat to family feels like it should be a handshake. The state still wants the same paperwork it wants from strangers, plus one more thing: proof that it really was a gift, or a record of what was paid. Get that right and the new owner registers it without a tax bill they didn’t expect.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Decide first whether it is a gift (nothing paid, no loan taken over) or a sale (any money at all). For a gift, sign the title over, write “gift” where the title or bill of sale asks for the price, and fill in your state’s gift affidavit if it has one. Many states don’t charge sales tax on a true gift, and some exempt sales between close relatives too. For a family sale, treat it like any private sale: a bill of sale with the real price, a signed title, and tax paid the way your state requires.',
+        ],
+      },
+      {
+        h: 'Gift or sale: why it matters',
+        paras: [
+          'States draw the line at whether anything of value changed hands. Idaho, for example, only treats a boat as a gift if the giver gets nothing back, the person receiving it takes on no debt, and nobody owes money on the boat. If your son takes over your payments, that is not a gift in Idaho: tax is owed on the remaining payments.',
+          'Who counts as family also depends on the state. Tennessee exempts gifts and transfers between spouses, siblings and parents, children or grandchildren, with an affidavit for non-dealer transfers. Other states exempt only gifts, not discounted family sales, and some tax a low-price sale on the boat’s value instead of the price you wrote down.',
+          'So the honest answer is: it depends on your state, and it’s worth a five-minute call to the agency that titles boats there before you sign anything.',
+        ],
+      },
+      {
+        h: 'Step by step',
+        ordered: true,
+        list: [
+          'Check for a loan. Run a lien check on the HIN and look at the front of the title for a lienholder. A boat with a loan can’t be handed over clean until the lender is paid and signs off.',
+          'Find the title and registration, and the trailer title too if the trailer goes with the boat. Many states title trailers separately.',
+          'Ask the titling agency for its gift or family-transfer form. Names vary: gift affidavit, family transfer affidavit, non-dealer transfer affidavit, use tax exemption certificate.',
+          'Sign the title over. Every owner on the title signs, exactly as their name appears. Fill in the new owner’s full name and the date. Don’t leave the buyer section blank “for later.”',
+          'Write a bill of sale anyway. For a gift, the price line says “gift” or $0. For a sale, use the real price. It is the record that proves what happened, and some states require it either way.',
+          'Notarize if your state asks. Some states want a notary on the bill of sale or affidavit; most don’t. Check before you sign so you don’t have to do it twice.',
+          'The new owner titles and registers the boat in their name within their state’s deadline (often 30 days) and gets their own insurance before they take it out.',
+          'You file any seller notice your state has, cancel your insurance once the boat is theirs, and keep copies of everything you signed.',
+        ],
+      },
+      {
+        h: 'If there is still a loan on the boat',
+        paras: [
+          'This is where family transfers most often go wrong. Your lender has a claim on the boat until the loan is paid, and most loans don’t allow you to hand the boat to someone else while you still owe. Either pay it off first, or have your relative pay the lender directly at the transfer so the lien is released. Get the lien release in writing before the new title is applied for.',
+          'Remember that taking over payments usually turns a “gift” into a sale for tax purposes.',
+        ],
+      },
+      {
+        h: 'Selling to family at a low price',
+        paras: [
+          'Plenty of people sell the old boat to a nephew for a fraction of what it’s worth. That’s fine, but write the real price on the bill of sale. A made-up $1 price on what is really a $15,000 sale can cause trouble at the tax office, and some states assess tax on the boat’s value anyway when the price looks too low.',
+          'If money is changing hands, settle the basics in writing even though you trust each other: price, what’s included (trailer, motor, electronics), when the boat moves and who pays to move it. It keeps Thanksgiving pleasant.',
+        ],
+      },
+      {
+        h: 'Coast Guard documented boats',
+        paras: [
+          'A boat documented with the Coast Guard transfers through the National Vessel Documentation Center, not a state title. The seller signs a bill of sale, usually Form CG-1340, in front of a notary, and a gift can be shown on it. Every owner on the documentation signs. The new owner then applies to change the documentation into their name, and may still need to register it with their state.',
+        ],
+      },
+      {
+        h: 'What about federal gift tax?',
+        paras: [
+          'For most family boats there is nothing to pay. The IRS lets you give each person up to an annual amount (it changes each year) without filing anything. A boat worth more than that usually just means filing a gift tax return, not paying tax, because of the much larger lifetime exemption. For a valuable boat, ask your accountant.',
+        ],
+      },
+      {
+        h: 'The tools for this step',
+        list: [
+          'Free on boatclosers.com: the HIN check and the lien check, so the new owner knows the boat is clean before they register it. No signup.',
+          'Selling to family for a price, small and simple: My Boat Closing ($29.99) gives you your state’s own bill of sale, title signing help and a payment receipt.',
+          'A bigger family sale with a deposit, survey or a loan to pay off: BoatClosers ($249 flat per deal) gives you both one deal room for the agreement, escrow through Escrow.com or another escrow holder, the closing documents and online signing. It isn’t a brokerage and never holds money.',
+        ],
+      },
+      { h: 'A note on legal advice', paras: [NOT_LEGAL] },
+    ],
+    faq: [
+      {
+        q: 'Do I need a bill of sale to give a boat to my son or daughter?',
+        a: 'Often yes, and it’s a good idea even when it isn’t required. Write “gift” or $0 as the price. Together with the signed title and your state’s gift affidavit, it shows the titling office there was no sale to tax.',
+      },
+      {
+        q: 'Does my family member pay sales tax on a gifted boat?',
+        a: 'In many states, no, if it is a true gift with nothing paid and no loan taken over. Some states also exempt sales between close relatives. It depends on the state, so check with the agency that titles boats where the new owner lives.',
+      },
+      {
+        q: 'Can I give a boat that still has a loan on it?',
+        a: 'Not cleanly. The lender has a claim on the boat until it’s paid. Pay off the loan first, or have your relative pay the lender at the transfer, and get the lien release in writing. Taking over payments usually counts as a sale for tax.',
+      },
+      {
+        q: 'Can I just put $1 on the bill of sale?',
+        a: 'Only if $1 is really what was paid. If it’s a gift, say gift. If it’s a sale, write the real price. Some states tax low-price sales on the boat’s value, and a false price can cause bigger problems than the tax.',
+      },
+      {
+        q: 'Does the trailer transfer with the boat?',
+        a: 'Only if you include it. Many states title trailers separately, so sign over the trailer title too and list the trailer on the bill of sale.',
+      },
+    ],
+    cta: 'mbc',
+    related: [
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'do-you-pay-sales-tax-on-a-used-boat', title: 'Do you pay sales tax on a used boat?' },
+      { slug: 'sell-an-inherited-boat', title: 'Selling an inherited boat' },
+    ],
+    sources: [
+      { name: 'Idaho State Tax Commission: Giving a boat or trailer to a person', url: 'https://tax.idaho.gov/taxes/sales-use/transportation/watercraft/donating/' },
+      { name: 'Tennessee Department of Revenue: Taxation of car and boat sales', url: 'https://www.tn.gov/revenue/title-and-registration/vehicle-titling/taxation-cars-boats.html' },
+    ],
+  },
 ]
