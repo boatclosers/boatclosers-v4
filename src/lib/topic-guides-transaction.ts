@@ -2498,4 +2498,110 @@ export const TRANSACTION_GUIDES: TopicGuide[] = [
       { name: 'Wisconsin DNR: Seller checklist for boat sales', url: 'https://dnr.wisconsin.gov/sites/default/files/topic/Permits/vehicleRegistrations/SellerChecklistBoatSales.pdf' },
     ],
   },
+  // ───────────────────────────────────────────────── buyer, wrong name on the title
+  {
+    slug: 'buying-a-boat-seller-not-on-title',
+    title: 'Buying a Boat When the Seller’s Name Isn’t on the Title',
+    h1: 'The Seller’s Name',
+    h1Accent: 'Isn’t on the Title',
+    description:
+      'The person selling the boat isn’t the owner on the title. When that is fine (a spouse, an estate, a power of attorney), when it is title jumping, and exactly what to ask for before you pay.',
+    dateModified: '2027-01-01',
+    intro:
+      'You found the boat, the price is right, and then the seller hands you a title with somebody else’s name on it. Maybe it is signed on the back already. “I bought it last year and never got around to transferring it,” they say. This happens a lot in private boat sales, and sometimes it is innocent. But it is the moment to slow down, because whoever is named on that title is the only person who can sell you the boat.',
+    sections: [
+      {
+        h: 'The short answer',
+        paras: [
+          'Only buy from the owner named on the title (or on the Coast Guard documentation), or from someone who can show you, in writing, that they have the legal right to sign for that owner. If the seller bought the boat and never put it in their own name, ask them to title it first, then sell it to you. If they won’t, walk away or hold your money in escrow until the paperwork is right.',
+        ],
+      },
+      {
+        h: 'Why it matters to you, the buyer',
+        paras: [
+          'Your state titles the boat to you based on the chain of paperwork. When the last link is missing, the office can reject your application, ask for documents the seller never had, or send you down a much longer bonded-title or court-order route. Meanwhile you have paid for a boat you can’t register.',
+          'It can also hide real problems. A title that is passed along without ever being put in the seller’s name is often called title jumping or an open title. People do it to skip the tax and fees on their own purchase, to flip boats without being licensed as a dealer, or to keep a loan, a salvage history or a theft out of sight. Many states treat it as against the law, and in Florida knowingly selling a forged or fraudulently obtained title is a felony. Even where the seller means no harm, you are the one left holding a title that doesn’t connect to you.',
+        ],
+      },
+      {
+        h: 'When a different name can be perfectly fine',
+        paras: ['Not every mismatch is a problem. These are common and fixable, as long as you get the right paper:'],
+        list: [
+          'Spouse or family member selling for the owner. The owner signs the title and bill of sale themselves, or the seller shows a signed (often notarized) power of attorney for the boat.',
+          'Two owners, one seller. If the title says “and”, both owners usually sign. If it says “or”, one may be enough. This varies by state, so check before closing.',
+          'The owner died. The executor or personal representative sells, with a copy of the death certificate and the court paper (letters testamentary or similar) that names them. Some states have a small-estate affidavit instead.',
+          'A business owns it. Whoever signs shows they can sign for the company, for example a corporate resolution or LLC paperwork naming them.',
+          'Name changed by marriage. The seller shows ID plus the marriage certificate or other proof tying the two names together.',
+          'The owner is selling through a dealer or a broker. The dealer or broker should have the owner’s signed title or a power of attorney, and their own paperwork showing who is selling.',
+        ],
+      },
+      {
+        h: 'When to walk away (or at least stop paying)',
+        list: [
+          'The seller says they bought it but can’t or won’t put it in their name first.',
+          'The title is signed by the owner but the buyer’s name, price and date are blank.',
+          'The seller can’t produce a bill of sale from the owner on the title to themselves.',
+          'The owner on the title can’t be reached, or the seller won’t let you call them.',
+          'The HIN on the boat doesn’t match the title, or the title shows a lender.',
+          'There are several boats for sale at once, all on titles in other people’s names.',
+        ],
+      },
+      {
+        h: 'What to do, step by step',
+        ordered: true,
+        list: [
+          'Ask up front, in writing: “Is the boat titled in your name?” Before you drive anywhere.',
+          'Compare the seller’s photo ID to the name on the title, and the HIN on the transom to the HIN on the title, character by character.',
+          'Run a free HIN check and a lien check before any money moves.',
+          'If the seller isn’t the owner, ask which of the situations above applies and get a copy of the paper that proves it (power of attorney, letters testamentary, company authority).',
+          'If the seller bought it and never transferred it, ask them to title it in their own name first. It costs them their own tax and fees, which is exactly what they owed when they bought it.',
+          'Call your state’s boat titling office (or the local tax collector in some states) with the specifics and ask what they will accept. Five minutes on the phone beats a rejected application.',
+          'For a Coast Guard documented boat, order an Abstract of Title from the National Vessel Documentation Center. It shows the owner of record and any recorded mortgages. You will need a bill of sale from that owner of record.',
+          'Put the deal in writing with a purchase agreement that says the seller delivers a clean title, in the owner’s name, signed correctly, and that your money is only released when that happens.',
+          'Pay at the moment the correctly signed title and bill of sale change hands, or hold the funds in escrow until they do.',
+        ],
+      },
+      {
+        h: 'It depends on your state',
+        paras: [
+          'States differ on which boats get titles at all, how old or small a boat can be and still skip a title, whether signatures need a notary, and what they will accept when the chain is broken. Texas, for example, tells buyers not to buy without an original title signed on the front and back and a bill of sale from the person named on the title or their legally documented representative, and to file the transfer within 45 working days. Other states have different forms and deadlines. Your state agency’s buyer page or a phone call settles it for your deal.',
+        ],
+      },
+      {
+        h: 'If you already paid',
+        paras: [
+          'Don’t panic, and don’t sit on it. Contact the seller right away and ask them to either title the boat in their name and sign it to you properly, or get the owner on the title to sign. Keep every message, receipt and photo. Then ask your state’s titling office what they need from you. If the seller disappears, or the boat turns out to be stolen or have a loan on it, talk to a local attorney before you spend more money on it.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'The title is signed by the owner but the buyer line is blank. Can I just fill in my name?',
+        a: 'That is an open title, and it is the classic sign of title jumping. The owner signed it over to someone who never titled it, and now it is being passed along. Some offices will reject it, and it leaves you with no paper trail back to the person you actually paid. Ask the seller to title it in their name first, or get a bill of sale chain from the owner to the seller.',
+      },
+      {
+        q: 'Is a power of attorney enough to sell a boat?',
+        a: 'Often, yes, if it clearly gives the seller authority over the boat or the owner’s property, is signed by the owner, and is notarized where your state requires. Get a copy for your files, and check your state’s titling office accepts the form before you pay.',
+      },
+      {
+        q: 'Why would a seller not put the boat in their own name?',
+        a: 'Usually to avoid paying the tax and fees on their own purchase, because they flip boats, or simply because they never got around to it. Sometimes it is to hide a loan, a salvage history or theft. You don’t need to know which one. You just need the title fixed before your money moves.',
+      },
+      {
+        q: 'What if the boat is Coast Guard documented instead of titled?',
+        a: 'Then the owner of record at the National Vessel Documentation Center is who has to sell it. Order an Abstract of Title to see the owner and any recorded mortgages, and get a bill of sale signed by that owner.',
+      },
+    ],
+    cta: 'both',
+    related: [
+      { slug: 'how-to-sign-over-a-boat-title', title: 'How to sign over a boat title' },
+      { slug: 'how-to-tell-if-a-boat-is-stolen', title: 'How to tell if a boat is stolen' },
+      { slug: 'sell-a-boat-without-a-title', title: 'Selling a boat without a title' },
+    ],
+    sources: [
+      { name: 'Texas Parks and Wildlife: Buying or selling a boat or outboard motor', url: 'https://tpwd.texas.gov/fishboat/boat/owner/buying_and_selling/' },
+      { name: 'Wisconsin DNR: Buyer checklist for boat sales', url: 'https://dnr.wisconsin.gov/sites/default/files/topic/Permits/vehicleRegistrations/BuyerChecklistBoatSales.pdf' },
+      { name: 'Florida Statutes section 328.05 (title fraud)', url: 'https://flsenate.gov/Laws/Statutes/2024/0328.05' },
+    ],
+  },
 ]
