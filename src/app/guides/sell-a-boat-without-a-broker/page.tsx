@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
 import SiteFooterLinks from '@/components/SiteLinks'
+import { guideJsonLdGraph } from '@/lib/guide-schema'
 
 export const metadata: Metadata = {
   title: 'How to Sell a Boat Privately: Step-by-Step Guide (No Broker Needed)',
@@ -57,6 +58,19 @@ const FAQ_LD = {
       }
     }
   ]
+}
+
+// Article (with picture, author and date) + breadcrumb, like every other guide.
+// dateModified = the last time this page's content changed.
+const ARTICLE_LD = {
+  '@context': 'https://schema.org',
+  '@graph': guideJsonLdGraph({
+    slug: 'sell-a-boat-without-a-broker',
+    title: 'How to Sell a Boat Privately: Step-by-Step Guide (No Broker Needed)',
+    description:
+      'How to sell a boat privately, step by step: price it, gather the paperwork, list it, screen buyers, put the offer in writing, handle the survey, get paid safely, and sign over the title.',
+    dateModified: '2026-12-27',
+  }),
 }
 
 const navy = '#0f1b2d'
@@ -361,6 +375,10 @@ export default function Page() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
         />
 
         <div

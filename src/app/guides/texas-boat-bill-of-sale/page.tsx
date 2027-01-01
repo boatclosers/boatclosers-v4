@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import GuideOffer from '@/components/GuideOffer'
 import SiteFooterLinks from '@/components/SiteLinks'
+import { guideJsonLdGraph } from '@/lib/guide-schema'
 import StateGuideLinks from '@/components/StateGuideLinks'
 
 // Texas boat bill of sale and title transfer guide.
@@ -76,15 +77,10 @@ const FAQ = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Article',
-      headline: TITLE,
-      description: DESC,
-      url: URL,
-      dateModified: '2026-11-14',
-      about: ['Texas boat bill of sale', 'Texas boat title transfer', 'PWD 143', 'PWD 144', 'Texas boat sales tax'],
-      publisher: { '@type': 'Organization', name: 'BoatClosers', url: 'https://www.boatclosers.com' },
-    },
+    // Article (with picture, author and date) + breadcrumb, shared with every other guide
+    ...guideJsonLdGraph({ slug: 'texas-boat-bill-of-sale', title: TITLE, description: DESC, dateModified: '2026-11-14' }).map((node) =>
+      node['@type'] === 'Article' ? { ...node, about: ['Texas boat bill of sale', 'Texas boat title transfer', 'PWD 143', 'PWD 144', 'Texas boat sales tax'] } : node,
+    ),
     {
       '@type': 'FAQPage',
       mainEntity: FAQ.map((f) => ({

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import GuideOffer, { GuideStartButtons } from '@/components/GuideOffer'
 import SiteFooterLinks from '@/components/SiteLinks'
+import { guideJsonLdGraph } from '@/lib/guide-schema'
 
 // Honest comparison: selling a boat with a broker, with BoatClosers, or fully
 // on your own. Written to be fair (including when a broker is the better
@@ -60,15 +61,10 @@ const FAQ = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Article',
-      headline: TITLE,
-      description: DESC,
-      url: URL,
-      dateModified: '2026-11-14',
-      about: ['yacht broker commission', 'sell a boat without a broker', 'private boat sale'],
-      publisher: { '@type': 'Organization', name: 'BoatClosers', url: 'https://www.boatclosers.com' },
-    },
+    // Article (with picture, author and date) + breadcrumb, shared with every other guide
+    ...guideJsonLdGraph({ slug: 'broker-vs-boatclosers-vs-diy', title: TITLE, description: DESC, dateModified: '2026-11-14' }).map((node) =>
+      node['@type'] === 'Article' ? { ...node, about: ['yacht broker commission', 'sell a boat without a broker', 'private boat sale'] } : node,
+    ),
     {
       '@type': 'FAQPage',
       mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),

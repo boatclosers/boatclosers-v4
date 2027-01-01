@@ -15,7 +15,8 @@ const DESC =
   'Selling your boat? Put a free BoatClosers offer link in your listing. Buyers make written offers in a private deal room instead of lowballing your messages.'
 
 export const metadata: Metadata = {
-  title: TITLE,
+  // absolute: TITLE already ends in "| BoatClosers", so skip the site-wide " · BoatClosers" ending
+  title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: 'https://www.boatclosers.com/get-offer-link' },
   openGraph: { title: TITLE, description: DESC, images: ['/og-image.png'] },
