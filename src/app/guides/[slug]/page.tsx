@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { STATE_GUIDES, getStateGuide } from '@/lib/state-guides'
 import StateGuideLinks from '@/components/StateGuideLinks'
 import GuideOffer, { closingStartHref } from '@/components/GuideOffer'
+import { guideJsonLdGraph } from '@/lib/guide-schema'
 
 // Shared layout for the state-by-state boat bill of sale guides.
 // The facts for each state live in src/lib/state-guides.ts. Hand-built guide
@@ -49,15 +50,12 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Article',
-        headline: g.title,
-        description: g.description,
-        url,
-        dateModified: g.dateModified,
-        about: [`${g.state} boat bill of sale`, `${g.state} boat title transfer`],
-        publisher: { '@type': 'Organization', name: 'BoatClosers', url: 'https://www.boatclosers.com' },
-      },
+      // Article (with picture, author and date) + breadcrumb, shared with every other guide
+      ...guideJsonLdGraph(g).map((node) =>
+        node['@type'] === 'Article'
+          ? { ...node, about: [`${g.state} boat bill of sale`, `${g.state} boat title transfer`] }
+          : node,
+      ),
       {
         '@type': 'FAQPage',
         mainEntity: g.faq.map((f) => ({

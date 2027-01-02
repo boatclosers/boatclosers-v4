@@ -27,6 +27,7 @@ const guides = [
 // Google to ignore the dates.
 const updated = new Map<string, string>([
   ['buy-a-boat-without-a-broker', '2026-12-16'],
+  ['sell-a-boat-without-a-broker', '2026-12-27'],
   ['texas-boat-bill-of-sale', '2026-11-14'],
   ['broker-vs-boatclosers-vs-diy', '2026-11-14'],
   ...[...TOPIC_GUIDES, ...STATE_GUIDES].map((g): [string, string] => [g.slug, g.dateModified]),

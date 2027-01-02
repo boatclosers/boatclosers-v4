@@ -119,6 +119,11 @@ More: https://www.boatclosers.com/ai-agents and 10 free prompts at https://www.b
 - [FAQ](https://www.boatclosers.com/faq)
 - [Free HIN check](https://www.boatclosers.com/hin-check)
 - [Boat lien check](https://www.boatclosers.com/lien-check)
+- [Found the boat? 7 checks before you send a deposit](https://www.boatclosers.com/found-the-boat)
+- [Have a buyer? Close the sale yourself](https://www.boatclosers.com/have-a-buyer)
+- [Boat broker commission calculator](https://www.boatclosers.com/broker-commission-calculator): what a typical broker commission would cost compared with the flat $249
+- [Printable private boat sale checklist](https://www.boatclosers.com/boat-deal-checklist)
+- [All guides](https://www.boatclosers.com/guides)
 - [10 free AI prompts for buying or selling a boat](https://www.boatclosers.com/boat-ai-prompts): copy-and-paste prompts for checking a boat, writing an offer, answering a lowball, spotting a scam and closing
 - [Buyer's guide](https://www.boatclosers.com/buyers-guide)
 - [Seller's guide](https://www.boatclosers.com/sellers-guide)

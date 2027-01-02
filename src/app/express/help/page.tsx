@@ -7,13 +7,20 @@ import WatchVideo from '@/components/WatchVideo'
 const URL = 'https://myboatclosing.com/help'
 const TITLE = 'How My Boat Closing Works: A Step-by-Step Help Guide'
 const DESC =
-  'How to close a simple private boat purchase with My Boat Closing: the free HIN check and walk-around, your state’s bill of sale, title signing, safe payment, the handoff record and titling afterward.'
+  'How to close a simple private boat purchase with My Boat Closing: the free HIN check and walk-around, your state’s bill of sale, title signing, safe payment and titling.'
 
 export const metadata: Metadata = {
-  title: TITLE,
+  // absolute: this is a My Boat Closing page, so no site-wide " · BoatClosers" ending
+  title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: URL },
-  openGraph: { type: 'article', url: URL, title: TITLE, description: DESC },
+  openGraph: {
+    type: 'article',
+    url: URL,
+    title: TITLE,
+    description: DESC,
+    images: [{ url: '/og-express.png', width: 1200, height: 630, alt: 'My Boat Closing' }],
+  },
 }
 
 type Sec = { h: string; paras?: string[]; list?: string[] }
